@@ -200,7 +200,7 @@ export const characterBanners: CharacterBannerData[] = [
 		getEndDate: getPhase2End("version1_5"),
 		eventImage: "version1.5/gacha_exe.webp",
 		themeColor: "#3d4fa8",
-		yOffset: "29%",
+		yOffset: "21%",
 	},
 	{
 		name: "Before the Dawn: Shinku (Rerun)",
@@ -222,7 +222,7 @@ export const characterBanners: CharacterBannerData[] = [
 		getEndDate: getPhase2End("version1_5"),
 		eventImage: "version1.5/gacha_chaos.webp",
 		themeColor: "#6b92e1",
-		yOffset: "18%",
+		yOffset: "11%",
 	},
 
 	//v1.6
