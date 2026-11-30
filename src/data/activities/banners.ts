@@ -222,7 +222,7 @@ export const characterBanners: CharacterBannerData[] = [
 		getEndDate: getPhase2End("version1_5"),
 		eventImage: "version1.5/gacha_chaos.webp",
 		themeColor: "#6b92e1",
-		yOffset: "23%",
+		yOffset: "18%",
 	},
 
 	//v1.6
