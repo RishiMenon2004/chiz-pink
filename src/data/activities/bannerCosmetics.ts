@@ -15,5 +15,5 @@ export const bannerCosmetics: Record<string, string[]> = {
 	blackbird: ["rouge_et_noir", "the_harbinger"],
 	akane: ["shining_idol", "day_adrift"],
 	elyms: ["drifting_petals", "joy_buoy"],
-	exe: ["hand_of_y"],
+	exe: ["blue_snow", "hand_of_y"],
 }

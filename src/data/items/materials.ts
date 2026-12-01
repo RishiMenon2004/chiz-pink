@@ -147,6 +147,15 @@ export const driftingPetals: Material = {
 	sources: [],
 }
 
+export const blueSnow: Material = {
+	id: "blue_snow",
+	name: "Blue Snow",
+	materialType: EnumMaterialType.Reward,
+	rarity: EnumRarity.Epic,
+	imageSrc: "rewards/cosmetics/outfits/blue_snow.webp",
+	sources: [],
+}
+
 /* Cosmetics - Gliders */
 export const underboss: Material = {
 	id: "underboss",

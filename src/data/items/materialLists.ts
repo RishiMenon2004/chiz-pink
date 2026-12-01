@@ -103,6 +103,7 @@ import {
 	rougeEtNoir,
 	shiningIdol,
 	driftingPetals,
+	blueSnow,
 	joyBuoy,
 	handOfY,
 } from "./materials"
@@ -270,6 +271,7 @@ const allRewards: Record<string, Material> = {
 	rouge_et_noir: rougeEtNoir,
 	shining_idol: shiningIdol,
 	drifting_petals: driftingPetals,
+	blue_snow: blueSnow,
 
 	//cosmetics - gliders
 	underboss: underboss,
