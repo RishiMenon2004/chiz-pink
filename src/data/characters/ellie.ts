@@ -15,7 +15,7 @@ export const ellie: Character = {
 	hasPlaceholderArcType: true,
 	hasPlaceholderMaterials: true,
 	id: "ellie",
-	imageSrc: "placeholder.webp",
+	imageSrc: "ellie.webp",
 	name: "Ellie",
 	gender: "female",
 	description: "Details to be announced.",
