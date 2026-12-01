@@ -14,7 +14,7 @@ export const nitsa: Character = {
 	isPlaceholder: true,
 	hasPlaceholderMaterials: true,
 	id: "nitsa",
-	imageSrc: "placeholder.webp",
+	imageSrc: "nitsa.webp",
 	name: "Nitsa",
 	gender: "female",
 	description: "Details to be announced.",
