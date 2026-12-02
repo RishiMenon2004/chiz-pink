@@ -128,13 +128,51 @@ function diffPlanner(oldState: PlannerRecord, newState: PlannerRecord) {
 	return { puts, deletes }
 }
 
+// Backfill optional abilities (lifeSkill2 / passive3) added after a preview
+// character was already saved in the planner.
+function syncOptionalAbilities(char: CharacterRecord): CharacterRecord {
+	const data = findCharacter(char.id)
+	if (!data) return char
+
+	let abilitySet = char.abilitySet
+	if (data.abilities.passive3 && !abilitySet.passive3) {
+		abilitySet = {
+			...abilitySet,
+			passive3: {
+				isDisabled: false,
+				currentLvl: 0,
+				targetLvl: 1,
+			},
+		}
+	}
+	if (data.abilities.lifeSkill2 && !abilitySet.lifeSkill2) {
+		const isMax1 = data.abilities.lifeSkill2.maxLvl === 1
+		abilitySet = {
+			...abilitySet,
+			lifeSkill2: {
+				isDisabled: false,
+				currentLvl: isMax1 ? 1 : 0,
+				targetLvl: data.abilities.lifeSkill2.maxLvl + (isMax1 ? 1 : 0),
+			},
+		}
+	}
+
+	return abilitySet === char.abilitySet ? char : { ...char, abilitySet }
+}
+
 // Recompute stored requiredMaterials so data changes reach saved items
 function refreshRequiredMaterials(planner: PlannerRecord): PlannerRecord {
 	const characters: PlannerRecord["characters"] = {}
 	for (const [refId, char] of Object.entries(planner.characters ?? {})) {
-		characters[refId] = findCharacter(char.id)
-			? { ...char, requiredMaterials: getCharRequiredMaterials(char) }
-			: char
+		if (!findCharacter(char.id)) {
+			characters[refId] = char
+			continue
+		}
+		const synced = syncOptionalAbilities(char)
+		characters[refId] = {
+			...synced,
+			requiredMaterials: getCharRequiredMaterials(synced),
+		}
 	}
 
 	const arcs: PlannerRecord["arcs"] = {}
