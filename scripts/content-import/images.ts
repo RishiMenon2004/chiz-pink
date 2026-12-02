@@ -148,6 +148,7 @@ const AWAKEN_FOLDERS: Record<string, string> = {
 // is listed here by site id.
 const AWAKEN_FOLDERS_BY_ID: Record<string, string> = {
 	elyms: "Yeermu",
+	exe: "Exe",
 }
 
 // ---------- Fetching ----------
