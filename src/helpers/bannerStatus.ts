@@ -174,14 +174,26 @@ export function isItemRevealed(item: Item, now: number | null) {
 	)
 }
 
-const STATUS_RANK = { preview: 0, featured: 1 }
+const STATUS_RANK = { featured: 0, preview: 1 }
 
 export function sortByStatus<T extends Item>(items: T[], now: number | null) {
 	const rank = (item: T) => {
 		const status = getItemStatus(item, now)
 		return status ? STATUS_RANK[status] : 2
 	}
-	return items.toSorted((a, b) => rank(a) - rank(b))
+	const previewStart = (item: T) =>
+		now === null
+			? Infinity
+			: (getActiveBannerWindow(item.id, now)?.start ?? Infinity)
+
+	return items.toSorted((a, b) => {
+		const rankDiff = rank(a) - rank(b)
+		if (rankDiff !== 0) return rankDiff
+		if (rank(a) === STATUS_RANK.preview) {
+			return previewStart(a) - previewStart(b)
+		}
+		return 0
+	})
 }
 
 // Theme colour of an arc's first banner (see getThemeColors), or null if it
