@@ -89,4 +89,10 @@ export const ChangeLogs = {
 		"<tag color='#ffbd47'>FIX</> Fixed manual pull rows overflowing on smaller screens, and improved touch editing",
 		"<tag color='#ffbd47'>FIX</> Faster page loads on mobile, and dismissed update notices no longer pop back up when switching pages",
 	],
+	"1.2.6": [
+		"<ntetag>NTE</> Updated Exe's full kit",
+		"<ntetag>NTE</> Gacha cosmetic rewards added: Blue Snow (Exe)",
+		"<tag>NEW</> More of Chiz.Pink is now in Português (Brasil): elements, arc types, checklist tasks, and materials",
+		"<tag color='#ffbd47'>FIX</> Fixed pulls on concurrent banners sometimes not being matched to the right banner",
+	],
 }
