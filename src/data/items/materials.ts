@@ -8,7 +8,7 @@ export const diceLimited: Material = {
 	name: "Solid Dice",
 	rarity: EnumRarity.Epic,
 	materialType: EnumMaterialType.Reward,
-	imageSrc: "rewards/dice_limited.png",
+	imageSrc: "rewards/dice_limited.webp",
 	sources: [
 		"Fair Exchange",
 		"Circle Bounty: Elite",
@@ -21,7 +21,7 @@ export const diceStandard: Material = {
 	name: "Fabricated Dice",
 	rarity: EnumRarity.Epic,
 	materialType: EnumMaterialType.Reward,
-	imageSrc: "rewards/dice_standard.png",
+	imageSrc: "rewards/dice_standard.webp",
 	sources: [
 		"Fair Exchange",
 		"Circle Bounty: Standard",
@@ -34,7 +34,7 @@ export const lostPiece: Material = {
 	name: "Lost Piece",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.Reward,
-	imageSrc: "rewards/lost_piece.png",
+	imageSrc: "rewards/lost_piece.webp",
 	sources: ["Scarborough Fair"],
 }
 
@@ -43,7 +43,7 @@ export const warpPiece: Material = {
 	name: "Warp Piece",
 	rarity: EnumRarity.Epic,
 	materialType: EnumMaterialType.Reward,
-	imageSrc: "rewards/warp_piece.png",
+	imageSrc: "rewards/warp_piece.webp",
 	sources: ["Scarborough Fair"],
 }
 
@@ -271,7 +271,7 @@ export const annulith: Material = {
 	name: "Annulith",
 	rarity: EnumRarity.Epic,
 	materialType: EnumMaterialType.Currency,
-	imageSrc: "currency_annulith.png",
+	imageSrc: "currency_annulith.webp",
 	sources: [],
 }
 
@@ -280,7 +280,7 @@ export const beetleCoin: Material = {
 	name: "Beetle Coin",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.Currency,
-	imageSrc: "currency_beetle_coin.png",
+	imageSrc: "currency_beetle_coin.webp",
 	sources: [
 		"Houdinii's Magic Stage",
 		"Hunter Exchange",
@@ -293,7 +293,7 @@ export const fons: Material = {
 	name: "Fons",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.Currency,
-	imageSrc: "currency_fons.png",
+	imageSrc: "currency_fons.webp",
 	sources: ["Hethereau Hobbies", "Fair Exchange"],
 }
 
@@ -302,7 +302,7 @@ export const characterPixel: Material = {
 	name: "Character Pixel",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.Currency,
-	imageSrc: "stamina_pixels.png",
+	imageSrc: "stamina_pixels.webp",
 	sources: [],
 }
 
@@ -311,7 +311,7 @@ export const cityStamina: Material = {
 	name: "City Stamina",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.Currency,
-	imageSrc: "stamina_city.png",
+	imageSrc: "stamina_city.webp",
 	sources: [],
 }
 
@@ -321,7 +321,7 @@ export const goodBoyStamp: Material = {
 	name: "Good Boy Stamp",
 	rarity: EnumRarity.Epic,
 	materialType: EnumMaterialType.WeeklyBossDrop,
-	imageSrc: "weekly_good_boy_stamp.png",
+	imageSrc: "weekly_good_boy_stamp.webp",
 	sources: ['Anomaly Pilgrimage: "Morphix"'],
 }
 
@@ -330,7 +330,7 @@ export const dressSleevesOfVanity: Material = {
 	name: "Dress Sleeves of Vanity",
 	rarity: EnumRarity.Epic,
 	materialType: EnumMaterialType.WeeklyBossDrop,
-	imageSrc: "weekly_dress_sleeves_of_vanity.png",
+	imageSrc: "weekly_dress_sleeves_of_vanity.webp",
 	sources: ['Anomaly Pilgrimage: "The Never-ending Arachne"'],
 }
 
@@ -339,7 +339,7 @@ export const eternalMemory: Material = {
 	name: "Eternal Memory",
 	rarity: EnumRarity.Epic,
 	materialType: EnumMaterialType.WeeklyBossDrop,
-	imageSrc: "weekly_eternal_memory.png",
+	imageSrc: "weekly_eternal_memory.webp",
 	sources: ['Anomaly Pilgrimage: "Debt Collector"'],
 }
 
@@ -348,7 +348,7 @@ export const hollowflowerSeed: Material = {
 	name: "Hollowflower Seeds",
 	rarity: EnumRarity.Epic,
 	materialType: EnumMaterialType.WeeklyBossDrop,
-	imageSrc: "weekly_hollowflower_seed.png",
+	imageSrc: "weekly_hollowflower_seed.webp",
 	sources: ['Anomaly Pilgrimage: "Amber Broodmother"'],
 }
 
@@ -358,7 +358,7 @@ export const eliteHunterGuide: Material = {
 	name: "Elite Hunter Guide",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.CharacterExp,
-	imageSrc: "exp_elite_hunter_guide.png",
+	imageSrc: "exp_elite_hunter_guide.webp",
 	sources: [
 		"Houdinii's Magic Stage",
 		"Hunter Exchange",
@@ -372,7 +372,7 @@ export const seniorHunterGuide: Material = {
 	name: "Senior Hunter Guide",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.CharacterExp,
-	imageSrc: "exp_senior_hunter_guide.png",
+	imageSrc: "exp_senior_hunter_guide.webp",
 	sources: [
 		"Houdinii's Magic Stage",
 		"Hunter Exchange",
@@ -386,7 +386,7 @@ export const risingHunterGuide: Material = {
 	name: "Rising Hunter Guide",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.CharacterExp,
-	imageSrc: "exp_rising_hunter_guide.png",
+	imageSrc: "exp_rising_hunter_guide.webp",
 	sources: [
 		"Houdinii's Magic Stage",
 		"Hunter Exchange",
@@ -407,7 +407,7 @@ export const paradoxicalWhispers: Material = {
 	name: "Paradoxical Whispers",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.CharacterAscension,
-	imageSrc: "ascension_paradoxical_whispers.png",
+	imageSrc: "ascension_paradoxical_whispers.webp",
 	sources: ["Anomaly Drop", "Crafting", "Hunter Exchange"],
 	linkedMaterials: ["obscure_whispers", "lost_whispers"],
 }
@@ -417,7 +417,7 @@ export const obscureWhispers: Material = {
 	name: "Obscure Whispers",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.CharacterAscension,
-	imageSrc: "ascension_obscure_whispers.png",
+	imageSrc: "ascension_obscure_whispers.webp",
 	sources: ["Anomaly Drop", "Crafting", "Hunter Exchange"],
 	linkedMaterials: ["paradoxical_whispers", "lost_whispers"],
 }
@@ -427,7 +427,7 @@ export const lostWhispers: Material = {
 	name: "Lost Whispers",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.CharacterAscension,
-	imageSrc: "ascension_lost_whispers.png",
+	imageSrc: "ascension_lost_whispers.webp",
 	sources: ["Anomaly Drop", "Crafting", "Hunter Exchange"],
 	linkedMaterials: ["paradoxical_whispers", "obscure_whispers"],
 }
@@ -443,7 +443,7 @@ export const chaosSilhouette: Material = {
 	name: "Chaos Silhouette",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.CharacterAscension,
-	imageSrc: "ascension_chaos_silhouette.png",
+	imageSrc: "ascension_chaos_silhouette.webp",
 	sources: ["Anomaly Drop", "Crafting", "Hunter Exchange"],
 	linkedMaterials: ["blurred_silhouette", "fading_silhouette"],
 }
@@ -453,7 +453,7 @@ export const blurredSilhouette: Material = {
 	name: "Blurred Silhouette",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.CharacterAscension,
-	imageSrc: "ascension_blurred_silhouette.png",
+	imageSrc: "ascension_blurred_silhouette.webp",
 	sources: ["Anomaly Drop", "Crafting", "Hunter Exchange"],
 	linkedMaterials: ["chaos_silhouette", "fading_silhouette"],
 }
@@ -463,7 +463,7 @@ export const fadingSilhouette: Material = {
 	name: "Fading Silhouette",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.CharacterAscension,
-	imageSrc: "ascension_fading_silhouette.png",
+	imageSrc: "ascension_fading_silhouette.webp",
 	sources: ["Anomaly Drop", "Crafting", "Hunter Exchange"],
 	linkedMaterials: ["chaos_silhouette", "blurred_silhouette"],
 }
@@ -479,7 +479,7 @@ export const distortedNumeral: Material = {
 	name: "Distorted Numeral",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.CharacterAscension,
-	imageSrc: "ascension_distorted_numeral.png",
+	imageSrc: "ascension_distorted_numeral.webp",
 	sources: ["Anomaly Drop", "Crafting", "Hunter Exchange"],
 	linkedMaterials: ["unsolved_numeral", "blurred_numeral"],
 }
@@ -489,7 +489,7 @@ export const unsolvedNumeral: Material = {
 	name: "Unsolved Numeral",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.CharacterAscension,
-	imageSrc: "ascension_unsolved_numeral.png",
+	imageSrc: "ascension_unsolved_numeral.webp",
 	sources: ["Anomaly Drop", "Crafting", "Hunter Exchange"],
 	linkedMaterials: ["distorted_numeral", "blurred_numeral"],
 }
@@ -499,7 +499,7 @@ export const blurredNumeral: Material = {
 	name: "Blurred Numeral",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.CharacterAscension,
-	imageSrc: "ascension_blurred_numeral.png",
+	imageSrc: "ascension_blurred_numeral.webp",
 	sources: ["Anomaly Drop", "Crafting", "Hunter Exchange"],
 	linkedMaterials: ["distorted_numeral", "unsolved_numeral"],
 }
@@ -515,7 +515,7 @@ export const transcendentDelusions: Material = {
 	name: "Transcendent Delusions",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.CharacterAscension,
-	imageSrc: "ascension_transcendent_delusions.png",
+	imageSrc: "ascension_transcendent_delusions.webp",
 	sources: ["Anomaly Drop", "Crafting", "Hunter Exchange"],
 	linkedMaterials: ["yearning_delusions", "suspended_delusions"],
 }
@@ -525,7 +525,7 @@ export const yearningDelusions: Material = {
 	name: "Yearning Delusions",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.CharacterAscension,
-	imageSrc: "ascension_yearning_delusions.png",
+	imageSrc: "ascension_yearning_delusions.webp",
 	sources: ["Anomaly Drop", "Crafting", "Hunter Exchange"],
 	linkedMaterials: ["transcendent_delusions", "suspended_delusions"],
 }
@@ -535,7 +535,7 @@ export const suspendedDelusions: Material = {
 	name: "Suspended Delusions",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.CharacterAscension,
-	imageSrc: "ascension_suspended_delusions.png",
+	imageSrc: "ascension_suspended_delusions.webp",
 	sources: ["Anomaly Drop", "Crafting", "Hunter Exchange"],
 	linkedMaterials: ["transcendent_delusions", "yearning_delusions"],
 }
@@ -552,7 +552,7 @@ export const waterMoonPick: Material = {
 	name: "Water Moon Pick",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.BossDrop,
-	imageSrc: "boss_water_moon_pick.png",
+	imageSrc: "boss_water_moon_pick.webp",
 	sources: ['Anomaly Hunt: "Beat King"', "Material Selection Box"],
 }
 
@@ -561,7 +561,7 @@ export const chargingKnightSparkPlug: Material = {
 	name: "Charging Knight Spark Plug",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.BossDrop,
-	imageSrc: "boss_charging_knight_spark_plug.png",
+	imageSrc: "boss_charging_knight_spark_plug.webp",
 	sources: ['Anomaly Hunt: "Headless Rider"', "Material Selection Box"],
 }
 
@@ -570,7 +570,7 @@ export const confessionalFLowerSeed: Material = {
 	name: "Confessional Flower Seed",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.BossDrop,
-	imageSrc: "boss_confessional_flower_seed.png",
+	imageSrc: "boss_confessional_flower_seed.webp",
 	sources: ['Anomaly Hunt: "Serenetti"', "Material Selection Box"],
 }
 
@@ -579,7 +579,7 @@ export const aPageFromDelusionsShore: Material = {
 	name: "A Page from Delusion's Shore",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.BossDrop,
-	imageSrc: "boss_a_page_from_delusions_shore.png",
+	imageSrc: "boss_a_page_from_delusions_shore.webp",
 	sources: ['Anomaly Hunt: "Black Tome"', "Material Selection Box"],
 }
 
@@ -588,7 +588,7 @@ export const tearOfTheSea: Material = {
 	name: "Tear of The Sea",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.BossDrop,
-	imageSrc: "boss_tear_of_the_sea.png",
+	imageSrc: "boss_tear_of_the_sea.webp",
 	sources: ['Anomaly Hunt: "Sea Prisoner"', "Material Selection Box"],
 }
 
@@ -597,7 +597,7 @@ export const nestGuardFragment: Material = {
 	name: "Nest Guard Fragment",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.BossDrop,
-	imageSrc: "boss_nest_guard_fragment.png",
+	imageSrc: "boss_nest_guard_fragment.webp",
 	sources: ['Anomaly Hunt: "Nestbound Bird"', "Material Selection Box"],
 }
 
@@ -606,7 +606,7 @@ export const colorfulTicketStub: Material = {
 	name: "Colorful Ticket Stub",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.BossDrop,
-	imageSrc: "boss_colorful_ticket_stub.png",
+	imageSrc: "boss_colorful_ticket_stub.webp",
 	sources: ['Anomaly Hunt: "Swallowtail"', "Material Selection Box"],
 }
 
@@ -616,7 +616,7 @@ export const expansionCore: Material = {
 	name: "Expansion Core",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.Substitute,
-	imageSrc: "convert_expansion_core.png",
+	imageSrc: "convert_expansion_core.webp",
 	sources: ["Hunter Exchange"],
 }
 
@@ -625,7 +625,7 @@ export const heterogeneousUnit: Material = {
 	name: "Heterogeneous Unit",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.Substitute,
-	imageSrc: "convert_heterogeneous_unit.png",
+	imageSrc: "convert_heterogeneous_unit.webp",
 	sources: ["999 Nights", "Events"],
 }
 
@@ -638,7 +638,7 @@ export const anomalyPilgrimageSelectionBox: Material = {
 	name: "Anomaly Pilgrimage Material Selection Box",
 	rarity: EnumRarity.Epic,
 	materialType: EnumMaterialType.Substitute,
-	imageSrc: "box_anomaly_material.png",
+	imageSrc: "box_anomaly_material.webp",
 	showOptionsBadge: true,
 	sources: ["Ebisu Auction House", "Events"],
 	selectionOptions: each(
@@ -654,7 +654,7 @@ export const anomalyPilgrimageSelectionBox2: Material = {
 	name: "Anomaly Pilgrimage Material Selection Box II",
 	rarity: EnumRarity.Epic,
 	materialType: EnumMaterialType.Substitute,
-	imageSrc: "box_anomaly_material.png",
+	imageSrc: "box_anomaly_material.webp",
 	showOptionsBadge: true,
 	sources: ["Events"],
 	selectionOptions: each(
@@ -671,7 +671,7 @@ export const anomalyHuntSelectionBox: Material = {
 	name: "Anomaly Hunt Material Selection Box",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.Substitute,
-	imageSrc: "box_anomaly_material.png",
+	imageSrc: "box_anomaly_material.webp",
 	showOptionsBadge: true,
 	sources: ["Hunter Exchange"],
 	selectionOptions: each(
@@ -692,7 +692,7 @@ export const developmentExpSelectionBox: Material = {
 	name: "Development EXP Selection Box I",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.Substitute,
-	imageSrc: "box_development_exp.png",
+	imageSrc: "box_development_exp.webp",
 	sources: ["Circle Bounty"],
 	selectionOptions: [
 		...each(15, "senior_hunter_guide", "colorless_dye"),
@@ -706,7 +706,7 @@ export const developmentExpSelectionBox2: Material = {
 	name: "Development EXP Selection Box II",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.Substitute,
-	imageSrc: "box_development_exp_2.png",
+	imageSrc: "box_development_exp_2.webp",
 	sources: ["Circle Bounty"],
 	selectionOptions: [
 		...each(15, "elite_hunter_guide", "chaotic_dye"),
@@ -719,7 +719,7 @@ export const anomalyMaterialSelectionBox: Material = {
 	name: "Anomaly Material Selection Box I",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.Substitute,
-	imageSrc: "box_anomaly_ascension.png",
+	imageSrc: "box_anomaly_ascension.webp",
 	sources: ["Circle Bounty", "Hunter Exchange"],
 	selectionOptions: each(
 		1,
@@ -735,7 +735,7 @@ export const arcAscensionSelectionBox: Material = {
 	name: "Arc Ascension Material Selection Box I",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.Substitute,
-	imageSrc: "box_arc_ascension.png",
+	imageSrc: "box_arc_ascension.webp",
 	sources: ["Circle Bounty", "Hunter Exchange"],
 	selectionOptions: each(
 		1,
@@ -752,7 +752,7 @@ export const esperMaterialSelectionBox: Material = {
 	name: "Character Esper Material Selection Box I",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.Substitute,
-	imageSrc: "box_esper_material.png",
+	imageSrc: "box_esper_material.webp",
 	sources: ["Circle Bounty", "Hunter Exchange"],
 	selectionOptions: each(
 		1,
@@ -769,7 +769,7 @@ export const esperAbilitySelectionBox: Material = {
 	name: "Character Esper Ability Selection Box I",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.Substitute,
-	imageSrc: "box_esper_ability.png",
+	imageSrc: "box_esper_ability.webp",
 	sources: ["Circle Bounty"],
 	selectionOptions: each(
 		8,
@@ -791,7 +791,7 @@ export const esperAbilitySelectionBox2: Material = {
 	name: "Character Esper Ability Selection Box II",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.Substitute,
-	imageSrc: "box_esper_ability_2.png",
+	imageSrc: "box_esper_ability_2.webp",
 	sources: ["Circle Bounty"],
 	selectionOptions: each(
 		10,
@@ -814,7 +814,7 @@ export const theOliveBranch: Material = {
 	name: "The Olive Branch",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_the_olive_branch.png",
+	imageSrc: "skill_the_olive_branch.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["doves_flutter", "nestlings_longing"],
 }
@@ -824,7 +824,7 @@ export const dovesFlutter: Material = {
 	name: "Dove's Flutter",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_doves_flutter.png",
+	imageSrc: "skill_doves_flutter.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["the_olive_branch", "nestlings_longing"],
 }
@@ -834,7 +834,7 @@ export const nestlingsLonging: Material = {
 	name: "Nestling's Longing",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_nestlings_longing.png",
+	imageSrc: "skill_nestlings_longing.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["the_olive_branch", "doves_flutter"],
 }
@@ -850,7 +850,7 @@ export const whiteRose: Material = {
 	name: "White Rose",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_white_rose.png",
+	imageSrc: "skill_white_rose.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["co", "fng"],
 }
@@ -860,7 +860,7 @@ export const co: Material = {
 	name: "CO",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_co.png",
+	imageSrc: "skill_co.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["white_rose", "fng"],
 }
@@ -870,7 +870,7 @@ export const fng: Material = {
 	name: "FNG",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_fng.png",
+	imageSrc: "skill_fng.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["white_rose", "co"],
 }
@@ -882,7 +882,7 @@ export const blackHat: Material = {
 	name: "Black Hat",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_black_hat.png",
+	imageSrc: "skill_black_hat.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["known_weariness", "first_expectations"],
 }
@@ -892,7 +892,7 @@ export const knownWeariness: Material = {
 	name: "Known Weariness",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_known_weariness.png",
+	imageSrc: "skill_known_weariness.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["black_hat", "first_expectations"],
 }
@@ -902,7 +902,7 @@ export const firstExpectations: Material = {
 	name: "First Expectations",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_first_expectations.png",
+	imageSrc: "skill_first_expectations.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["black_hat", "known_weariness"],
 }
@@ -918,7 +918,7 @@ export const heartRacingNight: Material = {
 	name: "Heart-Racing Night",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_heart_racing_night.png",
+	imageSrc: "skill_heart_racing_night.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["resonance_of_faith", "synchronicity_of_thought"],
 }
@@ -928,7 +928,7 @@ export const resonanceOfFaith: Material = {
 	name: "Resonance of Faith",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_resonance_of_faith.png",
+	imageSrc: "skill_resonance_of_faith.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["heart_racing_night", "synchronicity_of_thought"],
 }
@@ -938,7 +938,7 @@ export const synchronicityOfThought: Material = {
 	name: "Synchronicity of Thought",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_synchronicity_of_thought.png",
+	imageSrc: "skill_synchronicity_of_thought.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["heart_racing_night", "resonance_of_faith"],
 }
@@ -954,7 +954,7 @@ export const theSecondSelf: Material = {
 	name: "The Second Self",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_the_second_self.png",
+	imageSrc: "skill_the_second_self.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["suspended_whispers", "hesitation_of_the_waves"],
 }
@@ -964,7 +964,7 @@ export const suspendedWhispers: Material = {
 	name: "Suspended Whispers",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_suspended_whispers.png",
+	imageSrc: "skill_suspended_whispers.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["the_second_self", "hesitation_of_the_waves"],
 }
@@ -974,7 +974,7 @@ export const hesitationOfTheWaves: Material = {
 	name: "Hesitation of the Waves",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "skill_hesitation_of_the_waves.png",
+	imageSrc: "skill_hesitation_of_the_waves.webp",
 	sources: ["Houdinii's Schemes", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["the_second_self", "suspended_whispers"],
 }
@@ -990,7 +990,7 @@ export const dreamlessSeed: Material = {
 	name: "Dreamless Seed",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.Talent,
-	imageSrc: "city_dreamless_seed.png",
+	imageSrc: "city_dreamless_seed.webp",
 	sources: ["Daily Activity", "Fair Exchange", "Hunter Exchange"],
 }
 
@@ -1000,7 +1000,7 @@ export const goldenAppleSeed: Material = {
 	name: "Golden Apple Seed",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_golden_appleseed.png",
+	imageSrc: "wpascension_golden_appleseed.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["silver_apple_seed", "iron_apple_seed"],
 }
@@ -1010,7 +1010,7 @@ export const silverAppleSeed: Material = {
 	name: "Silver Apple Seed",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_silver_appleseed.png",
+	imageSrc: "wpascension_silver_appleseed.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["golden_apple_seed", "iron_apple_seed"],
 }
@@ -1020,7 +1020,7 @@ export const ironAppleSeed: Material = {
 	name: "Iron Apple Seed",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_iron_appleseed.png",
+	imageSrc: "wpascension_iron_appleseed.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["golden_apple_seed", "silver_apple_seed"],
 }
@@ -1036,7 +1036,7 @@ export const harmony: Material = {
 	name: "Harmony",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_harmony.png",
+	imageSrc: "wpascension_harmony.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["versey", "beaty"],
 }
@@ -1046,7 +1046,7 @@ export const versey: Material = {
 	name: "Versey",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_versey.png",
+	imageSrc: "wpascension_versey.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["harmony", "beaty"],
 }
@@ -1056,7 +1056,7 @@ export const beaty: Material = {
 	name: "Beaty",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_beaty.png",
+	imageSrc: "wpascension_beaty.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["harmony", "versey"],
 }
@@ -1068,7 +1068,7 @@ export const liquidDreamCan: Material = {
 	name: "Liquid Dream Can",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_liquid_dream_can.png",
+	imageSrc: "wpascension_liquid_dream_can.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["liquid_dream_travel_kit", "liquid_dream_trial_kit"],
 }
@@ -1078,7 +1078,7 @@ export const liquidDreamTravelKit: Material = {
 	name: "Liquid Dream Travel Kit",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_liquid_dream_travel_kit.png",
+	imageSrc: "wpascension_liquid_dream_travel_kit.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["liquid_dream_can", "liquid_dream_trial_kit"],
 }
@@ -1088,7 +1088,7 @@ export const liquidDreamTrialKit: Material = {
 	name: "Liquid Dream Trial Kit",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_liquid_dream_trial_kit.png",
+	imageSrc: "wpascension_liquid_dream_trial_kit.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["liquid_dream_can", "liquid_dream_travel_kit"],
 }
@@ -1104,7 +1104,7 @@ export const specialColdDessert: Material = {
 	name: "Special Cold Dessert",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_special_cold_dessert.png",
+	imageSrc: "wpascension_special_cold_dessert.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["plain_cold_dessert", "flavorless_cold_dessert"],
 }
@@ -1114,7 +1114,7 @@ export const plainColdDessert: Material = {
 	name: "Plain Cold Dessert",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_plain_cold_dessert.png",
+	imageSrc: "wpascension_plain_cold_dessert.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["special_cold_dessert", "flavorless_cold_dessert"],
 }
@@ -1124,7 +1124,7 @@ export const flavorlessColdDessert: Material = {
 	name: "Flavorless Cold Dessert",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_flavorless_cold_dessert.png",
+	imageSrc: "wpascension_flavorless_cold_dessert.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["special_cold_dessert", "plain_cold_dessert"],
 }
@@ -1140,7 +1140,7 @@ export const collectorsDramaCore: Material = {
 	name: "Collector's Drama Core",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_collectors_drama_core.png",
+	imageSrc: "wpascension_collectors_drama_core.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["master_drama_core", "beginner_drama_core"],
 }
@@ -1150,7 +1150,7 @@ export const masterDramaCore: Material = {
 	name: "Master Drama Core",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_master_drama_core.png",
+	imageSrc: "wpascension_master_drama_core.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["collectors_drama_core", "beginner_drama_core"],
 }
@@ -1160,7 +1160,7 @@ export const beginnerDramaCore: Material = {
 	name: "Beginner Drama Core",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.WeaponAscension,
-	imageSrc: "wpascension_beginner_drama_core.png",
+	imageSrc: "wpascension_beginner_drama_core.webp",
 	sources: ["Bubble Can Factory", "Hunter Exchange", "Material Selection Box"],
 	linkedMaterials: ["collectors_drama_core", "master_drama_core"],
 }
@@ -1177,7 +1177,7 @@ export const chaoticDye: Material = {
 	name: "Chaotic Dye",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.WeaponExp,
-	imageSrc: "wpexp_chaotic_dye.png",
+	imageSrc: "wpexp_chaotic_dye.webp",
 	sources: [
 		"Houdinii's Magic Stage",
 		"Hunter Exchange",
@@ -1191,7 +1191,7 @@ export const colorlessDye: Material = {
 	name: "Colorless Dye",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.WeaponExp,
-	imageSrc: "wpexp_colorless_dye.png",
+	imageSrc: "wpexp_colorless_dye.webp",
 	sources: [
 		"Houdinii's Magic Stage",
 		"Hunter Exchange",
@@ -1205,7 +1205,7 @@ export const lightDye: Material = {
 	name: "Light Dye",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.WeaponExp,
-	imageSrc: "wpexp_light_dye.png",
+	imageSrc: "wpexp_light_dye.webp",
 	sources: [
 		"Houdinii's Magic Stage",
 		"Hunter Exchange",

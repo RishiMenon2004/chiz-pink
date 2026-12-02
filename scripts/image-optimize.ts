@@ -8,6 +8,7 @@ export type ImagePresetKey =
 	| "characterBackground"
 	| "arc"
 	| "event"
+	| "material"
 
 export type ImagePreset = {
 	format: "webp" | "png"
@@ -51,6 +52,13 @@ export const IMAGE_PRESETS: Record<ImagePresetKey, ImagePreset> = {
 		maxWidth: 1920,
 		maxHeight: 1080,
 		quality: 80,
+		effort: 6,
+	},
+	material: {
+		format: "webp",
+		maxWidth: 256,
+		maxHeight: 256,
+		quality: 82,
 		effort: 6,
 	},
 }

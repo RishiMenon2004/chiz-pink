@@ -4,7 +4,7 @@ import Image, { type ImageProps } from "next/image"
 
 import type { Material } from "@/types/item"
 
-const PLACEHOLDER_SRC = "/materials/placeholder.png"
+const PLACEHOLDER_SRC = "/materials/placeholder.webp"
 
 type MaterialIconProps = Omit<ImageProps, "src" | "alt"> & {
 	alt?: string
@@ -23,6 +23,7 @@ export function MaterialIcon({
 		<Image
 			src={`/materials/${material.imageSrc}`}
 			alt={alt ?? `${material.id} icon`}
+			unoptimized
 			onError={(e) => {
 				const target = e.currentTarget
 				if (target.src.endsWith(PLACEHOLDER_SRC)) return

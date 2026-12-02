@@ -23,6 +23,7 @@ const TARGETS: { dir: string; preset: ImagePresetKey }[] = [
 	{ dir: "public/characters/background", preset: "characterBackground" },
 	{ dir: "public/arcs", preset: "arc" },
 	{ dir: "public/events", preset: "event" },
+	{ dir: "public/materials", preset: "material" },
 ]
 
 function walkFiles(dir: string, extension: string): string[] {

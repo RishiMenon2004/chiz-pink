@@ -246,9 +246,10 @@ export function CurrencyBox({ currency }: { currency: Material }) {
 						<div className="tooltip-source">
 							<Image
 								className={styles.dice}
-								src={"/materials/rewards/dice_limited.png"}
+								src={"/materials/rewards/dice_limited.webp"}
 								width={24}
 								height={24}
+								unoptimized
 								alt={t("layout.materialTooltip.sourceAlt", { name: getMaterialName(currency, t) })}
 							/>
 							{t("layout.currencyBox.solidDice", {

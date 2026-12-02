@@ -31,7 +31,7 @@ const APP_SHELL_ASSETS = [
 	"/favicon.png",
 
 	//placeholders
-	"/materials/placeholder.png",
+	"/materials/placeholder.webp",
 	"/arcs/placeholder.webp",
 	"/characters/avatar/placeholder.webp",
 
@@ -280,7 +280,7 @@ function placeholderForPath(path) {
 	if (path.startsWith("/characters/avatar/"))
 		return "/characters/avatar/placeholder.webp"
 	if (path.startsWith("/arcs/")) return "/arcs/placeholder.webp"
-	if (path.startsWith("/materials/")) return "/materials/placeholder.png"
+	if (path.startsWith("/materials/")) return "/materials/placeholder.webp"
 	return null
 }
 

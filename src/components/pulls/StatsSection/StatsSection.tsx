@@ -411,6 +411,7 @@ export function StatsSection() {
 										src={`/materials/${annulith.imageSrc}`}
 										width={24}
 										height={24}
+										unoptimized
 										alt={annulith.name}
 										className={styles.statIcon}
 									/>
