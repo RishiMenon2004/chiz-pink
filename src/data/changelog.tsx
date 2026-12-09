@@ -95,4 +95,10 @@ export const ChangeLogs = {
 		"<tag>NEW</> More of Chiz.Pink is now in Português (Brasil): elements, arc types, checklist tasks, and materials",
 		"<tag color='#ffbd47'>FIX</> Fixed pulls on concurrent banners sometimes not being matched to the right banner",
 	],
+	"1.2.7": [
+		"<ntetag>NTE</> Events Added for <itag color='#9e2525'>Patch 1.6</>",
+		"<ntetag>NTE</> Preview Arcs: e8-Q# & The Flower Theater",
+		"<ntetag>NTE</> Added Weekly Boss material: Smoldering Branches",
+		"<tag>NEW</> Nitsa & Ellie can now be added in the planner",
+	],
 }

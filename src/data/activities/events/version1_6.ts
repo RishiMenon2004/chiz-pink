@@ -9,7 +9,7 @@ const timings = patchTimings.version1_6
 
 export const events: EventData[] = [
 	{
-		name: "Version 1.6",
+		name: 'Version 1.6 ("Crimson Vows and Final Bows")',
 		type: "Patch",
 		getStartDate: timings.phase1Start,
 		getEndDate: timings.phase2End,
