@@ -16,6 +16,48 @@ import {
 import { EnumArcType } from "./arc"
 
 const allArcs: Record<string, Arc> = {
+	e8q3: {
+		isPlaceholder: true,
+		id: "e8q3",
+		imageSrc: "placeholder.webp",
+		name: "e8=Q#",
+		rarity: EnumRarity.Epic,
+		type: EnumArcType.Solid,
+		baseAtk: 0,
+		mainAttribute: {
+			attribute: EnumStatAttribute.ATK,
+			baseValue: 0,
+		},
+		ascensionMaterialSet1: ascAppleSeedSet,
+		ascensionMaterialSet2: ascAppleSeedSet,
+		effect: {
+			name: "Details to be announced.",
+			description: "Details to be announced.",
+			values: {},
+		},
+	},
+
+	the_flower_theater: {
+		isPlaceholder: true,
+		id: "the_flower_theater",
+		imageSrc: "placeholder.webp",
+		name: "The Flower Theater",
+		rarity: EnumRarity.Epic,
+		type: EnumArcType.Condensate,
+		baseAtk: 0,
+		mainAttribute: {
+			attribute: EnumStatAttribute.ATK,
+			baseValue: 0,
+		},
+		ascensionMaterialSet1: ascAppleSeedSet,
+		ascensionMaterialSet2: ascAppleSeedSet,
+		effect: {
+			name: "Details to be announced.",
+			description: "Details to be announced.",
+			values: {},
+		},
+	},
+
 	dotted_horizon: {
 		id: "dotted_horizon",
 		imageSrc: "dotted_horizon.webp",

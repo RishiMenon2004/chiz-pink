@@ -227,9 +227,10 @@ export const characterBanners: CharacterBannerData[] = [
 
 	//v1.6
 	{
-		name: "Phase 1: Nitsa",
+		name: "Theory of Fluidity: Nitsa",
 		type: "Gacha",
 		rateupItem: "nitsa",
+		arcBanner: { name: "Endgame Special", rateupItem: "e8q3" },
 		getStartDate: getPhase1Start("version1_6"),
 		getEndDate: getPhase1End("version1_6"),
 		eventImage: "version1.6/gacha_nitsa.webp",
@@ -237,14 +238,37 @@ export const characterBanners: CharacterBannerData[] = [
 		yOffset: "22%",
 	},
 	{
-		name: "Phase 2: Ellie",
+		name: "The Paradox of Puppetry: Ellie",
 		type: "Gacha",
 		rateupItem: "ellie",
+		arcBanner: { name: "Bouquet Special", rateupItem: "the_flower_theater" },
 		getStartDate: getPhase2Start("version1_6"),
 		getEndDate: getPhase2End("version1_6"),
 		eventImage: "version1.6/gacha_ellie.webp",
 		themeColor: "#83d8ed",
 		yOffset: "27.5%",
+	},
+	{
+		name: "The Lifeline",
+		type: "Gacha",
+		rateupItem: "iroi",
+		arcBanner: { name: "Dreamgate Special", rateupItem: "the_wrong_gate" },
+		getStartDate: getPhase1Start("version1_6"),
+		getEndDate: getPhase1End("version1_6"),
+		eventImage: "version1.6/gacha_iroi.webp",
+		themeColor: "#c44a71",
+		yOffset: "22%",
+	},
+	{
+		name: "Alluring Shadow: Zankou",
+		type: "Gacha",
+		rateupItem: "zankou",
+		arcBanner: { name: "Spellbound Special", rateupItem: "ravenous_blade" },
+		getStartDate: getPhase2Start("version1_6"),
+		getEndDate: getPhase2End("version1_6"),
+		eventImage: "version1.6/gacha_zankou.webp",
+		themeColor: "#f25b5e",
+		yOffset: "23%",
 	},
 ]
 

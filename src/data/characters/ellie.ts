@@ -3,17 +3,15 @@ import { EnumRarity } from "../items"
 import { EnumCharacterElement } from "./character"
 import { EnumArcType } from "../arcs"
 import {
-	ascWhispersSet,
-	goodBoyStamp,
-	talentBirdSet,
-	waterMoonPick,
+	ascNumeralSet,
+	colorfulTicketStub,
+	smolderingBranches,
+	talentMagicSet,
 } from "../items/materials"
 import { placeholderAbilities } from "./placeholder"
 
 export const ellie: Character = {
 	isPlaceholder: true,
-	hasPlaceholderArcType: true,
-	hasPlaceholderMaterials: true,
 	id: "ellie",
 	imageSrc: "ellie.webp",
 	name: "Ellie",
@@ -21,10 +19,10 @@ export const ellie: Character = {
 	description: "Details to be announced.",
 	rarity: EnumRarity.Epic,
 	element: EnumCharacterElement.INCANTATION,
-	arcType: EnumArcType.Solid,
-	ascensionMaterialSet: ascWhispersSet,
-	ascensionBossMaterial: waterMoonPick,
-	talentMaterialSet: talentBirdSet,
-	talentBossMaterial: goodBoyStamp,
+	arcType: EnumArcType.Condensate,
+	ascensionMaterialSet: ascNumeralSet,
+	ascensionBossMaterial: colorfulTicketStub,
+	talentMaterialSet: talentMagicSet,
+	talentBossMaterial: smolderingBranches,
 	abilities: placeholderAbilities,
 }

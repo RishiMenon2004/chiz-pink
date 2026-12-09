@@ -100,7 +100,7 @@ export const BTRTimeline: EventData[] = [
 		getEndDate: (server) => serverEOD(server, 31, 12, 2026),
 	},
 	{
-		name: "TBA",
+		name: "Muted Circle",
 		type: "BTR",
 		getStartDate: (server) => serverSOD(server, 31, 12, 2026),
 		getEndDate: (server) => serverEOD(server, 14, 1, 2027),
