@@ -57,7 +57,7 @@
 		{
 			"character": "iroi",
 			"phase": 1,
-			"name": "The Lifeline",
+			"name": "The Lifeline: Iroi (Rerun)",
 			"arcBanner": { "arc": "the_wrong_gate", "name": "Dreamgate Special" },
 			"yOffset": "22%",
 			"themeColor": "#c44a71"
@@ -65,7 +65,7 @@
 		{
 			"character": "zankou",
 			"phase": 2,
-			"name": "Alluring Shadow: Zankou",
+			"name": "Alluring Shadows: Zankou (Rerun)",
 			"arcBanner": { "arc": "ravenous_blade", "name": "Spellbound Special" },
 			"themeColor": "#f25b5e",
 			"yOffset": "23%"

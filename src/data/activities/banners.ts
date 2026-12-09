@@ -249,7 +249,7 @@ export const characterBanners: CharacterBannerData[] = [
 		yOffset: "27.5%",
 	},
 	{
-		name: "The Lifeline",
+		name: "The Lifeline: Iroi (Rerun)",
 		type: "Gacha",
 		rateupItem: "iroi",
 		arcBanner: { name: "Dreamgate Special", rateupItem: "the_wrong_gate" },
@@ -260,7 +260,7 @@ export const characterBanners: CharacterBannerData[] = [
 		yOffset: "22%",
 	},
 	{
-		name: "Alluring Shadow: Zankou",
+		name: "Alluring Shadows: Zankou (Rerun)",
 		type: "Gacha",
 		rateupItem: "zankou",
 		arcBanner: { name: "Spellbound Special", rateupItem: "ravenous_blade" },
