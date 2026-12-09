@@ -67,17 +67,6 @@
 	user-select: none;
 }
 
-.sectionConfig {
-	display: flex;
-	align-items: center;
-	gap: 0.4rem;
-	font-family: var(--font-barlow-condensed);
-	font-style: italic;
-	font-weight: 300;
-	cursor: var(--pointer-cursor);
-	user-select: none;
-}
-
 @container (width < 500) {
 	.section {
 		.sectionTitleRow {

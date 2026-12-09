@@ -8,7 +8,8 @@ import { parseDescription } from "@/helpers/parseDescription"
 
 import { useT } from "@/contexts"
 
-import pageStyles from "@/app/[lang]/page.module.css"
+import { SectionPanel } from "@/components/layout/SectionPanel"
+
 import styles from "../profile.module.css"
 
 export function ArcEffect({ effect }: { effect: Arc["effect"] }) {
@@ -19,10 +20,11 @@ export function ArcEffect({ effect }: { effect: Arc["effect"] }) {
 	const t = useT()
 
 	return (
-		<section className={`metallic-panel ${pageStyles.section}`}>
-			<div className={pageStyles.sectionTitleRow}>
-				<h2 className={pageStyles.sectionTitle}>{t("profile.arc.effect")}</h2>
-				{tiers.length > 1 && (
+		<SectionPanel
+			as="section"
+			title={t("profile.arc.effect")}
+			action={
+				tiers.length > 1 && (
 					<div
 						className={styles.tierSelector}
 						role="group"
@@ -50,8 +52,8 @@ export function ArcEffect({ effect }: { effect: Arc["effect"] }) {
 							))}
 						</div>
 					</div>
-				)}
-			</div>
+				)
+			}>
 			<div className={`inset-control ${styles.panelBody}`}>
 				<article className={styles.ability}>
 					<header className={styles.abilityHeader}>
@@ -63,6 +65,6 @@ export function ArcEffect({ effect }: { effect: Arc["effect"] }) {
 					</p>
 				</article>
 			</div>
-		</section>
+		</SectionPanel>
 	)
 }

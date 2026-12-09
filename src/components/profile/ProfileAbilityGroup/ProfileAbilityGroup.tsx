@@ -4,9 +4,10 @@ import { KeyboardEvent, useId, useRef, useState } from "react"
 
 import type { Ability } from "@/types/character"
 
+import { SectionPanel } from "@/components/layout/SectionPanel"
+
 import { ProfileAbility } from "../ProfileAbility"
 
-import pageStyles from "@/app/[lang]/page.module.css"
 import styles from "../profile.module.css"
 
 export type AbilityEntry = [kind: string, ability: Ability | undefined]
@@ -53,10 +54,11 @@ export function ProfileAbilityGroup({
 	}
 
 	return (
-		<section className={`metallic-panel ${pageStyles.section}`}>
-			<div className={pageStyles.sectionTitleRow}>
-				<h2 className={pageStyles.sectionTitle}>{title}</h2>
-				{hasTabs && (
+		<SectionPanel
+			as="section"
+			title={title}
+			action={
+				hasTabs && (
 					<div
 						role="tablist"
 						aria-label={title}
@@ -80,8 +82,8 @@ export function ProfileAbilityGroup({
 							</button>
 						))}
 					</div>
-				)}
-			</div>
+				)
+			}>
 			<div
 				className={`inset-control ${styles.panelBody}`}
 				{...(hasTabs && {
@@ -91,6 +93,6 @@ export function ProfileAbilityGroup({
 				})}>
 				<ProfileAbility kind={activeKind} ability={activeAbility} showKind={!hasTabs} />
 			</div>
-		</section>
+		</SectionPanel>
 	)
 }

@@ -11,7 +11,8 @@ import { formatLocale } from "@/helpers/locale"
 
 import { useLocale, useT } from "@/contexts"
 
-import pageStyles from "@/app/[lang]/page.module.css"
+import { SectionPanel } from "@/components/layout/SectionPanel"
+
 import styles from "../profile.module.css"
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -94,17 +95,14 @@ export function ProfileBannerHistory({
 	const numbers = new Intl.NumberFormat(formatLocale(locale))
 
 	return (
-		<section
-			className={`metallic-panel ${pageStyles.section}`}
+		<SectionPanel
+			as="section"
+			title={t("profile.bannerHistory.title")}
 			style={
 				{
 					"--theme-color": themeColor ?? "var(--pink)",
 				} as CSSProperties
-			}
-		>
-			<div className={pageStyles.sectionTitleRow}>
-				<h2 className={pageStyles.sectionTitle}>{t("profile.bannerHistory.title")}</h2>
-			</div>
+			}>
 			<div className={`inset-control ${styles.panelBody} ${styles.bannerHistory}`}>
 				<div className={styles.bannerCounter}>
 					{live ? (
@@ -188,6 +186,6 @@ export function ProfileBannerHistory({
 					</div>
 				</div>
 			</div>
-		</section>
+		</SectionPanel>
 	)
 }

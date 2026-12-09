@@ -16,10 +16,10 @@ import { formatLocale } from "@/helpers/locale"
 import { useLocale, useProfileLevelContext, useT } from "@/contexts"
 
 import { MaterialIcon } from "@/components/layout/MaterialIcon"
+import { SectionPanel } from "@/components/layout/SectionPanel"
 
 import { LEVELS, MAX_LEVEL_INDEX } from "../ProfileLevel"
 
-import pageStyles from "@/app/[lang]/page.module.css"
 import styles from "../profile.module.css"
 
 // Level-up cost only: skills are disabled so the totals match what the
@@ -88,9 +88,10 @@ export function ProfileMaterials({
 	)
 
 	return (
-		<section className={`metallic-panel ${pageStyles.section}`}>
-			<div className={pageStyles.sectionTitleRow}>
-				<h2 className={pageStyles.sectionTitle}>{t("profile.materials.title")}</h2>
+		<SectionPanel
+			as="section"
+			title={t("profile.materials.title")}
+			action={
 				<span className={styles.levelReadout}>
 					{t("profile.materials.levelFrom")}{" "}
 					<span
@@ -100,7 +101,7 @@ export function ProfileMaterials({
 					/>
 					<strong>{t("profile.materials.levelTo", { level: level.label })}</strong>
 				</span>
-			</div>
+			}>
 			<div className={`inset-control ${styles.panelBody}`}>
 				{levelStats && levelStats.length > 0 && (
 					<p className={styles.levelStatsReadout} aria-live="polite">
@@ -172,6 +173,6 @@ export function ProfileMaterials({
 					</ul>
 				)}
 			</div>
-		</section>
+		</SectionPanel>
 	)
 }

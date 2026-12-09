@@ -1,5 +1,3 @@
-import { ReactNode } from "react"
-
 import { useT } from "@/contexts"
 
 import { useArcCatalog, useCharacterCatalog } from "@/components/catalog/useCatalog"
@@ -8,6 +6,7 @@ import { DashFeaturedArcs } from "../DashFeaturedArcs"
 import { DashFeaturedCarousel } from "../DashFeaturedCarousel"
 
 import { LocaleLink } from "@/components/layout/LocaleLink"
+import { SectionPanel } from "@/components/layout/SectionPanel"
 
 import pageStyles from "@/app/[lang]/page.module.css"
 
@@ -18,43 +17,30 @@ export function DashShowcase() {
 
 	if (characters.length === 0 && arcs.length === 0) return null
 
+	const viewAll = (href: string) => (
+		<LocaleLink href={href} className="pill-button">
+			{t("home.showcase.viewAll")}
+		</LocaleLink>
+	)
+
 	return (
 		<div className={pageStyles.twoColumns}>
 			{characters.length > 0 && (
-				<ShowcaseSection title={t("game.characters")} href="/characters">
+				<SectionPanel
+					as="section"
+					title={t("game.characters")}
+					action={viewAll("/characters")}>
 					<DashFeaturedCarousel entries={characters} />
-				</ShowcaseSection>
+				</SectionPanel>
 			)}
 			{arcs.length > 0 && (
-				<ShowcaseSection title={t("game.arcs")} href="/arcs">
+				<SectionPanel
+					as="section"
+					title={t("game.arcs")}
+					action={viewAll("/arcs")}>
 					<DashFeaturedArcs entries={arcs} />
-				</ShowcaseSection>
+				</SectionPanel>
 			)}
 		</div>
-	)
-}
-
-function ShowcaseSection({
-	title,
-	href,
-	children,
-}: {
-	title: string
-	href: string
-	children: ReactNode
-}) {
-	const t = useT()
-	return (
-		<section className={`metallic-panel ${pageStyles.section}`}>
-			<div className={pageStyles.sectionTitleRow}>
-				<h2 className={pageStyles.sectionTitle}>{title}</h2>
-				<LocaleLink
-					href={href}
-					className={`pill-button ${pageStyles.sectionButton}`}>
-					{t("home.showcase.viewAll")}
-				</LocaleLink>
-			</div>
-			{children}
-		</section>
 	)
 }

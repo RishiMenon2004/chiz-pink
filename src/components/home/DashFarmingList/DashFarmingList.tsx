@@ -24,8 +24,8 @@ import { InfoBox } from "@/components/layout/InfoBox"
 import { PlannerMaterialBox } from "@/components/planner/MaterialBox"
 
 import { LocaleLink } from "@/components/layout/LocaleLink"
+import { SectionPanel } from "@/components/layout/SectionPanel"
 
-import pageStyles from "@/app/[lang]/page.module.css"
 import styles from "./DashFarmingList.module.css"
 
 export function DashFarmingList() {
@@ -84,19 +84,20 @@ export function DashFarmingList() {
 	const itemsList = Object.values(items)
 
 	return (
-		<div className={`metallic-panel ${pageStyles.section} ${styles.section}`}>
-			<div className={pageStyles.sectionTitleRow}>
-				<h2 className={pageStyles.sectionTitle}>{t("home.farming.title")}</h2>
+		<SectionPanel
+			className={styles.section}
+			title={t("home.farming.title")}
+			action={
 				<button
 					type="button"
 					style={{
 						visibility: showAll ? "visible" : "hidden",
 					}}
-					className={`pill-button ${pageStyles.sectionButton}`}
+					className="pill-button"
 					onClick={() => setShowAll(false)}>
 					{t("home.farming.collapse")}
 				</button>
-			</div>
+			}>
 			<div
 				ref={listRef}
 				className={`inset-control ${styles.materialsList}`}>
@@ -109,7 +110,7 @@ export function DashFarmingList() {
 					/>
 				</PlannerInventoryProvider>
 			</div>
-		</div>
+		</SectionPanel>
 	)
 }
 

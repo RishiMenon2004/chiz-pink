@@ -19,8 +19,8 @@ import {
 import { useT } from "@/contexts"
 
 import { ModalContainer } from "@/components/layout/Modal"
+import { SectionPanel } from "@/components/layout/SectionPanel"
 
-import pageStyles from "@/app/[lang]/page.module.css"
 import styles from "./DashDailyChecklist.module.css"
 
 function ChecklistItem({
@@ -133,39 +133,39 @@ export function DashDailyChecklist() {
 	const [showEditTasksModal, setShowEditTasksModal] = useState<boolean>(false)
 
 	return (
-		<div className={`metallic-panel ${pageStyles.section}`}>
-			<div className={pageStyles.sectionTitleRow}>
-				<h2 className={pageStyles.sectionTitle}>{t("home.dailyChecklist.title")}</h2>
+		<SectionPanel
+			title={t("home.dailyChecklist.title")}
+			action={
 				<button
 					type="button"
-					className={`pill-button ${pageStyles.sectionButton}`}
+					className="pill-button"
 					onClick={() => setShowEditTasksModal(true)}>
 					{t("checklist.editTasks.button")}
 				</button>
-				{showEditTasksModal &&
-					createPortal(
-						<ModalContainer
-							onClickOut={() => setShowEditTasksModal(false)}>
-							<EditTasksBox>
-								{getAllActivitiesList()
-									.filter(
-										(activity) => activity.type === "Daily"
+			}>
+			{showEditTasksModal &&
+				createPortal(
+					<ModalContainer
+						onClickOut={() => setShowEditTasksModal(false)}>
+						<EditTasksBox>
+							{getAllActivitiesList()
+								.filter(
+									(activity) => activity.type === "Daily"
+								)
+								.slice(1)
+								.map((item) => {
+									return (
+										<ChecklistItem
+											item={item}
+											toggle
+											key={item.id}
+										/>
 									)
-									.slice(1)
-									.map((item) => {
-										return (
-											<ChecklistItem
-												item={item}
-												toggle
-												key={item.id}
-											/>
-										)
-									})}
-							</EditTasksBox>
-						</ModalContainer>,
-						document.body
-					)}
-			</div>
+								})}
+						</EditTasksBox>
+					</ModalContainer>,
+					document.body
+				)}
 			<div className={`inset-control ${styles.checklistGrid}`}>
 				<div className={styles.checklistScroll}>
 					{getAllActivitiesList()
@@ -190,6 +190,6 @@ export function DashDailyChecklist() {
 						))}
 				</div>
 			</div>
-		</div>
+		</SectionPanel>
 	)
 }

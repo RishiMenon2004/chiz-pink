@@ -14,9 +14,9 @@ import { getMaterialName } from "@/helpers/gameLabels"
 import { useT } from "@/contexts"
 
 import { MaterialIcon } from "@/components/layout/MaterialIcon"
+import { SectionPanel } from "@/components/layout/SectionPanel"
 import { ConfigCheckbox } from "@/components/settings/ConfigCheckbox"
 
-import pageStyles from "@/app/[lang]/page.module.css"
 import styles from "./DashDailyActivity.module.css"
 
 const formatRewardAmount = (amount: number) =>
@@ -122,28 +122,28 @@ export function DashDailyActivity({
 	}
 
 	return (
-		<div
-			className={`metallic-panel ${pageStyles.section} ${styles.section} ${checklistClassname ?? ""}`}>
-			<div className={pageStyles.sectionTitleRow}>
-				<h2 className={pageStyles.sectionTitle}>{t("home.dailyTasks.title")}</h2>
-				<label className={pageStyles.sectionConfig}>
-					<ConfigCheckbox
-						checked={settings.behaviour["auto-claim"]}
-						onChange={(e) =>
-							actions.setConfig("behaviour", {
-								"auto-claim": e.currentTarget.checked,
-							})
-						}
-						name={t("home.dailyTasks.addToInventory")}
-					/>
-				</label>
+		<SectionPanel
+			className={`${styles.section} ${checklistClassname ?? ""}`}
+			title={t("home.dailyTasks.title")}
+			config={
+				<ConfigCheckbox
+					checked={settings.behaviour["auto-claim"]}
+					onChange={(e) =>
+						actions.setConfig("behaviour", {
+							"auto-claim": e.currentTarget.checked,
+						})
+					}
+					name={t("home.dailyTasks.addToInventory")}
+				/>
+			}
+			action={
 				<button
 					type="button"
-					className={`pill-button ${pageStyles.sectionButton}`}
+					className="pill-button"
 					onClick={() => setCheckedStep(parts.length)}>
 					{t("home.dailyTasks.quickClaim")}
 				</button>
-			</div>
+			}>
 			<div className={styles.partsContainer}>
 				<div
 					className={`${styles.partCheckbox} ${styles.zero}`}
@@ -197,6 +197,6 @@ export function DashDailyActivity({
 					</li>
 				))}
 			</ul>
-		</div>
+		</SectionPanel>
 	)
 }

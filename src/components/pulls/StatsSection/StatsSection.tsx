@@ -29,7 +29,7 @@ import {
 	useT,
 } from "@/contexts"
 
-import { ArcIcon, CharacterAvatar, InfoBox } from "@/components/layout"
+import { ArcIcon, CharacterAvatar, InfoBox, SectionPanel } from "@/components/layout"
 
 import pageStyles from "@/app/[lang]/pulls/page.module.css"
 import styles from "./statsSection.module.css"
@@ -354,10 +354,10 @@ export function StatsSection() {
 			: t("pulls.stats.sRanks")
 
 	return (
-		<div
-			className={`metallic-panel ${pageStyles.section} ${styles.statsSection}`}>
-			<div className={pageStyles.sectionTitleRow}>
-				<span className={pageStyles.sectionTitle}>{t("pulls.stats.title")}</span>
+		<SectionPanel
+			className={styles.statsSection}
+			title={t("pulls.stats.title")}
+			action={
 				<div
 					role="tablist"
 					aria-label={t("pulls.stats.title")}
@@ -381,7 +381,7 @@ export function StatsSection() {
 						</button>
 					))}
 				</div>
-			</div>
+			}>
 			<div
 				role="tabpanel"
 				id={`${baseId}-panel`}
@@ -472,6 +472,6 @@ export function StatsSection() {
 					</div>
 				)}
 			</div>
-		</div>
+		</SectionPanel>
 	)
 }
