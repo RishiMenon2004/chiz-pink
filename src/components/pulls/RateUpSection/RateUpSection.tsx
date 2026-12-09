@@ -16,11 +16,10 @@ import {
 
 import { RateUpPull, usePullTrackerContext, useT } from "@/contexts"
 
-import { ArcIcon, CharacterAvatar } from "@/components/layout"
-
-import pageStyles from "@/app/[lang]/pulls/page.module.css"
-import styles from "./rateUpSection.module.css"
+import { ArcIcon, CharacterAvatar, SectionPanel } from "@/components/layout"
 import { ConfigCheckbox } from "@/components/settings"
+
+import styles from "./rateUpSection.module.css"
 
 const hardPity: Record<keyof PullsRecord, number> = {
 	arcsBanner: 80,
@@ -74,18 +73,16 @@ export function RateUpSection() {
 	const hasPulls = Object.values(rateUpPulls).some((pulls) => pulls.length > 0)
 
 	return (
-		<div
-			className={`metallic-panel ${pageStyles.section} ${styles.rateupSection}`}>
-			<div className={pageStyles.sectionTitleRow}>
-				<span className={pageStyles.sectionTitle}>{t("pulls.rateUp.title")}</span>
-				<label className={pageStyles.sectionConfig}>
-					<ConfigCheckbox
-						checked={onlyRateUp}
-						onChange={(e) => setOnlyRateUp(e.target.checked)}
-						name={t("pulls.rateUp.onlyRateUpArcs")}
-					/>
-				</label>
-			</div>
+		<SectionPanel
+			className={styles.rateupSection}
+			title={t("pulls.rateUp.title")}
+			config={
+				<ConfigCheckbox
+					checked={onlyRateUp}
+					onChange={(e) => setOnlyRateUp(e.target.checked)}
+					name={t("pulls.rateUp.onlyRateUpArcs")}
+				/>
+			}>
 			<div className={`inset-control ${styles.rateupBannerList}`}>
 				{!hasPulls && (
 					<p className={styles.emptyNotice}>{t("pulls.rateUp.empty")}</p>
@@ -158,6 +155,6 @@ export function RateUpSection() {
 					)
 				})}
 			</div>
-		</div>
+		</SectionPanel>
 	)
 }

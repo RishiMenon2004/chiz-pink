@@ -72,42 +72,17 @@
 	user-select: none;
 }
 
-.sectionConfig {
-	display: flex;
-	align-items: center;
-	gap: 0.4rem;
-	font-family: var(--font-barlow-condensed);
-	font-style: italic;
-	font-weight: 300;
-	cursor: var(--pointer-cursor);
-	user-select: none;
-}
-
-.sectionButton {
-	font-size: 0.8em;
-	margin-block: 0.25em;
-	margin-inline-start: auto;
-}
-
 @container (width < 500) {
 	.section {
 		.sectionTitleRow {
 			justify-content: space-between;
 		}
 	}
-
-	.sectionButton {
-		margin-inline-start: 0;
-	}
 }
 
 @media (max-width: 1000px) {
 	.sectionTitle {
 		font-size: 1.25rem;
-	}
-
-	.sectionButton {
-		font-size: 0.9em;
 	}
 }
 
@@ -122,7 +97,7 @@
 		gap: 1rem;
 	}
 
-	.section {
+	.homeGrid > * {
 		grid-area: unset !important;
 	}
 }

@@ -18,11 +18,11 @@ import {
 
 import { CalendarContext, useCalendarContext, useLocale, useT } from "@/contexts"
 
+import { SectionPanel } from "@/components/layout/SectionPanel"
 import { ConfigCheckbox } from "@/components/settings/ConfigCheckbox"
 
 import { CalendarEventItem } from "./CalendarEventItem"
 
-import pageStyles from "@/app/[lang]/page.module.css"
 import styles from "./EventCalendar.module.css"
 
 const MONTHS_BEFORE = 2
@@ -528,37 +528,37 @@ export function EventCalendar() {
 	}
 
 	return (
-		<div className={`metallic-panel ${pageStyles.section}`}>
-			<div className={pageStyles.sectionTitleRow}>
-				<h2 className={pageStyles.sectionTitle}>{t("home.calendar.title")}</h2>
-				<label className={pageStyles.sectionConfig}>
-					<ConfigCheckbox
-						checked={dayBoundaryMode === "local"}
-						onChange={(e) =>
-							actions.setConfig("behaviour", {
-								"calendar-day-boundary": e.currentTarget.checked
-									? "local"
-									: "server",
-							})
-						}
-						name={t(
-							dayBoundaryMode === "local"
-								? "home.calendar.localTime"
-								: "home.calendar.serverTime",
-							{ offset: getDayBoundaryOffset(dayBoundaryMode, server) },
-						)}
-					/>
-				</label>
+		<SectionPanel
+			title={t("home.calendar.title")}
+			config={
+				<ConfigCheckbox
+					checked={dayBoundaryMode === "local"}
+					onChange={(e) =>
+						actions.setConfig("behaviour", {
+							"calendar-day-boundary": e.currentTarget.checked
+								? "local"
+								: "server",
+						})
+					}
+					name={t(
+						dayBoundaryMode === "local"
+							? "home.calendar.localTime"
+							: "home.calendar.serverTime",
+						{ offset: getDayBoundaryOffset(dayBoundaryMode, server) },
+					)}
+				/>
+			}
+			action={
 				<button
 					type="button"
 					style={{
 						visibility: nowMarkerOutOfView ? "visible" : "hidden",
 					}}
-					className={`pill-button ${pageStyles.sectionButton}`}
+					className="pill-button"
 					onClick={() => scrollToNow()}>
 					{t("home.calendar.today")}
 				</button>
-			</div>
+			}>
 			<div
 				className={`inset-control ${styles.calendarContainer}`}
 				style={
@@ -598,6 +598,6 @@ export function EventCalendar() {
 					</div>
 				</CalendarContext.Provider>
 			</div>
-		</div>
+		</SectionPanel>
 	)
 }

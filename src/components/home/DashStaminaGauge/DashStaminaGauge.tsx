@@ -15,8 +15,8 @@ import { useT } from "@/contexts"
 
 import { LocaleLink } from "@/components/layout/LocaleLink"
 import { MaterialIcon } from "@/components/layout/MaterialIcon"
+import { SectionPanel } from "@/components/layout/SectionPanel"
 
-import pageStyles from "@/app/[lang]/page.module.css"
 import styles from "./DashStaminaGauge.module.css"
 
 const PIXEL_INPUT_CAP = 999
@@ -140,15 +140,14 @@ export function DashStaminaGauge() {
 	const staminaRef = useRef<HTMLInputElement>(null!)
 
 	return (
-		<div className={`metallic-panel ${pageStyles.section} ${styles.section}`}>
-			<div className={pageStyles.sectionTitleRow}>
-				<h2 className={pageStyles.sectionTitle}>{t("home.stamina.title")}</h2>
-				<LocaleLink
-					href="/settings"
-					className={`pill-button ${pageStyles.sectionButton}`}>
+		<SectionPanel
+			className={styles.section}
+			title={t("home.stamina.title")}
+			action={
+				<LocaleLink href="/settings" className="pill-button">
 					{t("home.stamina.editMax")}
 				</LocaleLink>
-			</div>
+			}>
 			<div className={styles.gaugeRow}>
 				<div className={styles.gaugeColumn}>
 					<div
@@ -239,6 +238,6 @@ export function DashStaminaGauge() {
 					/>
 				</div>
 			</div>
-		</div>
+		</SectionPanel>
 	)
 }

@@ -22,6 +22,7 @@ import { useInitialSyncPending } from "@/helpers/syncGate"
 import { usePullTrackerContext, useT } from "@/contexts"
 
 import { LocaleLink } from "@/components/layout/LocaleLink"
+import { SectionPanel } from "@/components/layout/SectionPanel"
 
 import { ManualPullEntry } from "../ManualPullEntry"
 
@@ -166,10 +167,10 @@ export function ImportSection() {
 	}
 
 	return (
-		<div
-			className={`metallic-panel ${pageStyles.section} ${styles.importSection}`}>
-			<div className={pageStyles.sectionTitleRow}>
-				<div className={pageStyles.sectionTitle}>{t("pulls.import.title")}</div>
+		<SectionPanel
+			className={styles.importSection}
+			title={t("pulls.import.title")}
+			action={
 				<div
 					role="tablist"
 					aria-label={t("pulls.import.title")}
@@ -193,7 +194,7 @@ export function ImportSection() {
 						</button>
 					))}
 				</div>
-			</div>
+			}>
 			<div
 				role="tabpanel"
 				id={`${baseId}-panel`}
@@ -296,6 +297,6 @@ export function ImportSection() {
 					<ManualPullEntry key={selectedBanner} />
 				)}
 			</div>
-		</div>
+		</SectionPanel>
 	)
 }

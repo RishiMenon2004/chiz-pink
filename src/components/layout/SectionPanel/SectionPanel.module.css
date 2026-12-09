@@ -1,0 +1,84 @@
+.panel {
+	padding: 0.25rem;
+	border-radius: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	container-type: inline-size;
+
+	hr {
+		border: none;
+		border-radius: 100vh;
+		background-color: var(--interactive-bg);
+		margin: 0.5rem;
+		height: 3px;
+
+		opacity: 0.75;
+	}
+}
+
+.titleRow {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.75rem;
+	margin: 0.5rem 1rem;
+	color: black;
+}
+
+.title {
+	color: var(--interactive-bg);
+	font-size: 1.5rem;
+	font-weight: 725;
+	text-transform: uppercase;
+
+	user-select: none;
+}
+
+.config {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	font-family: var(--font-barlow-condensed);
+	font-style: italic;
+	font-weight: 300;
+	cursor: var(--pointer-cursor);
+	user-select: none;
+}
+
+/* Wrapper drops out of layout so the action itself sits in the title row. */
+.action {
+	display: contents;
+}
+
+/* Two classes deep so it outranks the global .pill-button rules. */
+.action > :global(.pill-button) {
+	font-size: 0.8em;
+	margin-block: 0.25em;
+	margin-inline-start: auto;
+}
+
+@container (width < 500) {
+	.titleRow {
+		justify-content: space-between;
+	}
+
+	.action > :global(.pill-button) {
+		margin-inline-start: 0;
+	}
+}
+
+@media (max-width: 1000px) {
+	.title {
+		font-size: 1.25rem;
+	}
+
+	.action > :global(.pill-button) {
+		font-size: 0.9em;
+	}
+}
+
+@media (max-width: 550px) {
+	.title {
+		font-size: 1rem;
+	}
+}

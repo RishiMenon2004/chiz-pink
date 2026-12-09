@@ -18,8 +18,8 @@ import { useInitialSyncPending } from "@/helpers/syncGate"
 import { useT } from "@/contexts"
 
 import { LocaleLink } from "@/components/layout/LocaleLink"
+import { SectionPanel } from "@/components/layout/SectionPanel"
 
-import pageStyles from "@/app/[lang]/pulls/page.module.css"
 import styles from "./externalImport.module.css"
 
 type Status = "loading" | "ready" | "imported" | "failed"
@@ -88,13 +88,10 @@ export function ExternalImport() {
 	const hasErrors = messages.some((message) => message.status === "error")
 
 	return (
-		<div
-			className={`metallic-panel ${pageStyles.section} ${styles.externalImport}`}>
-			<div className={pageStyles.sectionTitleRow}>
-				<div className={pageStyles.sectionTitle}>{t("pulls.external.title")}</div>
-				<div>{t("pulls.external.source")}</div>
-			</div>
-
+		<SectionPanel
+			className={styles.externalImport}
+			title={t("pulls.external.title")}
+			action={<div>{t("pulls.external.source")}</div>}>
 			<div className={`inset-control ${styles.content}`}>
 				{status === "loading" && <p>{t("pulls.external.loading")}</p>}
 
@@ -154,6 +151,6 @@ export function ExternalImport() {
 					{t("pulls.external.viewPulls")}
 				</LocaleLink>
 			)}
-		</div>
+		</SectionPanel>
 	)
 }
