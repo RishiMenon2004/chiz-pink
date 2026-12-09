@@ -3,7 +3,9 @@
 	"patch": {
 		"phase1Start": "2026-12-23",
 		"phase2Start": "2027-01-13",
-		"end": "2027-02-02"
+		"end": "2027-02-02",
+		"yOffset": "28%",
+		"themeColor": "#9e2525"
 	},
 	"characters": [
 		{
@@ -11,30 +13,128 @@
 			"name": "Nitsa",
 			"rarity": "S",
 			"element": "psyche",
-			"arcType": "Liquid",
-			"gender": "female"
+			"arcType": "Solid",
+			"gender": "female",
+			"materials": {
+				"ascension": "Delusions",
+				"ascensionBoss": "nest_guard_fragment",
+				"talent": "Heart",
+				"talentBoss": "hollowflower_seed"
+			}
 		},
 		{
 			"id": "ellie",
 			"name": "Ellie",
 			"element": "incantation",
 			"rarity": "S",
-			"gender": "female"
+			"gender": "female",
+			"arcType": "Condensate",
+			"materials": {
+				"ascension": "Numeral",
+				"ascensionBoss": "colorful_ticket_stub",
+				"talent": "Magic",
+				"talentBoss": "smoldering_branches"
+			}
 		}
 	],
 	"banners": [
 		{
 			"character": "nitsa",
 			"phase": 1,
-			"name": "Phase 1: Nitsa",
+			"name": "Theory of Fluidity: Nitsa",
 			"yOffset": "22%",
-			"themeColor": "#617cff"
+			"themeColor": "#617cff",
+			"arcBanner": { "arc": "e8q3", "name": "Endgame Special" }
 		},
 		{
 			"character": "ellie",
 			"phase": 2,
 			"themeColor": "#83d8ed",
-			"yOffset": "27.5%"
+			"yOffset": "27.5%",
+			"name": "The Paradox of Puppetry: Ellie",
+			"arcBanner": { "arc": "the_flower_theater", "name": "Bouquet Special" }
+		},
+		{
+			"character": "iroi",
+			"phase": 1,
+			"name": "The Lifeline",
+			"arcBanner": { "arc": "the_wrong_gate", "name": "Dreamgate Special" },
+			"yOffset": "22%",
+			"themeColor": "#c44a71"
+		},
+		{
+			"character": "zankou",
+			"phase": 2,
+			"name": "Alluring Shadow: Zankou",
+			"arcBanner": { "arc": "ravenous_blade", "name": "Spellbound Special" },
+			"themeColor": "#f25b5e",
+			"yOffset": "23%"
+		}
+	],
+	"arcs": [
+		{
+			"id": "e8q3",
+			"name": "e8=Q#",
+			"rarity": "S",
+			"type": "Solid"
+		},
+		{
+			"id": "the_flower_theater",
+			"name": "The Flower Theater",
+			"rarity": "S",
+			"type": "Condensate"
+		}
+	],
+	"btr": ["Muted Circle"],
+	"events": [
+		{
+			"name": "Anomaly Rumble",
+			"type": "Event",
+			"start": "phase1",
+			"end": "end",
+			"themeColor": "#39136e"
+		},
+		{
+			"name": "Shadows of the Past",
+			"type": "Event",
+			"start": "phase1",
+			"end": "end",
+			"themeColor": "#e25f64"
+		},
+		{
+			"name": "Dvorak Super Cup",
+			"type": "Event",
+			"start": "phase1",
+			"end": "end",
+			"themeColor": "#5d86d1"
+		},
+		{
+			"name": "Teatime Treasure Hunt",
+			"type": "Event",
+			"start": "phase1",
+			"end": "end",
+			"themeColor": "#98ecd2"
+		},
+		{
+			"name": "Zero's Companion - Pukaland Edition",
+			"type": "Event",
+			"start": "2026-12-31",
+			"end": "end",
+			"themeColor": "#37399d"
+		},
+		{
+			"name": "Stamina Recharge",
+			"type": "Event",
+			"start": "phase1",
+			"end": "2027-01-04",
+			"themeColor": "var(--stamina-recharge)"
+		},
+		{
+			"name": "Pixel Surge",
+			"type": "Event",
+			"start": "2027-01-18",
+			"end": "2027-01-25",
+			"themeColor": "var(--pixel-surge)"
 		}
 	]
 }

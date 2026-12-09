@@ -352,6 +352,15 @@ export const hollowflowerSeed: Material = {
 	sources: ['Anomaly Pilgrimage: "Amber Broodmother"'],
 }
 
+export const smolderingBranches: Material = {
+	id: "smoldering_branches",
+	name: "Smoldering Branches",
+	rarity: EnumRarity.Epic,
+	materialType: EnumMaterialType.WeeklyBossDrop,
+	imageSrc: "weekly_smoldering_branches.webp",
+	sources: ['Anomaly Pilgrimage: "Inquisitor"'],
+}
+
 /* Character Experience */
 export const eliteHunterGuide: Material = {
 	id: "elite_hunter_guide",

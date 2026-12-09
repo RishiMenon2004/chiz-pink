@@ -3,16 +3,15 @@ import { EnumRarity } from "../items"
 import { EnumCharacterElement } from "./character"
 import { EnumArcType } from "../arcs"
 import {
-	ascWhispersSet,
-	goodBoyStamp,
-	talentBirdSet,
-	waterMoonPick,
+	ascDelusionsSet,
+	hollowflowerSeed,
+	nestGuardFragment,
+	talentHeartSet,
 } from "../items/materials"
 import { placeholderAbilities } from "./placeholder"
 
 export const nitsa: Character = {
 	isPlaceholder: true,
-	hasPlaceholderMaterials: true,
 	id: "nitsa",
 	imageSrc: "nitsa.webp",
 	name: "Nitsa",
@@ -20,10 +19,10 @@ export const nitsa: Character = {
 	description: "Details to be announced.",
 	rarity: EnumRarity.Epic,
 	element: EnumCharacterElement.PSYCHE,
-	arcType: EnumArcType.Liquid,
-	ascensionMaterialSet: ascWhispersSet,
-	ascensionBossMaterial: waterMoonPick,
-	talentMaterialSet: talentBirdSet,
-	talentBossMaterial: goodBoyStamp,
+	arcType: EnumArcType.Solid,
+	ascensionMaterialSet: ascDelusionsSet,
+	ascensionBossMaterial: nestGuardFragment,
+	talentMaterialSet: talentHeartSet,
+	talentBossMaterial: hollowflowerSeed,
 	abilities: placeholderAbilities,
 }

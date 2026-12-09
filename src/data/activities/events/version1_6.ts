@@ -2,6 +2,7 @@
 // Edit that file and run the script again instead of editing this one.
 
 import type { EventData } from "./event"
+import { serverEOD, serverSOD } from "./event"
 import { patchTimings } from "./patches"
 
 const timings = patchTimings.version1_6
@@ -12,5 +13,64 @@ export const events: EventData[] = [
 		type: "Patch",
 		getStartDate: timings.phase1Start,
 		getEndDate: timings.phase2End,
+		eventImage: "version1.6/version_1.6.webp",
+		themeColor: "#9e2525",
+		yOffset: "28%",
+	},
+	{
+		name: "Anomaly Rumble",
+		type: "Event",
+		getStartDate: timings.phase1Start,
+		getEndDate: timings.phase2End,
+		eventImage: "version1.6/event_anomaly_rumble.webp",
+		themeColor: "#39136e",
+	},
+	{
+		name: "Shadows of the Past",
+		type: "Event",
+		getStartDate: timings.phase1Start,
+		getEndDate: timings.phase2End,
+		eventImage: "version1.6/event_shadows_of_the_past.webp",
+		themeColor: "#e25f64",
+	},
+	{
+		name: "Dvořák Super Cup",
+		type: "Event",
+		getStartDate: timings.phase1Start,
+		getEndDate: timings.phase2End,
+		eventImage: "version1.6/event_dvorak_super_cup.webp",
+		themeColor: "#5d86d1",
+	},
+	{
+		name: "Teatime Treasure Hunt",
+		type: "Event",
+		getStartDate: timings.phase1Start,
+		getEndDate: timings.phase2End,
+		eventImage: "version1.6/event_teatime_treasure_hunt.webp",
+		themeColor: "#98ecd2",
+	},
+	{
+		name: "Zero's Companion - Pukaland Edition",
+		type: "Event",
+		getStartDate: (server) => serverSOD(server, 31, 12, 2026),
+		getEndDate: timings.phase2End,
+		eventImage: "version1.6/event_zeros_companion_pukaland_edition.webp",
+		themeColor: "#37399d",
+	},
+	{
+		name: "Stamina Recharge",
+		type: "Event",
+		getStartDate: timings.phase1Start,
+		getEndDate: (server) => serverEOD(server, 4, 1, 2027),
+		eventImage: "version1.6/event_stamina_recharge.webp",
+		themeColor: "var(--stamina-recharge)",
+	},
+	{
+		name: "Pixel Surge",
+		type: "Event",
+		getStartDate: (server) => serverSOD(server, 18, 1, 2027),
+		getEndDate: (server) => serverEOD(server, 25, 1, 2027),
+		eventImage: "version1.6/event_pixel_surge.webp",
+		themeColor: "var(--pixel-surge)",
 	},
 ]

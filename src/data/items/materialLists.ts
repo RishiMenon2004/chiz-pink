@@ -9,6 +9,7 @@ import {
 	dressSleevesOfVanity,
 	eternalMemory,
 	hollowflowerSeed,
+	smolderingBranches,
 	eliteHunterGuide,
 	seniorHunterGuide,
 	risingHunterGuide,
@@ -119,6 +120,7 @@ const allMaterials: Record<string, Material> = {
 	dress_sleeves_of_vanity: dressSleevesOfVanity,
 	eternal_memory: eternalMemory,
 	hollowflower_seed: hollowflowerSeed,
+	smoldering_branches: smolderingBranches,
 
 	anomaly_pilgrimage_selection_box: anomalyPilgrimageSelectionBox,
 	anomaly_pilgrimage_selection_box_2: anomalyPilgrimageSelectionBox2,
