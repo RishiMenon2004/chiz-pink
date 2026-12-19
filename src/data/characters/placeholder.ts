@@ -13,5 +13,6 @@ export const placeholderAbilities: CharacterAbilitySet = {
 	support: tbd("Support", 10),
 	passive1: tbd("Passive I", 1),
 	passive2: tbd("Passive II", 1),
-	lifeSkill1: tbd("Life Skill", 5),
+	lifeSkill1: tbd("Life Skill I", 5),
+	lifeSkill2: tbd("Life Skill II", 2),
 }
