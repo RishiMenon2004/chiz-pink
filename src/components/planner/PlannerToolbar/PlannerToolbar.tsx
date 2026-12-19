@@ -36,7 +36,7 @@ export function PlannerToolbar() {
 	const t = useT()
 	const locale = useLocale()
 	const router = useRouter()
-	const { actions } = usePlannerStore()
+	const { isLoaded, actions } = usePlannerStore()
 	const { settings, actions: settingsActions } = useSettingsStore()
 
 	const combinedEnabled = settings.appearance?.["use-hybrid-planner"] ?? false
@@ -130,9 +130,13 @@ export function PlannerToolbar() {
 			</AddNewArcContext.Provider>
 
 			<button
-				disabled={(itemsList.length ?? 0) <= 1}
+				disabled={isLoaded && (itemsList.length ?? 0) <= 1}
+				suppressHydrationWarning
 				className={`pill-button ${toolbarStyles.toolbarButton} ${styles.hideOnDesktop}`}
-				onClick={() => setShowReorder(true)}>
+				onClick={() => {
+					if (!isLoaded || (itemsList.length ?? 0) <= 1) return
+					setShowReorder(true)
+				}}>
 				{t("planner.toolbar.adjustPriority")}
 			</button>
 			{showReorder &&
