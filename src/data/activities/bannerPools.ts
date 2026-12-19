@@ -18,4 +18,6 @@ export const bannerPoolCharacters: Record<string, string> = {
 	MingYin: "akane",
 	YeErMu: "elyms",
 	Exe: "exe",
+	Nixia: "nitsa",
+	Huili: "ellie",
 }
