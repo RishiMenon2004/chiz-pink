@@ -184,6 +184,7 @@ const MATERIAL_IDS: Record<string, string> = {
 	weeklycloneboss_a02_01: "dress_sleeves_of_vanity",
 	weeklycloneboss_a03_01: "eternal_memory",
 	weeklycloneboss_a04_01: "hollowflower_seed",
+	weeklycloneboss_a05_01: "smoldering_branches",
 }
 
 export const materialFamily = (itemId: string) => itemId.replace(/_lv\d+$/, "")

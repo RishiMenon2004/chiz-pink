@@ -1,22 +1,22 @@
-// --images <intake folder>: fetches the game art for the characters and arcs
-// listed in that folder's content.json, ready for content:add to copy into
-// public/:
+// --images <intake folder>: fetches the unoptimized original game art for the
+// characters and arcs listed in that folder's content.json, ready for
+// content:add to optimize and copy into public/:
 //
-//   arc_<id>.webp         the arc's 512px art
-//   full_<id>.webp        the character's 1080x1280 outfit art
-//   avatar_<id>.webp      a 256px square cut from that art, where the game's
-//                         circle-cropped icon sits (the icons themselves
-//                         can't be used since the circle crop)
-//   background_<id>.png   the character's profile background (awakening art)
+//   arc_<id>.png          the arc's original art
+//   full_<id>.png         the character's original outfit art
+//   avatar_<id>.png       a full-res square PNG cut from that art, where the
+//                         game's circle-cropped icon sits (the icons
+//                         themselves can't be used since the circle crop)
+//   background_<id>.png   the character's original profile background (awakening art)
 //
-// Files already in the folder are left alone, so hand-made ones win.
+// Files already in the folder (in any image format) are left alone, so
+// hand-made ones win.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
 import sharp from "sharp"
 
-import { IMAGE_PRESETS, optimizeImageBuffer } from "../image-optimize"
 import { SITE_IDS } from "./characters"
 import {
 	fail,
@@ -149,6 +149,7 @@ const AWAKEN_FOLDERS: Record<string, string> = {
 const AWAKEN_FOLDERS_BY_ID: Record<string, string> = {
 	elyms: "Yeermu",
 	exe: "Exe",
+	nitsa: "Nixia",
 }
 
 // ---------- Fetching ----------
@@ -186,13 +187,19 @@ export async function importImages(folderArg: string) {
 	const kept: string[] = []
 	const missing: string[] = []
 
-	// Writes one image unless the folder already has it.
-	const save = async (file: string, make: () => Promise<Buffer | undefined>) => {
-		const target = path.join(folder, file)
-		if (existsSync(target)) {
-			kept.push(file)
+	const IMAGE_EXTENSIONS = [".png", ".webp", ".jpg", ".jpeg"]
+
+	// Writes one unoptimized PNG unless the folder already has that image in any format.
+	const save = async (stem: string, make: () => Promise<Buffer | undefined>) => {
+		const existing = IMAGE_EXTENSIONS.map((ext) => `${stem}${ext}`).find((name) =>
+			existsSync(path.join(folder, name))
+		)
+		if (existing) {
+			kept.push(existing)
 			return
 		}
+		const file = `${stem}.png`
+		const target = path.join(folder, file)
 		try {
 			const image = await make()
 			if (!image) {
@@ -209,10 +216,9 @@ export async function importImages(folderArg: string) {
 	for (const arc of intake.arcs ?? []) {
 		const row = arcRows.get(matchKey(arc.name))
 		const painting = row?.ElementData.OriginalPainting?.AssetPathName
-		await save(`arc_${arc.id}.webp`, async () => {
+		await save(`arc_${arc.id}`, async () => {
 			if (!painting) return undefined
-			const { buffer } = await optimizeImageBuffer(await readAsset(painting), "arc", { forceEncode: true })
-			return buffer
+			return readAsset(painting)
 		})
 	}
 
@@ -224,26 +230,20 @@ export async function importImages(folderArg: string) {
 		const icon = row?.ItemIconBig?.AssetPathName
 		const art = illustration ? await readAsset(illustration).catch(() => undefined) : undefined
 
-		await save(`full_${character.id}.webp`, async () => {
-			if (!art) return undefined
-			const { buffer } = await optimizeImageBuffer(art, "characterFull", { forceEncode: true })
-			return buffer
-		})
+		await save(`full_${character.id}`, async () => art)
 
-		await save(`avatar_${character.id}.webp`, async () => {
+		await save(`avatar_${character.id}`, async () => {
 			if (!art || !icon) return undefined
 			const { x, y, size } = await findIconSquare(await readAsset(icon), art)
-			const { maxWidth, maxHeight, quality, effort } = IMAGE_PRESETS.characterAvatar
 			return sharp(art)
 				.extract({ left: x, top: y, width: size, height: size })
-				.resize(maxWidth, maxHeight)
-				.webp({ quality, effort })
+				.png()
 				.toBuffer()
 		})
 
 		// The awakening art lives under the character's code name, the one
 		// the outfit art is named after ("YH_UI_shizhuang_big_mingyin").
-		await save(`background_${character.id}.png`, async () => {
+		await save(`background_${character.id}`, async () => {
 			const outfitName = illustration?.match(/shizhuang_big_([a-z0-9]+?)\d*\./i)?.[1].toLowerCase()
 			const codeName = AWAKEN_FOLDERS_BY_ID[character.id] ?? (outfitName && (AWAKEN_FOLDERS[outfitName] ?? outfitName))
 			if (!codeName) return undefined
@@ -252,9 +252,7 @@ export async function importImages(folderArg: string) {
 			const files = await listAssets(`/Game/UI/UI/Awaken/${awakenFolder}`)
 			const background = files.find((name) => /_Awaken_.*_Bg(\.png)?$/i.test(name))
 			if (!background) return undefined
-			const raw = await readAsset(`/Game/UI/UI/Awaken/${awakenFolder}/${background.replace(/\.png$/i, "")}`)
-			const { buffer } = await optimizeImageBuffer(raw, "characterBackground", { forceEncode: true })
-			return buffer
+			return readAsset(`/Game/UI/UI/Awaken/${awakenFolder}/${background.replace(/\.png$/i, "")}`)
 		})
 	}
 
