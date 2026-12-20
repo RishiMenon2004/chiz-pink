@@ -1,10 +1,16 @@
 "use client"
 
 import { Session } from "next-auth"
+import { useState } from "react"
 
 import {
 	countIncomingPulls,
+	getImportSections,
+	uniformImportModes,
 	type AppliedExternalImportResult,
+	type ImportMode,
+	type ImportModes,
+	type ImportSection,
 } from "@/helpers/applyExternalImport"
 import { ExternalImportResult } from "@/helpers/importExternal"
 
@@ -15,10 +21,11 @@ import {
 import {
 	alertTextBox,
 	alertMessage,
-	alertTextColumns,
 } from "@/components/layout/Alert/AlertContainer"
 
 import { useCloudSyncContext, useT } from "@/contexts"
+
+import styles from "./settingsModals.module.css"
 
 export type SettingsImportError =
 	| "readFailed"
@@ -139,45 +146,105 @@ export function ExternalImportPendingModal({
 	setExternalImportPending: (v: null) => void
 	applyExternalPlannerImport: (
 		report: ExternalImportResult,
-		mode: "merge" | "overwrite",
+		modes: ImportModes,
 	) => void
 }) {
-	const t = useT()
-
 	if (!externalImportPending) return null
 
+	// Keyed by the report so the choices reset for each new file.
 	return (
-		<ModalContainer onClickOut={() => setExternalImportPending(null)}>
+		<ExternalImportPendingDialog
+			key={externalImportPending.source}
+			report={externalImportPending}
+			onClose={() => setExternalImportPending(null)}
+			onImport={(modes) => {
+				applyExternalPlannerImport(externalImportPending, modes)
+				setExternalImportPending(null)
+			}}
+		/>
+	)
+}
+
+const IMPORT_MODES: ImportMode[] = ["merge", "overwrite"]
+
+function ExternalImportPendingDialog({
+	report,
+	onClose,
+	onImport,
+}: {
+	report: ExternalImportResult
+	onClose: () => void
+	onImport: (modes: ImportModes) => void
+}) {
+	const t = useT()
+	// Planner backups are usually imported to replace what's here, so
+	// every section starts on overwrite.
+	const [modes, setModes] = useState<ImportModes>(() =>
+		uniformImportModes("overwrite"),
+	)
+	const sections = getImportSections(report)
+	const incomingPulls = countIncomingPulls(report)
+
+	const setMode = (section: ImportSection, mode: ImportMode) =>
+		setModes((current) => ({ ...current, [section]: mode }))
+
+	return (
+		<ModalContainer onClickOut={onClose}>
 			<AlertContainer
-				type="dangerous-choices"
-				confirmLabel={t("settings.modals.externalPending.overwrite")}
-				cancelLabel={t("settings.modals.externalPending.merge")}
-				onConfirm={() => {
-					applyExternalPlannerImport(
-						externalImportPending,
-						"overwrite",
-					)
-					setExternalImportPending(null)
-				}}
-				onCancel={() => {
-					applyExternalPlannerImport(
-						externalImportPending,
-						"merge",
-					)
-					setExternalImportPending(null)
-				}}>
+				type="confirm"
+				confirmLabel={t("settings.modals.externalPending.import")}
+				cancelLabel={t("layout.actions.cancel")}
+				onConfirm={() => onImport(modes)}
+				onCancel={onClose}>
 				{t("settings.modals.externalPending.title", {
-					source: externalImportPending.source,
+					source: report.source,
 				})}
-				<div
-					className={`inset-control ${alertTextBox} ${alertTextColumns}`}>
-					<p>{t("settings.modals.externalPending.mergeInfo")}</p>
-					<p>{t("settings.modals.externalPending.overwriteInfo")}</p>
+				<div className={`inset-control ${alertTextBox}`}>
+					<p>{t("settings.modals.externalPending.chooseInfo")}</p>
+					<div className={styles.sectionRows}>
+						{sections.map((section) => (
+							<div key={section} className={styles.sectionRow}>
+								<span
+									id={`import-section-${section}`}
+									className={styles.sectionName}>
+									{t(
+										`settings.modals.externalPending.sections.${section}`,
+									)}
+								</span>
+								<div
+									role="radiogroup"
+									aria-labelledby={`import-section-${section}`}
+									className={styles.modeTabs}>
+									{IMPORT_MODES.map((mode) => (
+										<button
+											key={mode}
+											type="button"
+											role="radio"
+											aria-checked={modes[section] === mode}
+											data-mode={mode}
+											className={styles.modeTab}
+											onClick={() => setMode(section, mode)}>
+											{t(
+												`settings.modals.externalPending.${mode}`,
+											)}
+										</button>
+									))}
+								</div>
+								<span className={styles.sectionInfo}>
+									{t(
+										modes[section] === "overwrite"
+											? `settings.modals.externalPending.sectionOverwriteInfo.${section}`
+											: `settings.modals.externalPending.sectionMergeInfo.${section}`,
+									)}
+								</span>
+							</div>
+						))}
+					</div>
 				</div>
-				{countIncomingPulls(externalImportPending) > 0 && (
+				{incomingPulls > 0 && (
 					<p className={alertMessage}>
 						{t("settings.modals.externalPending.pullsNote", {
-							count: countIncomingPulls(externalImportPending),
+							count: incomingPulls,
 						})}
 					</p>
 				)}

@@ -979,8 +979,23 @@
 				"title": "Import {source} Data",
 				"overwrite": "Overwrite",
 				"merge": "Add to Existing",
-				"mergeInfo": "Add to Existing: Replaces your Inventory. Appends Characters and Arcs onto your existing planner.",
-				"overwriteInfo": "Overwrite: Replaces your Inventory, Characters, and Arcs entirely.",
+				"import": "Import",
+				"chooseInfo": "Choose what to do with each part of this file.",
+				"sections": {
+					"inventory": "Inventory",
+					"characters": "Characters",
+					"arcs": "Arcs"
+				},
+				"sectionMergeInfo": {
+					"inventory": "Only changes the materials in this file.",
+					"characters": "Keeps your characters and adds new ones.",
+					"arcs": "Keeps your Arcs and adds new ones."
+				},
+				"sectionOverwriteInfo": {
+					"inventory": "Replaces your whole inventory.",
+					"characters": "Replaces your characters with the ones in this file.",
+					"arcs": "Replaces your Arcs with the ones in this file."
+				},
 				"pullsNote_one": "Includes {count} pull. Pull history is always merged safely without overwriting existing pulls.",
 				"pullsNote_other": "Includes {count} pulls. Pull history is always merged safely without overwriting existing pulls."
 			},

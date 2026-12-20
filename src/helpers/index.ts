@@ -70,9 +70,14 @@ export type { ExternalImportResult } from "@/helpers/importExternal"
 export {
 	applyExternalImport,
 	countIncomingPulls,
+	getImportSections,
 	hasExistingPlannerData,
 	hasIncomingPlannerData,
+	uniformImportModes,
 	type AppliedExternalImportResult,
+	type ImportMode,
+	type ImportModes,
+	type ImportSection,
 } from "@/helpers/applyExternalImport"
 
 export {

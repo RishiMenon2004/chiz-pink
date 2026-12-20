@@ -1,0 +1,83 @@
+.sectionRows {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+	margin-top: 0.35rem;
+}
+
+.sectionRow {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+
+.sectionName {
+	font-weight: 650;
+}
+
+.sectionInfo {
+	padding-inline: 0.5rem;
+	color: color-mix(in srgb, white, transparent 35%);
+	font-size: 0.8em;
+}
+
+/* A groove cut into the dark text box - darker than the box itself, so it
+   doesn't read as a second inset-control stacked on the first. */
+.modeTabs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.3rem;
+	padding: 0.3rem;
+	border-radius: 100vh;
+
+	background-color: rgba(0, 0, 0, 0.35);
+	box-shadow:
+		var(--shadow-dark-60) 0 -1px 2px,
+		rgba(255, 255, 255, 0.35) 0 1px 1px;
+}
+
+.modeTab {
+	padding: 0.3rem 0.5rem;
+	border: none;
+	border-radius: 100vh;
+
+	color: color-mix(in srgb, var(--foreground), transparent 35%);
+	font-family: var(--font-barlow-condensed);
+	font-size: 1rem;
+	font-weight: 750;
+	text-align: center;
+	letter-spacing: 2.5%;
+	text-transform: uppercase;
+	white-space: nowrap;
+
+	background-color: transparent;
+	cursor: pointer;
+
+	transition:
+		background-color 150ms ease-out,
+		color 150ms ease-out;
+
+	&:hover,
+	&:focus-visible {
+		outline: none;
+		color: var(--foreground);
+	}
+
+	&:focus-visible {
+		box-shadow: 0 0 0 2px var(--pink);
+	}
+
+	&[aria-checked="true"] {
+		color: var(--foreground);
+		background-color: var(--pink);
+		paint-order: stroke fill;
+		-webkit-text-stroke: 3px black;
+		box-shadow:
+			var(--shadow-dark-60) -1px -1px 5px -2px inset,
+			rgba(255, 255, 255, 0.645) 2px 2px 3px -2px inset;
+	}
+
+	&[data-mode="overwrite"][aria-checked="true"] {
+		background-color: var(--danger-color);
+	}
+}

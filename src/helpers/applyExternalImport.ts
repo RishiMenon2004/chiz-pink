@@ -1,5 +1,6 @@
 "use client"
 
+import { PlannerRecord } from "@/types/planner"
 import { BannerType } from "@/types/pulls"
 
 import { gachaPullsActions, getCachedPulls } from "@/hooks/useGachaStore"
@@ -62,18 +63,57 @@ const BANNER_TYPES: BannerType[] = [
 	"permanentBanner",
 ]
 
+export type ImportSection = "inventory" | "characters" | "arcs"
+export type ImportMode = "merge" | "overwrite"
+export type ImportModes = Record<ImportSection, ImportMode>
+
+// The planner sections a parsed import actually carries data for.
+export function getImportSections(report: ExternalImportResult) {
+	const sections: ImportSection[] = []
+	if (Object.keys(report.inventory).length > 0) sections.push("inventory")
+	if (report.characters.length > 0) sections.push("characters")
+	if (report.arcs.length > 0) sections.push("arcs")
+	return sections
+}
+
+export function uniformImportModes(mode: ImportMode): ImportModes {
+	return { inventory: mode, characters: mode, arcs: mode }
+}
+
 // Applies a parsed third-party import (NTE Planner, NTEWiz, ...) to local
-// stores. Pull history is always merged (never overwritten) and deduplicated.
+// stores, merging or overwriting each section on its own. Sections the file
+// has no data for are left untouched. Pull history is always merged (never
+// overwritten) and deduplicated.
 export function applyExternalImport(
 	report: ExternalImportResult,
-	mode: "merge" | "overwrite"
+	modes: ImportModes | ImportMode
 ): AppliedExternalImportResult {
+	const sectionModes =
+		typeof modes === "string" ? uniformImportModes(modes) : modes
+
 	if (hasIncomingPlannerData(report)) {
-		if (mode === "overwrite") {
-			replaceInventory(report.inventory)
-			plannerActions.updatePlanner(() => ({ characters: {}, arcs: {} }))
-		} else if (Object.keys(report.inventory).length > 0) {
-			updateInventory(report.inventory)
+		const sections = getImportSections(report)
+
+		if (sections.includes("inventory")) {
+			if (sectionModes.inventory === "overwrite") {
+				replaceInventory(report.inventory)
+			} else {
+				updateInventory(report.inventory)
+			}
+		}
+
+		const cleared: Partial<PlannerRecord> = {}
+		if (
+			sections.includes("characters") &&
+			sectionModes.characters === "overwrite"
+		) {
+			cleared.characters = {}
+		}
+		if (sections.includes("arcs") && sectionModes.arcs === "overwrite") {
+			cleared.arcs = {}
+		}
+		if (Object.keys(cleared).length > 0) {
+			plannerActions.updatePlanner(cleared)
 		}
 
 		report.characters.forEach(({ character }) =>

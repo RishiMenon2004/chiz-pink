@@ -10,6 +10,8 @@ import {
 	hasExistingPlannerData,
 	hasIncomingPlannerData,
 	type AppliedExternalImportResult,
+	type ImportMode,
+	type ImportModes,
 } from "@/helpers/applyExternalImport"
 import { ExternalImportResult } from "@/helpers/importExternal"
 import { unlinkGoogleAccount } from "@/helpers/unlinkGoogleAccount"
@@ -78,8 +80,8 @@ export function RenderSettings() {
 	const [cloudEraseError, setCloudEraseError] = useState<boolean>(false)
 
 	const applyExternalPlannerImport = useMemo(() => {
-		return (report: ExternalImportResult, mode: "merge" | "overwrite") => {
-			setExternalImportSummary(applyExternalImport(report, mode))
+		return (report: ExternalImportResult, modes: ImportModes | ImportMode) => {
+			setExternalImportSummary(applyExternalImport(report, modes))
 		}
 	}, [])
 

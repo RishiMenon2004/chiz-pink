@@ -15,6 +15,8 @@ import {
 	hasExistingPlannerData,
 	hasIncomingPlannerData,
 	type AppliedExternalImportResult,
+	type ImportMode,
+	type ImportModes,
 } from "@/helpers/applyExternalImport"
 import { NEW_ORIGIN } from "@/helpers/domainMigration"
 import type { ExternalImportResult } from "@/helpers/importExternal"
@@ -199,7 +201,7 @@ export function RenderNteWizMigrate() {
 	const openerOriginRef = useRef<string | null>(null)
 
 	const finishPopupImport = useCallback(
-		async (report: ExternalImportResult, mode: "merge" | "overwrite") => {
+		async (report: ExternalImportResult, mode: ImportModes | ImportMode) => {
 			if (finishingRef.current) return
 			finishingRef.current = true
 			setPopupStatus("saving")
@@ -230,7 +232,7 @@ export function RenderNteWizMigrate() {
 	)
 
 	const finishManualImport = useCallback(
-		(report: ExternalImportResult, mode: "merge" | "overwrite") => {
+		(report: ExternalImportResult, mode: ImportModes | ImportMode) => {
 			const applied = applyExternalImport(report, mode)
 			setModalSummary(applied)
 			setCompletedSummary(applied)
@@ -240,7 +242,7 @@ export function RenderNteWizMigrate() {
 	)
 
 	const applyChosenMode = useCallback(
-		(report: ExternalImportResult, mode: "merge" | "overwrite") => {
+		(report: ExternalImportResult, mode: ImportModes | ImportMode) => {
 			if (hasOpener === true && openerOriginRef.current) {
 				void finishPopupImport(report, mode)
 			} else {
