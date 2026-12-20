@@ -62,6 +62,10 @@ export {
 	parseNtePlannerImport,
 } from "@/helpers/importNtePlanner"
 export { isNteWizBackup, parseNteWizImport } from "@/helpers/importNteWiz"
+export {
+	isNteOptimizerExport,
+	parseNteOptimizerImport,
+} from "@/helpers/importNteOptimizer"
 export type { ExternalImportResult } from "@/helpers/importExternal"
 export {
 	applyExternalImport,

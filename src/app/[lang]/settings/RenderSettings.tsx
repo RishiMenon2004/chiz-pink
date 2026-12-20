@@ -19,8 +19,10 @@ import {
 	backupSetImport,
 	eraseLocalData,
 	erasePullHistory,
+	isNteOptimizerExport,
 	isNtePlannerBackup,
 	isNteWizBackup,
+	parseNteOptimizerImport,
 	parseNtePlannerImport,
 	parseNteWizImport,
 } from "@/helpers"
@@ -114,6 +116,16 @@ export function RenderSettings() {
 					} catch (error) {
 						console.error(error)
 						setImportError("invalidJson")
+						return
+					}
+
+					// Inventory-only and re-imported often, so always merged
+					// without asking - overwriting would also clear the planner.
+					if (isNteOptimizerExport(parsed)) {
+						applyExternalPlannerImport(
+							parseNteOptimizerImport(parsed),
+							"merge"
+						)
 						return
 					}
 

@@ -962,7 +962,7 @@
 				"title": "Couldn't Import File",
 				"readFailed": "The selected file couldn't be read. Please try again.",
 				"invalidJson": "This file isn't valid JSON and couldn't be imported.",
-				"unsupportedFormat": "This file isn't a recognized Chiz.Pink, NTE Planner, or NTEWiz backup.",
+				"unsupportedFormat": "This file isn't a recognized Chiz.Pink, NTE Planner, NTEWiz, or NTE Optimizer file.",
 				"confirm": "OK"
 			},
 			"cloudEraseError": {
