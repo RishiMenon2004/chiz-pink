@@ -35,6 +35,52 @@ export type CharacterLevelStats = {
 	def: number[]
 }
 
+export type CharacterAwakeningTier = {
+	tier: number
+	name: string
+	description: string
+	iconSrc?: string
+}
+
+export type CharacterAwakeningResonance = {
+	tier: 3 | 6
+	name: string
+	description: string
+}
+
+export type CharacterAwakeningData = {
+	tiers: CharacterAwakeningTier[]
+	resonances: CharacterAwakeningResonance[]
+}
+
+export type BondGiftItem = {
+	id: string
+	name: string
+	rarity: EnumRarity
+	iconSrc?: string
+	defaultXp: number
+	fonsCost?: number
+	isUniversal?: boolean
+}
+
+export type CharacterBondGift = {
+	giftId: string
+	xp: number
+	exclusive?: boolean
+}
+
+export type CharacterBondData = {
+	levelThresholds: number[]
+	gifts: CharacterBondGift[]
+}
+
+export type CharacterBondProgress = {
+	level: number
+	xp: number
+}
+
+export type CharacterBondsRecord = Record<string, CharacterBondProgress>
+
 export type CharacterGender = "male" | "female"
 
 export interface Character extends Item {

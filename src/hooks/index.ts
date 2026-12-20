@@ -15,6 +15,10 @@ export { usePlannerStore, plannerActions } from "./usePlannerStore"
 export { usePlannerOrderStore } from "./usePlannerOrderStore"
 export { useSettingsStore, settingsActions } from "./useSettingsStore"
 export { useChecklistStore, checklistActions } from "./useChecklistStore"
+export {
+	useCharacterBondsStore,
+	characterBondsActions,
+} from "./useCharacterBondsStore"
 export { useGachaStore } from "./useGachaStore"
 export { useTooltip } from "./useTooltip"
 export { useMaterialEditorModal } from "./useMaterialAdjustmentModal"

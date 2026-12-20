@@ -23,6 +23,7 @@
 // content:add then copies it into public/.
 
 import { importArcs } from "./content-import/arcs"
+import { importAwakeningsAndBonds } from "./content-import/awakeningsAndBonds"
 import { importBannerPools } from "./content-import/banners"
 import { importCharacters } from "./content-import/characters"
 import { importImages } from "./content-import/images"
@@ -33,6 +34,7 @@ if (imagesFolder) {
 } else {
 	if (!only || only === "arcs") await importArcs()
 	if (!only || only === "characters") await importCharacters()
+	if (!only || only === "awakenings" || only === "bonds") await importAwakeningsAndBonds()
 	if (!only || only === "banners") await importBannerPools()
 
 	for (const id of updateIds) console.log(`\n--update: no arc or character "${id}" in the game data`)

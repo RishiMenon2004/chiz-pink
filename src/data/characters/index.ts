@@ -1,5 +1,7 @@
 export { EnumCharacterElement } from "./character"
 export { characterLevelStats } from "./characterLevelStats"
+export { characterAwakenings } from "./characterAwakenings"
+export { bondGifts, characterBonds } from "./characterBonds"
 export {
 	getAllCharacters,
 	getAllCharactersList,
