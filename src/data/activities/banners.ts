@@ -235,7 +235,7 @@ export const characterBanners: CharacterBannerData[] = [
 		getEndDate: getPhase1End("version1_6"),
 		eventImage: "version1.6/gacha_nitsa.webp",
 		themeColor: "#617cff",
-		yOffset: "22%",
+		yOffset: "17%",
 	},
 	{
 		name: "The Paradox of Puppetry: Ellie",
