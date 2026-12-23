@@ -706,6 +706,50 @@
 			"targetLevel": "Target level",
 			"levelValue": "Level {level}",
 			"empty": "Nothing needed at level 1."
+		},
+		"tabs": {
+			"label": "Character profile sections",
+			"overview": "Overview",
+			"awakening": "Awakening",
+			"bonds": "Bonds"
+		},
+		"awakening": {
+			"title": "Awakening",
+			"tier": "Awakening {tier}",
+			"resonanceTitle": "Awakening Resonance",
+			"resonanceTier": "Awakening {tier}"
+		},
+		"bonds": {
+			"plannerTitle": "Bond Planner",
+			"giftsTitle": "Preferred Gifts",
+			"levelLabel": "LV. {level}",
+			"currentLevel": "Current Level",
+			"currentXp": "Current XP",
+			"targetLevel": "Target Level",
+			"xpNeeded": "XP needed",
+			"targetReached": "Target level reached!",
+			"giftsNeeded": "{count} needed to reach target",
+			"exclusive": "Exclusive",
+			"fons": "Fons",
+			"fonsForTarget": "to reach Lv. {level}",
+			"universalGifts": "Universal Gifts",
+			"routesTitle": "Gifting Routes",
+			"routeCheapest": "Cheapest",
+			"routeBalanced": "Balanced",
+			"routeFastest": "Fastest",
+			"routeDays_one": "{count} day",
+			"routeDays_other": "{count} days",
+			"routeDayShort": "{count}d",
+			"routeMonths": "~{months} mo",
+			"routeXpPerDay": "+{xp} XP / day",
+			"routeFonsPerDay": "{fons} / day",
+			"routeFonsPer100Xp": "{fons} Fons / 100 XP",
+			"routeSliderLabel": "Target days to reach goal",
+			"scheduleTitle": "Daily Plan",
+			"scheduleDay": "Day {day}",
+			"scheduleDayRange": "Days {from}–{to}",
+			"milestoneRewardsTitle": "Milestone Rewards",
+			"milestoneRewardsProgress": "{reached} / {total} reached"
 		}
 	},
 	"pulls": {

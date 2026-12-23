@@ -161,4 +161,83 @@ export const elyms: Character = {
 			maxLvl: 2,
 		},
 	},
+	levelStats: {
+		hp: [1270, 3200, 4216, 5232, 6248, 7264, 8280, 9296, 10312, 11328, 12344, 13360, 14376, 15392],
+		atk: [83, 162, 204, 245, 286, 328, 370, 411, 452, 494, 536, 577, 618, 660],
+		def: [75, 189, 249, 309, 369, 429, 489, 549, 609, 669, 729, 789, 849, 909],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "404: Island Out of Reach",
+				description: "Increases the whole team's Crit DMG by <dn>10%</> for <dn>20</>s for each <dn>1</> stack of Optical Illusion consumed before casting Do You Get Deja Vu. Clears the accumulated count of consumed Optical Illusion stacks and refreshes the buff's effect and duration when triggered again.",
+			},
+			{
+				tier: 2,
+				name: "200: Nodes Connected",
+				description: "Increases the DMG Ratio of Do You Get Deja Vu by <dn>30%</>.\nWhen casting Goodbye to You, its DMG ignores <dn>5%</> of the target's DEF per <dn>1</> stack of Optical Illusion consumed.",
+			},
+			{
+				tier: 3,
+				name: "504: Gateway Timeout",
+				description: "Grants <dn>3</> stacks of Optical Illusion when Connection Strength increases from Medium Connection to Strong Connection.\nAllows Optical Illusion to be stacked, up to <dn>4</> stacks.",
+			},
+			{
+				tier: 4,
+				name: "302: Wish Redirected",
+				description: "Increases the whole team's Crit DMG by <dn>20%</> while Elyms is on the team and alive.",
+			},
+			{
+				tier: 5,
+				name: "304: Nothing Has Changed",
+				description: "Increases the DMG Ratio of The Ones Who Left by <dn>100%</>.\nSets Elyms's Cycle Energy to <dn>100</> upon entering battle. Cooldown: <dn>30</>s. Triggers only <dn>once</> per battle.",
+			},
+			{
+				tier: 6,
+				name: "301: Moved Permanently",
+				description: "Increases Elyms's Follow-up Attack DMG by <dn>25%</> for <dn>20</>s per <dn>1</> stack of Optical Illusion consumed before casting Do You Get Deja Vu. Clears the accumulated count of consumed Optical Illusion stacks and refreshes the buff's effect and duration when triggered again.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "For Auld Lang Syne, My Dear",
+				description: "Increases the skill level of Elyms's Basic Attack, Redirect Skill, and Ultimate by <dn>1</>. Increases Connection Strength directly to Strong Connection after casting I'm Here or Intermittent Existence while at Weak Connection.\nTriggers the effects of advancing from Weak Connection to Medium Connection, followed by those of advancing from Medium Connection to Strong Connection. Allows Elyms to cast Goodbye to You immediately when Connection Strength increases to Strong Connection.",
+			},
+			{
+				tier: 6,
+				name: "Until Next Time, New Friend",
+				description: "Allows DMG dealt by all team members to ignore <dn>12%</> of the target's All Resistances while Elyms is alive and on the team.\nDeals <dn>1</> additional instance of <el>Cosmos DMG</> when the final instance of Goodbye to You hits a target, provided the skill consumed Optical Illusion. At the current level of Counting Electric Sheep, this additional hit's DMG Ratio is <dn>335.8%</> per Optical Illusion<dn> stack consumed</>.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "SpecialGift_1090", xp: 1200, exclusive: true },
+			{ giftId: "Furniture_draw_008", xp: 400 },
+			{ giftId: "Furniture_Light_003", xp: 400 },
+			{ giftId: "Furniture_Ornament_031", xp: 400 },
+			{ giftId: "Furniture_Ornament_038", xp: 400 },
+			{ giftId: "Flower0024", xp: 200 },
+			{ giftId: "SpecialGift_elyms1", xp: 200 },
+			{ giftId: "SpecialGift_elyms2", xp: 200 },
+			{ giftId: "SpecialGift_elyms3", xp: 200 },
+			{ giftId: "Food_096", xp: 100 },
+			{ giftId: "Food_097", xp: 100 },
+			{ giftId: "Food_143", xp: 100 },
+		],
+		milestoneRewards: [
+			{ level: 1, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv2", count: 3 }] },
+			{ level: 2, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "WeaponUpMaterial_lv3", count: 2 }, { itemId: "Friendship_1_1090", count: 1 }] },
+			{ level: 3, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 2 }] },
+			{ level: 4, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 3 }, { itemId: "Friendship_2_1090", count: 1 }] },
+			{ level: 5, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "CityAbility_UpMaterial", count: 5 }] },
+			{ level: 6, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "Friendship_3_1090", count: 1 }, { itemId: "Gold", count: 20000 }] },
+			{ level: 7, rewards: [{ itemId: "Gold", count: 20000 }, { itemId: "Universal_stickers_1090", count: 1 }] },
+			{ level: 8, rewards: [{ itemId: "Gold", count: 30000 }, { itemId: "Universal_avatar1_1090", count: 1 }, { itemId: "Friendship_4_1090", count: 1 }] },
+			{ level: 9, rewards: [{ itemId: "Gold", count: 40000 }, { itemId: "Universal_frame_1090", count: 1 }] },
+			{ level: 10, rewards: [{ itemId: "Gold", count: 50000 }, { itemId: "Universal_BusinessCard_1090", count: 1 }, { itemId: "Fashion_character_1090_nighty", count: 1 }] },
+		],
+	},
 }

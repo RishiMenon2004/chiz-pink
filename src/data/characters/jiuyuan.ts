@@ -132,4 +132,55 @@ export const jiuyuan: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [1290, 3251, 4283, 5315, 6347, 7379, 8411, 9443, 10475, 11507, 12539, 13571, 14603, 15635],
+		atk: [82, 160, 201, 242, 283, 324, 365, 406, 447, 488, 529, 570, 611, 652],
+		def: [75, 189, 249, 309, 369, 429, 489, 549, 609, 669, 729, 789, 849, 909],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "To Know, To Balance",
+				description: "Increases Jiuyuan's ATK by <dn>5%</> for each target on the field bound by Lethal Rose Pact, up to <dn>15%</>.",
+			},
+			{
+				tier: 2,
+				name: "Intel Turns Into Blades",
+				description: "Increases Lethal Rose Pact DMG Ratio by <dn>100%</>. Restores HP to the entire team equal to <dn>5%</> of the total damage accumulated by that Rose Pact whenever Pact Settlement is triggered by casting Final Reckoning.",
+			},
+			{
+				tier: 3,
+				name: "Advantage Established",
+				description: "Deducts an additional <dn>4</> Break from the settlement target when Pact Settlement is triggered by casting Final Reckoning.",
+			},
+			{
+				tier: 4,
+				name: "Strike to Kill",
+				description: "Increases DMG Ratio by <dn>50%</> and affects targets within range when Pact Settlement is actively triggered.",
+			},
+			{
+				tier: 5,
+				name: "Intel Superiority",
+				description: "Jiuyuan's DMG against targets bound by Lethal Rose Pact increases by <dn>8%</>.",
+			},
+			{
+				tier: 6,
+				name: "Know Every Secret",
+				description: "Deals <dn>200%</> DMG Ratio to targets bound by Lethal Rose Pact each time they cast a skill. This effect has a <dn>5</>s cooldown.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Doubled Capacity",
+				description: "Increases the skill level of When Secrets Take Shape, Intel Hunter, and Final Reckoning by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "Unhindered Passage",
+				description: "Reduces Anima Resistance of targets bound by Lethal Rose Pact by <dn>10%</>.",
+			},
+		],
+	},
 }

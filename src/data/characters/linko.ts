@@ -146,4 +146,82 @@ export const linko: Character = {
 			maxLvl: 2,
 		},
 	},
+	levelStats: {
+		hp: [1280, 3226, 4250, 5274, 6298, 7322, 8346, 9370, 10394, 11418, 12442, 13466, 14490, 15514],
+		atk: [82, 160, 201, 242, 283, 324, 365, 406, 447, 488, 529, 570, 611, 652],
+		def: [76, 192, 253, 313, 374, 435, 495, 556, 617, 678, 739, 800, 861, 921],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "All Frequencies Live",
+				description: "Reduces Spectral Rush's appearance interval by <dn>25%</> while Linko is off-field.",
+			},
+			{
+				tier: 2,
+				name: "Friendly Haunting",
+				description: "Increases the DMG Ratio of Oversync's <el>Anima Burst DMG</> by <dn>30%</>.",
+			},
+			{
+				tier: 3,
+				name: "Across the Airwaves",
+				description: "Resets Full-Frequency Pulse's cooldown upon casting Oversync.",
+			},
+			{
+				tier: 4,
+				name: "Starlit Whispers",
+				description: "Deals <dn>1</> additional instance of <el>Anima DMG</> in an area each time a Synced Strike is triggered within Resonance Field. DMG Ratio at the current Oversync Skill Level: <dn>199.9%</>. Allows this attack to consume a Hit 'Em Here! mark and trigger a Synced Strike.",
+			},
+			{
+				tier: 5,
+				name: "Love, Loud and Clear",
+				description: "Allows Synced Strikes triggered by Full-Frequency Pulse to trigger Cycle effects. Increases this Synced Strike's DMG by <dn>50%</> if the selected ally cannot trigger a Cycle with Linko.",
+			},
+			{
+				tier: 6,
+				name: "The World Answers",
+				description: "Increases allies' Synced Strike Crit Rate by <dn>25%</> while Linko is on the team. Grants allies' Synced Strikes the Charge effect.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Shared Pulse",
+				description: "Increases the skill levels of Spectral Cross, Full-Frequency Pulse, and Oversync by <dn>1</>. Increases Linko's ATK by <dn>20%</>.",
+			},
+			{
+				tier: 6,
+				name: "Perfect Reception",
+				description: "Extends Resonance Field's duration by <dn>5</>s and increases all allies' Anima and <el>Incantation DMG</> by <dn>30%</> while it is active.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "SpecialGift_1072", xp: 1200, exclusive: true },
+			{ giftId: "Furniture_Ornament_002", xp: 400 },
+			{ giftId: "BigPoster004", xp: 200 },
+			{ giftId: "Flower0009", xp: 200 },
+			{ giftId: "Furniture_Gacha_Pink_002", xp: 200 },
+			{ giftId: "Food_027", xp: 100 },
+			{ giftId: "Food_093", xp: 100 },
+			{ giftId: "Food_132", xp: 100 },
+			{ giftId: "Food_141", xp: 100 },
+			{ giftId: "Furniture_Gacha_Pink_005", xp: 100 },
+			{ giftId: "SpecialGift_radio_room", xp: 100 },
+		],
+		milestoneRewards: [
+			{ level: 1, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv2", count: 3 }] },
+			{ level: 2, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "WeaponUpMaterial_lv3", count: 2 }, { itemId: "Friendship_1_1072", count: 1 }] },
+			{ level: 3, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 2 }] },
+			{ level: 4, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 3 }, { itemId: "Friendship_2_1072", count: 1 }] },
+			{ level: 5, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "CityAbility_UpMaterial", count: 5 }] },
+			{ level: 6, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "Friendship_3_1072", count: 1 }, { itemId: "Gold", count: 20000 }] },
+			{ level: 7, rewards: [{ itemId: "Gold", count: 20000 }, { itemId: "Universal_stickers_1072", count: 1 }] },
+			{ level: 8, rewards: [{ itemId: "Gold", count: 30000 }, { itemId: "Universal_avatar1_1072", count: 1 }, { itemId: "Friendship_4_1072", count: 1 }] },
+			{ level: 9, rewards: [{ itemId: "Gold", count: 40000 }, { itemId: "Universal_frame_1072", count: 1 }] },
+			{ level: 10, rewards: [{ itemId: "Gold", count: 50000 }, { itemId: "Universal_BusinessCard_1072", count: 1 }, { itemId: "Fashion_character_1072_nighty", count: 1 }] },
+		],
+	},
 }

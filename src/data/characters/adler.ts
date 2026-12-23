@@ -128,4 +128,78 @@ export const adler: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [1180, 2974, 3918, 4862, 5806, 6750, 7694, 8638, 9582, 10526, 11470, 12414, 13358, 14302],
+		atk: [55, 107, 135, 163, 190, 217, 245, 273, 300, 327, 355, 383, 410, 437],
+		def: [82, 207, 273, 338, 403, 469, 535, 600, 665, 731, 797, 863, 929, 994],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Form",
+				description: "Grants Adler <dn>20</> stacks of Karma when casting Tranquility.",
+			},
+			{
+				tier: 2,
+				name: "Sensation",
+				description: "Each stack of Karma grants Adler <dn>3%</> DMG Bonus.",
+			},
+			{
+				tier: 3,
+				name: "Perception",
+				description: "Increases the Shield of Blessing by <dn>20%</>.",
+			},
+			{
+				tier: 4,
+				name: "Formation",
+				description: "Absorbs a portion of overflow damage based on <dn>50%</> of Adler's DEF when Blessing breaks.",
+			},
+			{
+				tier: 5,
+				name: "Discernment",
+				description: "Grants Adler <dn>20</> Ultimate Energy when casting Tranquility.",
+			},
+			{
+				tier: 6,
+				name: "All Forms Are Void",
+				description: "Extends the duration of Blessing to <dn>12</>s.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Cleanse",
+				description: "Increases the skill level of Deliverance, Evil's Bane, and Tranquility by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "Enlightened Guardian",
+				description: "Increases team's <el>Incantation DMG</> by <dn>10%</> while protected by Blessing.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "Furniture_draw_006", xp: 400 },
+			{ giftId: "Flower0003", xp: 200 },
+			{ giftId: "Furniture_FlowerPot_004", xp: 200 },
+			{ giftId: "Food_061", xp: 100 },
+			{ giftId: "Food_095", xp: 100 },
+			{ giftId: "Food_097", xp: 100 },
+			{ giftId: "Food_128", xp: 100 },
+		],
+		milestoneRewards: [
+			{ level: 1, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv2", count: 3 }] },
+			{ level: 2, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "WeaponUpMaterial_lv3", count: 2 }, { itemId: "Friendship_1_1033", count: 1 }] },
+			{ level: 3, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 2 }] },
+			{ level: 4, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 3 }] },
+			{ level: 5, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "CityAbility_UpMaterial", count: 5 }, { itemId: "Furniture_draw_0030_KV_solo", count: 1 }] },
+			{ level: 6, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "Gold", count: 20000 }] },
+			{ level: 7, rewards: [{ itemId: "Gold", count: 20000 }, { itemId: "Universal_stickers_1033", count: 1 }] },
+			{ level: 8, rewards: [{ itemId: "Gold", count: 30000 }, { itemId: "Universal_avatar1_1033", count: 1 }] },
+			{ level: 9, rewards: [{ itemId: "Gold", count: 40000 }, { itemId: "Universal_frame_1033", count: 1 }] },
+			{ level: 10, rewards: [{ itemId: "Gold", count: 50000 }, { itemId: "Universal_BusinessCard_1033", count: 1 }, { itemId: "Likeprice_1033_0", count: 1 }] },
+		],
+	},
 }

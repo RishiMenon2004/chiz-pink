@@ -4,9 +4,9 @@ import path from "node:path"
 import Image from "next/image"
 import sharp from "sharp"
 
-import type { Ability, Character } from "@/types/character"
+import type { Ability, BondGiftItem, BondRewardItem, Character } from "@/types/character"
 
-import { characterLevelStats } from "@/data/characters"
+import { bondGifts, bondRewardItems } from "@/data/characters"
 import { placeholderAbilities } from "@/data/characters/placeholder"
 
 import { getCharacterBannerThemeColor } from "@/helpers/bannerStatus"
@@ -22,11 +22,14 @@ import { CharacterElement } from "@/components/layout/CharacterAvatar"
 import { InfoBox } from "@/components/layout/InfoBox"
 
 import { ProfileAbilityGroup } from "../ProfileAbilityGroup"
+import { ProfileAwakening } from "../ProfileAwakening"
 import { ProfileBanner } from "../ProfileBanner"
 import { ProfileBannerHistory } from "../ProfileBannerHistory"
+import { ProfileBonds } from "../ProfileBonds"
 import { ProfileHero } from "../ProfileHero"
 import { LevelStatValue, ProfileLevelProvider } from "../ProfileLevel"
 import { ProfileMaterials } from "../ProfileMaterials"
+import { ProfileTabs, type ProfileTabItem } from "../ProfileTabs"
 
 import { LocaleLink } from "@/components/layout/LocaleLink"
 
@@ -95,12 +98,121 @@ export async function CharacterProfile({
 
 	// Base stats follow the Materials slider's level; characters the game
 	// data doesn't cover yet show none.
-	const stats = character.isPlaceholder ? undefined : characterLevelStats[character.id]
+	const stats = character.isPlaceholder ? undefined : character.levelStats
 	const levelStats = stats && [
 		{ label: t("profile.stats.hp"), values: stats.hp.map(statFormat.format) },
 		{ label: t("profile.stats.atk"), values: stats.atk.map(statFormat.format) },
 		{ label: t("profile.stats.def"), values: stats.def.map(statFormat.format) },
 	]
+
+	const awakening = character.isPlaceholder ? undefined : character.awakening
+	const bond = character.isPlaceholder ? undefined : character.bond
+	const bondGiftItems: Record<string, BondGiftItem> = {}
+	const bondRewardItemMap: Record<string, BondRewardItem> = {}
+	if (bond) {
+		for (const entry of bond.gifts) {
+			const item = bondGifts[entry.giftId]
+			if (item) bondGiftItems[entry.giftId] = item
+		}
+		for (const milestone of bond.milestoneRewards ?? []) {
+			for (const reward of milestone.rewards) {
+				const item = bondRewardItems[reward.itemId]
+				if (item) bondRewardItemMap[reward.itemId] = item
+			}
+		}
+	}
+	const universalGifts = Object.values(bondGifts)
+		.filter((item) => item.isUniversal)
+		.sort((a, b) => b.defaultXp - a.defaultXp)
+
+	const overviewContent = (
+		<>
+			{character.isPlaceholder && (
+				<InfoBox sticker="peek">
+					{character.hasPlaceholderMaterials
+						? t("profile.character.placeholderNoMaterials", {
+								name: character.name,
+								gender: character.gender,
+							})
+						: t("profile.character.placeholderPartial", {
+								name: character.name,
+								gender: character.gender,
+							})}
+				</InfoBox>
+			)}
+			<ProfileAbilityGroup
+				title={t("profile.abilities.esper")}
+				entries={[
+					[t("game.abilities.basicAttack"), known(abilities.basicAttack)],
+					[t("profile.abilities.skill"), known(abilities.skill)],
+					[t("game.abilities.ultimate"), known(abilities.ultimate)],
+					[t("profile.abilities.support"), known(abilities.support)],
+				]}
+			/>
+			<ProfileAbilityGroup
+				title={t("profile.abilities.passiveSkills")}
+				entries={[
+					[t("profile.abilities.passive1"), known(abilities.passive1)],
+					[t("profile.abilities.passive2"), known(abilities.passive2)],
+					[t("profile.abilities.passive3"), known(abilities.passive3)],
+				]}
+			/>
+			<ProfileAbilityGroup
+				title={t("game.abilities.lifeSkills")}
+				entries={[
+					[t("profile.abilities.lifeSkill1"), known(abilities.lifeSkill1)],
+					[t("profile.abilities.lifeSkill2"), known(abilities.lifeSkill2)],
+				]}
+			/>
+			{!character.hasPlaceholderMaterials && (
+				<ProfileMaterials
+					kind="character"
+					id={character.id}
+					levelStats={levelStats}
+				/>
+			)}
+			<ProfileBannerHistory
+				characterId={character.id}
+				themeColor={quoteColor}
+			/>
+		</>
+	)
+
+	const tabs: ProfileTabItem[] = [
+		{
+			id: "overview",
+			label: t("profile.tabs.overview"),
+			content: overviewContent,
+		},
+	]
+	if (awakening) {
+		tabs.push({
+			id: "awakening",
+			label: t("profile.tabs.awakening"),
+			content: (
+				<ProfileAwakening
+					characterId={character.id}
+					awakening={awakening}
+					locale={locale}
+				/>
+			),
+		})
+	}
+	if (bond) {
+		tabs.push({
+			id: "bonds",
+			label: t("profile.tabs.bonds"),
+			content: (
+				<ProfileBonds
+					characterId={character.id}
+					bond={bond}
+					giftItems={bondGiftItems}
+					rewardItems={bondRewardItemMap}
+					universalGifts={universalGifts}
+				/>
+			),
+		})
+	}
 
 	return (
 		<ProfileLevelProvider>
@@ -193,45 +305,7 @@ export async function CharacterProfile({
 					</div>
 
 					<div className={styles.content}>
-						{character.isPlaceholder && (
-							<InfoBox sticker="peek">
-								{character.hasPlaceholderMaterials
-									? t("profile.character.placeholderNoMaterials", { name: character.name, gender: character.gender })
-									: t("profile.character.placeholderPartial", { name: character.name, gender: character.gender })}
-							</InfoBox>
-						)}
-						<ProfileAbilityGroup
-							title={t("profile.abilities.esper")}
-							entries={[
-								[t("game.abilities.basicAttack"), known(abilities.basicAttack)],
-								[t("profile.abilities.skill"), known(abilities.skill)],
-								[t("game.abilities.ultimate"), known(abilities.ultimate)],
-								[t("profile.abilities.support"), known(abilities.support)],
-							]}
-						/>
-						<ProfileAbilityGroup
-							title={t("profile.abilities.passiveSkills")}
-							entries={[
-								[t("profile.abilities.passive1"), known(abilities.passive1)],
-								[t("profile.abilities.passive2"), known(abilities.passive2)],
-								[t("profile.abilities.passive3"), known(abilities.passive3)],
-							]}
-						/>
-						<ProfileAbilityGroup
-							title={t("game.abilities.lifeSkills")}
-							entries={[
-								[t("profile.abilities.lifeSkill1"), known(abilities.lifeSkill1)],
-								[t("profile.abilities.lifeSkill2"), known(abilities.lifeSkill2)],
-							]}
-						/>
-						{!character.hasPlaceholderMaterials && (
-							<ProfileMaterials
-								kind="character"
-								id={character.id}
-								levelStats={levelStats}
-							/>
-						)}
-						<ProfileBannerHistory characterId={character.id} themeColor={quoteColor} />
+						<ProfileTabs tabs={tabs} ariaLabel={t("profile.tabs.label")} />
 					</div>
 				</div>
 			</main>

@@ -139,4 +139,55 @@ export const daffodill: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [1335, 3364, 4432, 5500, 6568, 7636, 8704, 9772, 10840, 11908, 12976, 14044, 15112, 16180],
+		atk: [81, 158, 199, 239, 279, 320, 361, 401, 441, 482, 523, 563, 603, 644],
+		def: [72, 181, 239, 297, 354, 412, 470, 527, 584, 642, 700, 757, 815, 873],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Eye",
+				description: "Increases allies' Resonance's DMG by <dn>100%</> and Break by <dn>250%</> per Support Skill cast.",
+			},
+			{
+				tier: 2,
+				name: "Mechanical March",
+				description: "Deals high damage to the target, generates Break, and fully charges Finale with the final attack if Phantom Step fails to Parry Attack the target.",
+			},
+			{
+				tier: 3,
+				name: "Assembly of Creations",
+				description: "Prevents Insight from being removed once applied, except when the target is neutralized or leaves combat. Allows repeated applications to stack, up to <dn>2</> stacks.",
+			},
+			{
+				tier: 4,
+				name: "In Concealment",
+				description: "Increases Break DMG by <dn>15%</> for each stack of Insight when a target enters Break while under the Insight effect.",
+			},
+			{
+				tier: 5,
+				name: "Perfect Truth",
+				description: "Deals <dn>1</> additional instance of Break Damage per stack of Insight if the target enters Break while affected by Insight.",
+			},
+			{
+				tier: 6,
+				name: "Bloom in the Lake",
+				description: "Ignores <dn>15%</> of the target's DEF when dealing damage.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Covert Operation",
+				description: "Increases the skill level of Still Waters, Resonance, and Witness This Finale by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "Sunlight and Sanctuary",
+				description: "Reduces a target's Chaos Resistance by <dn>15%</> when they enter Break.",
+			},
+		],
+	},
 }

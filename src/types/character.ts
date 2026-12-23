@@ -35,6 +35,70 @@ export type CharacterLevelStats = {
 	def: number[]
 }
 
+export type CharacterAwakeningTier = {
+	tier: number
+	name: string
+	description: string
+	iconSrc?: string
+}
+
+export type CharacterAwakeningResonance = {
+	tier: 3 | 6
+	name: string
+	description: string
+}
+
+export type CharacterAwakeningData = {
+	tiers: CharacterAwakeningTier[]
+	resonances: CharacterAwakeningResonance[]
+}
+
+export type BondGiftItem = {
+	id: string
+	name: string
+	rarity: EnumRarity
+	iconSrc?: string
+	defaultXp: number
+	fonsCost?: number
+	isUniversal?: boolean
+}
+
+export type CharacterBondGift = {
+	giftId: string
+	xp: number
+	exclusive?: boolean
+}
+
+export type BondRewardItem = {
+	id: string
+	name: string
+	rarity: EnumRarity
+	iconSrc?: string
+}
+
+export type CharacterBondRewardEntry = {
+	itemId: string
+	count: number
+}
+
+export type CharacterBondMilestoneReward = {
+	level: number
+	rewards: CharacterBondRewardEntry[]
+}
+
+export type CharacterBondData = {
+	levelThresholds?: readonly number[]
+	gifts: CharacterBondGift[]
+	milestoneRewards?: CharacterBondMilestoneReward[]
+}
+
+export type CharacterBondProgress = {
+	level: number
+	xp: number
+}
+
+export type CharacterBondsRecord = Record<string, CharacterBondProgress>
+
 export type CharacterGender = "male" | "female"
 
 export interface Character extends Item {
@@ -54,6 +118,9 @@ export interface Character extends Item {
 	element: EnumCharacterElement
 	arcType: EnumArcType
 	abilities: CharacterAbilitySet
+	levelStats?: CharacterLevelStats
+	awakening?: CharacterAwakeningData
+	bond?: CharacterBondData
 	ascensionMaterialSet: MaterialSet
 	ascensionBossMaterial: Material
 	talentMaterialSet: MaterialSet

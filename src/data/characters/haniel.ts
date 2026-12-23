@@ -128,4 +128,82 @@ export const haniel: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [1130, 2848, 3752, 4656, 5560, 6464, 7368, 8272, 9176, 10080, 10984, 11888, 12792, 13696],
+		atk: [62, 121, 152, 183, 214, 245, 276, 307, 338, 369, 400, 431, 462, 493],
+		def: [70, 176, 232, 288, 344, 400, 456, 512, 568, 624, 680, 736, 792, 848],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "New here! Genius transfer student reporting in!",
+				description: "Increases Plot Armor's max stacks to <dn>6</> and raises Paranormal Cannon's ricochet limit to <dn>6</>.",
+			},
+			{
+				tier: 2,
+				name: "Legendary! The g'old back row window seat!",
+				description: "Increases Hootie's duration by <dn>4</>s.",
+			},
+			{
+				tier: 3,
+				name: "Assemble! The hero team is formed!",
+				description: "Increases Haniel's Crit Chance by <dn>20%</> while in Paranormal Ace state.",
+			},
+			{
+				tier: 4,
+				name: "Seaside! Beach episode!",
+				description: "While in Paranormal Ace state, if Haniel triggers Ensemble, her next attack's additional DMG increases by <dn>100%</>.",
+			},
+			{
+				tier: 5,
+				name: "Crisis! Shattering trust!",
+				description: "Increases Haniel's <el>Psyche DMG</> by <dn>30%</> while in Paranormal Ace state.",
+			},
+			{
+				tier: 6,
+				name: "Finale! For the coming dawn!",
+				description: "Reduces Hootie's CD by <dn>4</>s.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Prequel",
+				description: "Increases the skill level of Genesse Technique, Silent Moonlit Forest Guardian, and A Melody Named Haniel by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "Sequel",
+				description: "Increases the team's Crit DMG by <dn>12%</> while in the Paranormal Ace state.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "Doll_amusementpark_spc006", xp: 400 },
+			{ giftId: "Figure_eri_01_001", xp: 400 },
+			{ giftId: "Figure_eri_01_002", xp: 400 },
+			{ giftId: "Furniture_Gacha_eri_001", xp: 400 },
+			{ giftId: "BigPoster001", xp: 200 },
+			{ giftId: "BigPoster003", xp: 200 },
+			{ giftId: "Flower0009", xp: 200 },
+			{ giftId: "Furniture_Gacha_eri_002", xp: 200 },
+			{ giftId: "Food_005", xp: 100 },
+			{ giftId: "Food_006", xp: 100 },
+			{ giftId: "Food_026", xp: 100 },
+		],
+		milestoneRewards: [
+			{ level: 1, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv2", count: 3 }] },
+			{ level: 2, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "WeaponUpMaterial_lv3", count: 2 }, { itemId: "Friendship_1_1020", count: 1 }] },
+			{ level: 3, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 2 }] },
+			{ level: 4, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 3 }] },
+			{ level: 5, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "CityAbility_UpMaterial", count: 5 }] },
+			{ level: 6, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "Gold", count: 20000 }] },
+			{ level: 7, rewards: [{ itemId: "Gold", count: 20000 }, { itemId: "Universal_stickers_1020", count: 1 }] },
+			{ level: 8, rewards: [{ itemId: "Gold", count: 30000 }, { itemId: "Universal_avatar1_1020", count: 1 }] },
+			{ level: 9, rewards: [{ itemId: "Gold", count: 40000 }, { itemId: "Universal_frame_1020", count: 1 }] },
+			{ level: 10, rewards: [{ itemId: "Gold", count: 50000 }, { itemId: "Universal_BusinessCard_1020", count: 1 }] },
+		],
+	},
 }

@@ -157,4 +157,81 @@ export const nitsa: Character = {
 			maxLvl: 2,
 		},
 	},
+	levelStats: {
+		hp: [1300, 3276, 4316, 5356, 6396, 7436, 8476, 9516, 10556, 11596, 12636, 13676, 14716, 15756],
+		atk: [82, 160, 201, 242, 283, 324, 365, 406, 447, 488, 529, 570, 611, 652],
+		def: [74, 186, 245, 305, 364, 423, 483, 542, 601, 660, 719, 778, 837, 897],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Starfall in Spring Snow",
+				description: "Grants Nitsa <dn>100</> Scattered Thoughts upon entering battle.\nReduces the Mental Resistance of targets hit by Checkmate by <dn>4%</> <dn>per</> Condensed Emotion stack held. Reduces the Psyche Resistance of targets hit by Fractured Psyche by <dn>4%</> whenever it triggers. Each reduction lasts <dn>25</>s, up to <dn>3</> stacks.",
+			},
+			{
+				tier: 2,
+				name: "A Beloved Empty Shell",
+				description: "Increases Nitsa's Crit Rate by <dn>12%</>. Pulls nearby enemies toward the target when she uses Sow Fear, enters Hyperempathy State or triggers Fractured Psyche.",
+			},
+			{
+				tier: 3,
+				name: "We Meet, We Part",
+				description: "Increases the DMG Ratio per Condensed Emotion stack for Checkmate and Fractured Psyche by <dn>50%</>. Deals <dn>1</> additional hit with a DMG Ratio equal to <dn>36%</> of the current Condensed Emotion DMG Ratio if only <dn>1</> target is hit. This hit deals Mental DMG when triggered by Checkmate or <el>Psyche DMG</> when triggered by Fractured Psyche.",
+			},
+			{
+				tier: 4,
+				name: "Born with a Cry",
+				description: "Grants a <dn>4%</> DMG bonus for <dn>30</>s whenever she gains Reforged Self or Renewed Resolve, up to <dn>5</> stacks.",
+			},
+			{
+				tier: 5,
+				name: "When Fairy Tales Fade",
+				description: "Increases her Resistance to Interruptions by <dn>50%</> when she casts Lockdown.\nRestores Nitsa's HP by an amount equal to <dn>300%</> of her Base ATK for each stack of Condensed Emotion consumed. Each stack consumed also grants her <dn>10%</> DEF for <dn>20</>s, up to <dn>3</> stacks.",
+			},
+			{
+				tier: 6,
+				name: "See Me as I Am",
+				description: "Increases ATK by <dn>20%</> for <dn>30</>s, and Resistance to Interruptions by <dn>80%</> while Hyperempathy is active.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "The Heart's Riddle",
+				description: "Increases the skill level of Lockdown, Sow Fear, and Unraveled Alter Ego by <dn>1</>. Increases the base DMG Ratio of Unraveled Alter Ego, Reforged Self, and Renewed Resolve by <dn>40%</>.\nGrants Nitsa <dn>3</> stacks of Reforged Self and <dn>3</> stacks of Renewed Resolve upon entering battle.\n\nReduces stamina cost by <dn>20%</> while Sky Patrol is active.",
+			},
+			{
+				tier: 6,
+				name: "Remaking Myself",
+				description: "Grants Nitsa <dn>1</> stack of Renewed Resolve whenever she uses Sow Fear or Final Piece. Grants her <dn>1</> stack of Reforged Self whenever an ally uses a Support Skill or Ultimate. When casting Unraveled Alter Ego, <dn>each</> stack of Reforged Self or Renewed Resolve grants her <dn>1</> stack of a <dn>10%</> Crit DMG bonus for <dn>30</>s, up to <dn>5</> stacks.\n\nReduces stamina cost by <dn>40%</> while Sky Patrol is active.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "SpecialGift_1078", xp: 1200, exclusive: true },
+			{ giftId: "Furniture_Light_001", xp: 400 },
+			{ giftId: "Furniture_Ornament_027", xp: 400 },
+			{ giftId: "Furniture_Ornament_038", xp: 400 },
+			{ giftId: "Flower0019", xp: 200 },
+			{ giftId: "Furniture_Ornament_044_book", xp: 200 },
+			{ giftId: "Food_008", xp: 100 },
+			{ giftId: "Food_025", xp: 100 },
+			{ giftId: "Food_065", xp: 100 },
+			{ giftId: "Food_120", xp: 100 },
+		],
+		milestoneRewards: [
+			{ level: 1, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv2", count: 3 }] },
+			{ level: 2, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "WeaponUpMaterial_lv3", count: 2 }, { itemId: "Friendship_1_1078", count: 1 }] },
+			{ level: 3, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 2 }] },
+			{ level: 4, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 3 }, { itemId: "Friendship_2_1078", count: 1 }] },
+			{ level: 5, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "CityAbility_UpMaterial", count: 5 }] },
+			{ level: 6, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "Friendship_3_1078", count: 1 }, { itemId: "Gold", count: 20000 }] },
+			{ level: 7, rewards: [{ itemId: "Gold", count: 20000 }, { itemId: "Universal_stickers_1078", count: 1 }] },
+			{ level: 8, rewards: [{ itemId: "Gold", count: 30000 }, { itemId: "Universal_avatar1_1078", count: 1 }, { itemId: "Friendship_4_1078", count: 1 }] },
+			{ level: 9, rewards: [{ itemId: "Gold", count: 40000 }, { itemId: "Universal_frame_1078", count: 1 }] },
+			{ level: 10, rewards: [{ itemId: "Gold", count: 50000 }, { itemId: "Universal_BusinessCard_1078", count: 1 }, { itemId: "Fashion_character_1078_nighty", count: 1 }] },
+		],
+	},
 }

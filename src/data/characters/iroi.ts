@@ -157,4 +157,84 @@ export const iroi: Character = {
 			maxLvl: 2,
 		},
 	},
+	levelStats: {
+		hp: [1420, 3578, 4714, 5850, 6986, 8122, 9258, 10394, 11530, 12666, 13802, 14938, 16074, 17210],
+		atk: [75, 146, 184, 222, 259, 296, 334, 372, 409, 446, 484, 522, 559, 596],
+		def: [75, 189, 249, 309, 369, 429, 489, 549, 609, 669, 729, 789, 849, 909],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Iterated Prisoner's Dilemma",
+				description: "Restores <dn>3</> Imagination per second while Iroi is off-field.\nIncreases Imagination gain efficiency by <dn>30%</> and grants Iroi maximum Imagination upon entering battle.",
+			},
+			{
+				tier: 2,
+				name: "Strategy: Tit for Tat",
+				description: "Summons Morpheus, Icelos, or Phantasos at random when any ally casts a skill, performing <dn>1</> assist attack that deals DMG equal to <dn>200%</> of Iroi's ATK. Restores the whole team's HP by <dn>120%</> of Iroi's ATK. Cooldown: <dn>5</>s.",
+			},
+			{
+				tier: 3,
+				name: "Trait: Cooperative",
+				description: "Increases Iroi's healing effects by <dn>36%</>.",
+			},
+			{
+				tier: 4,
+				name: "Trait: Retaliatory",
+				description: "Increases the ATK Ratio for lambs replacing allies in the Regression state.\nMorpheus:\nSweet Dreams: up by <dn>30%</> Base Ratio\nDeep Slumber: up by <dn>30%</> Base Ratio\n\nIcelos:\nLittle Prick: up by <dn>30%</> Base Ratio\nDouble Dose: up by <dn>30%</> Base Ratio\n\nPhantasos:\nLullaby Time: up by <dn>30%</> Base Ratio\nOff-Key: up by <dn>30%</> Base Ratio.",
+			},
+			{
+				tier: 5,
+				name: "Trait: Transparent",
+				description: "Additional Sympathetic Nerves Effect: Increases the whole team's ATK by <dn>15%</> of Iroi's Base ATK for <dn>20</>s.",
+			},
+			{
+				tier: 6,
+				name: "Trait: Forgiving",
+				description: "Grants <dn>100%</> HP, <dn>50</> Cycle Energy, and <dn>50</> Ultimate Energy to characters revived after she casts 3.8-Billion-Year Mirage.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Primate Among All Things",
+				description: "Increases the skill level of Collaboration, Future Self Continuity, and 3.8-Billion-Year Mirage by <dn>1</>.\nIncreases the whole team's DEF by <dn>30%</> while Iroi is on the team.",
+			},
+			{
+				tier: 6,
+				name: "Self-Proclaimed Crown of Creation",
+				description: "Increases the whole team's Crit DMG by <dn>25%</> while Iroi is on the team. Increases Iroi's DMG dealt by <dn>15%</> and Crit Rate by <dn>5%</> for each ally in the Regression state.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "SpecialGift_1075", xp: 1200, exclusive: true },
+			{ giftId: "Furniture_draw_001", xp: 400 },
+			{ giftId: "Furniture_draw_008", xp: 400 },
+			{ giftId: "Furniture_Ornament_002", xp: 400 },
+			{ giftId: "Furniture_Ornament_038", xp: 400 },
+			{ giftId: "Flower0004", xp: 200 },
+			{ giftId: "Furniture_draw_002", xp: 200 },
+			{ giftId: "Furniture_Gacha_eri_002", xp: 200 },
+			{ giftId: "Food_027", xp: 100 },
+			{ giftId: "Food_135", xp: 100 },
+			{ giftId: "Furniture_Gacha_eri_003", xp: 100 },
+			{ giftId: "Furniture_Gacha_eri_004", xp: 100 },
+			{ giftId: "Furniture_Gacha_eri_005", xp: 100 },
+		],
+		milestoneRewards: [
+			{ level: 1, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv2", count: 3 }] },
+			{ level: 2, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "WeaponUpMaterial_lv3", count: 2 }, { itemId: "Friendship_1_1075", count: 1 }] },
+			{ level: 3, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 2 }] },
+			{ level: 4, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 3 }, { itemId: "Friendship_2_1075", count: 1 }] },
+			{ level: 5, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "CityAbility_UpMaterial", count: 5 }] },
+			{ level: 6, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "Friendship_3_1075", count: 1 }, { itemId: "Gold", count: 20000 }] },
+			{ level: 7, rewards: [{ itemId: "Gold", count: 20000 }, { itemId: "Universal_stickers_1075", count: 1 }] },
+			{ level: 8, rewards: [{ itemId: "Gold", count: 30000 }, { itemId: "Universal_avatar1_1075", count: 1 }, { itemId: "Friendship_4_1075", count: 1 }] },
+			{ level: 9, rewards: [{ itemId: "Gold", count: 40000 }, { itemId: "Universal_frame_1075", count: 1 }] },
+			{ level: 10, rewards: [{ itemId: "Gold", count: 50000 }, { itemId: "Universal_BusinessCard_1075", count: 1 }, { itemId: "Fashion_character_1075_nighty", count: 1 }] },
+		],
+	},
 }

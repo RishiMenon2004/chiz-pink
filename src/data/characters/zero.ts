@@ -123,4 +123,55 @@ export const zero: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [1250, 3150, 4150, 5150, 6150, 7150, 8150, 9150, 10150, 11150, 12150, 13150, 14150, 15150],
+		atk: [85, 166, 209, 251, 293, 336, 379, 421, 463, 506, 549, 591, 633, 676],
+		def: [75, 189, 249, 309, 369, 429, 489, 549, 609, 669, 729, 789, 849, 909],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Blooming Gaze",
+				description: "Deals <dn>1</> additional hit of <dn>200%</> ATK to enemies of lower level on first hit. This damage ignores <dn>75%</> of the target's DEF.",
+			},
+			{
+				tier: 2,
+				name: "Finding the Calling",
+				description: "Grants an additional <dn>8</> Ultimate Energy after successfully casting Appraise and Engrave.",
+			},
+			{
+				tier: 3,
+				name: "Anomalies Record",
+				description: "Increases Divide by Zero's Crit Chance by <dn>50%</>.",
+			},
+			{
+				tier: 4,
+				name: "Undecided Factors",
+				description: "Every <dn>1</> point of Zero's Base ATK increases Ultimate: Divide by Zero damage by <dn>0.1%</>, up to a maximum of <dn>25%</>.",
+			},
+			{
+				tier: 5,
+				name: "Theopneustos",
+				description: "Increases Zero's ATK by <dn>10%</> for <dn>20</>s when triggering Support Skill.",
+			},
+			{
+				tier: 6,
+				name: "Deceptive Liberation",
+				description: "Increases Extra DMG Ratio of Appraise and Engrave to <dn>300%</> of ATK.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Discern",
+				description: "Increases the skill level of Appraisal, Appraise and Engrave, and Divide by Zero by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "Zero Display",
+				description: "Grants the team <dn>12%</> ATK for <dn>20</>s when Zero triggers any Cosmos Esper Cycle.",
+			},
+		],
+	},
 }
