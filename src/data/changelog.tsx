@@ -114,4 +114,13 @@ export const ChangeLogs = {
 		"<tag color='#ffbd47'>FIX</> Updated Dotted Horizon, Smoldering Branch's name & icon, and 1.6 ability texts",
 		"<tag color='#ffbd47'>FIX</> Fixed NTEWiz arc banner import/migration and a few small UI fixes",
 	],
+	"1.3.1": [
+		"<tag>NEW</> Awakening tab on <link href='/characters'>character pages</> - see what every awakening tier and resonance does",
+		"<tag>NEW</> Bonds tab with a Bond Planner - pick a target level and how many days you want to take, and get the gifts, Fons cost and a daily plan, plus milestone rewards and preferred gifts",
+		"<tag>NEW</> Import your inventory straight from the game with <link href='https://github.com/RishiMenon2004/nte-exporter/releases/latest'>NTE History Exporter v0.6.2</> - tick Inventory when you capture, then use Import in Chiz.Pink",
+		"<tag>NEW</> You can also import your inventory from <link href='https://github.com/Apen/nte-optimizer'>NTE Optimizer</> files, under Settings > Import Data",
+		"<tag>NEW</> NTE Planner and NTEWiz imports now let you add to or overwrite your inventory, characters and arcs separately",
+		"<tag color='#ffbd47'>FIX</> Pressing Enter in a pop-up now presses the selected button instead of always confirming",
+		"<tag color='#ffbd47'>FIX</> Cancelling an NTEWiz migration no longer shows a connection error",
+	],
 }
