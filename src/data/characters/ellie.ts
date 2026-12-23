@@ -104,4 +104,72 @@ export const ellie: Character = {
 		atk: [74, 144, 181, 218, 255, 292, 329, 366, 403, 440, 477, 514, 551, 588],
 		def: [75, 189, 249, 309, 369, 429, 489, 549, 609, 669, 729, 789, 849, 909],
 	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Prologue: Once Upon a Time",
+				description: "Increases the DMG dealt by the character with Highlights by <dn>20%</> while it is active.",
+			},
+			{
+				tier: 2,
+				name: "Act I: The Lonely Kingdom",
+				description: "Grants Ellie a <dn>36%</> Healing Bonus. Restores <dn>2%</>/<dn>2.5%</>/<dn>3%</>/<dn>3.5%</> HP to the entire team every <dn>2</>s and an additional <dn>1%</>/<dn>1.25%</>/<dn>1.5%</>/<dn>1.75%</> HP to the character with Highlights while Highlights is active. Both healing amounts depend on the Highlights tier.",
+			},
+			{
+				tier: 3,
+				name: "Intermezzo: A Forgotten Tale",
+				description: "Grants Ellie <dn>5</> Applause <dn>every second</> while she is off-field.",
+			},
+			{
+				tier: 4,
+				name: "Act II: The Storyteller",
+				description: "Increases the DMG Ratio of String Stage from <dn>2</>/<dn>4</>/<dn>6</>/<dn>8%</> to <dn>3</>/<dn>6</>/<dn>9</>/<dn>12%</>.",
+			},
+			{
+				tier: 5,
+				name: "Act III: A Chorus of Blooms",
+				description: "Increases the DMG dealt by Stringed Waltz Denouement by <dn>30%</>.\nAllows Ellie to cast Stringed Waltz Denouement immediately after using Intermezzo. This effect does not charge teammates' Ultimates and can trigger <dn>once</> every <dn>16</>s.",
+			},
+			{
+				tier: 6,
+				name: "Epilogue: Happily Ever After",
+				description: "Transfers the Spotlight mark to a nearby unmarked enemy when a Spotlight Target is defeated while Highlights is active, refreshing the duration of Spotlight to <dn>20</>s. A Spotlight mark transferred this way cannot be transferred again.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Us Making the Dreams",
+				description: "Increases the skill level of Pulling Strings, Intermezzo, and Stringed Waltz Denouement by <dn>1</>.\nRaises the String Stage's DMG cap to <dn>10,000%</> of Ellie's Base ATK.\nExpands the types of DMG that can be recorded to include all types except DMG calculated from previously recorded DMG. The formula stays the same. However, the String Stage's own String DMG is still excluded from recording and continues to use the existing DMG formula.\nUpon entering combat, Ellie gains <dn>300%</> Healing Bonus for <dn>20</>s. Cooldown: <dn>10</> minutes.",
+			},
+			{
+				tier: 6,
+				name: "The World As Our Stage",
+				description: "「变轨技能：幕间曲」和「极轨终结：提线者之舞」的最后一击造成的伤害提高<dn>100%</>。\n「换幕」效果可由当前处于「高光时刻」的角色触发。\n「高光时刻」存续期间，可随当前主控角色切换无限次传递。",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "SpecialGift_1044", xp: 1200, exclusive: true },
+			{ giftId: "Doll_amusementpark_spc004", xp: 400 },
+			{ giftId: "Doll_amusementpark_spc005", xp: 400 },
+			{ giftId: "Doll_amusementpark_spc006", xp: 400 },
+			{ giftId: "Doll_amusementpark_spc007", xp: 400 },
+			{ giftId: "Figure_eri_01_001", xp: 400 },
+			{ giftId: "Figure_eri_01_002", xp: 400 },
+			{ giftId: "Furniture_Gacha_eri_001", xp: 400 },
+			{ giftId: "Flower0002", xp: 200 },
+			{ giftId: "Flower0010", xp: 200 },
+			{ giftId: "Furniture_Gacha_eri_002", xp: 200 },
+			{ giftId: "Food_026", xp: 100 },
+			{ giftId: "Food_027", xp: 100 },
+			{ giftId: "Food_028", xp: 100 },
+			{ giftId: "Food_128", xp: 100 },
+			{ giftId: "Furniture_Gacha_eri_003", xp: 100 },
+			{ giftId: "Furniture_Gacha_eri_004", xp: 100 },
+			{ giftId: "Furniture_Gacha_eri_005", xp: 100 },
+		],
+	},
 }
