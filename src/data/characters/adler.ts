@@ -36,7 +36,7 @@ export const adler: Character = {
 				{
 					section: "Basic Attack: Liberation",
 					description:
-						"Enters aim mode, dealing <dn>1</> instance of single-target <el>Incantation DMG</> to the enemy in the crosshair.",
+						"Enters aiming mode, dealing <dn>1</> instance of single-target <el>Incantation DMG</> to the enemy in the crosshair.",
 				},
 				{
 					section: "Basic Attack: Ignorance",
@@ -91,7 +91,7 @@ export const adler: Character = {
 			description: [
 				{
 					description:
-						"<sh>Scorch Enhancement:</> Applies one of three random debuffs whenever Scorch is inflicted on a target: -20% ATK, -10% Esper Resistance, or +<dn>10%</> Break Efficiency, lasting for <dn>15</>s. The same effect cannot stack.",
+						"<sh>Scorch Enhancement:</> Applies one of three random debuffs whenever Scorch is inflicted on a target: -20% ATK, -10% Esper Resistance & Mental Resistance, or +<dn>10%</> Break Efficiency, lasting for <dn>15</>s. The same effect cannot stack.",
 				},
 			],
 			maxLvl: 1,

@@ -2,7 +2,7 @@
 // Edit that file and run the script again instead of editing this one.
 
 import type { EventData } from "./event"
-import { serverEOD, serverSOD } from "./event"
+import { globalPatchEnd, globalPatchStart, serverEOD, serverSOD } from "./event"
 import { patchTimings } from "./patches"
 
 const timings = patchTimings.version1_6
@@ -16,6 +16,14 @@ export const events: EventData[] = [
 		eventImage: "version1.6/version_1.6.webp",
 		themeColor: "#9e2525",
 		yOffset: "28%",
+	},
+	{
+		name: '"Camp & Roam" Mystery Box',
+		type: "Mystery Box",
+		getStartDate: timings.phase1Start,
+		getEndDate: timings.phase2End,
+		eventImage: "version1.6/mystery_box_camp_roam.webp",
+		themeColor: "#4f8c3c",
 	},
 	{
 		name: "Anomaly Rumble",
@@ -34,20 +42,21 @@ export const events: EventData[] = [
 		themeColor: "#e25f64",
 	},
 	{
+		name: '"Promise for Next Time" Web Event',
+		type: "Event",
+		getStartDate: () => globalPatchStart(23, 12, 2026),
+		getEndDate: () => globalPatchEnd(12, 1, 2027),
+		eventImage: "version1.6/web_event_promise_for_next_time.webp",
+		themeColor: "#617cff",
+		url: "https://pwgam.es/4u7A48l",
+	},
+	{
 		name: "Dvořák Super Cup",
 		type: "Event",
-		getStartDate: timings.phase1Start,
+		getStartDate: timings.phase2Start,
 		getEndDate: timings.phase2End,
 		eventImage: "version1.6/event_dvorak_super_cup.webp",
 		themeColor: "#5d86d1",
-	},
-	{
-		name: "Teatime Treasure Hunt",
-		type: "Event",
-		getStartDate: timings.phase1Start,
-		getEndDate: timings.phase2End,
-		eventImage: "version1.6/event_teatime_treasure_hunt.webp",
-		themeColor: "#98ecd2",
 	},
 	{
 		name: "Zero's Companion - Pukaland Edition",
@@ -58,18 +67,26 @@ export const events: EventData[] = [
 		themeColor: "#37399d",
 	},
 	{
+		name: "Teatime Treasure Hunt",
+		type: "Event",
+		getStartDate: (server) => serverSOD(server, 21, 1, 2027),
+		getEndDate: timings.phase2End,
+		eventImage: "version1.6/event_teatime_treasure_hunt.webp",
+		themeColor: "#98ecd2",
+	},
+	{
 		name: "Stamina Recharge",
 		type: "Event",
-		getStartDate: timings.phase1Start,
-		getEndDate: (server) => serverEOD(server, 4, 1, 2027),
+		getStartDate: (server) => serverSOD(server, 28, 12, 2026),
+		getEndDate: (server) => serverEOD(server, 11, 1, 2027),
 		eventImage: "version1.6/event_stamina_recharge.webp",
 		themeColor: "var(--stamina-recharge)",
 	},
 	{
 		name: "Pixel Surge",
 		type: "Event",
-		getStartDate: (server) => serverSOD(server, 18, 1, 2027),
-		getEndDate: (server) => serverEOD(server, 25, 1, 2027),
+		getStartDate: (server) => serverSOD(server, 25, 1, 2027),
+		getEndDate: (server) => serverEOD(server, 31, 1, 2027),
 		eventImage: "version1.6/event_pixel_surge.webp",
 		themeColor: "var(--pixel-surge)",
 	},

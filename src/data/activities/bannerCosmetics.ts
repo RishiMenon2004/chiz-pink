@@ -16,4 +16,6 @@ export const bannerCosmetics: Record<string, string[]> = {
 	akane: ["shining_idol", "day_adrift"],
 	elyms: ["drifting_petals", "joy_buoy"],
 	exe: ["blue_snow", "hand_of_y"],
+	nitsa: ["indigo_moon", "flights_of_fancy"],
+	ellie: ["iris_concerto", "sugarcloud_trail"],
 }

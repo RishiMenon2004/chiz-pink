@@ -46,7 +46,7 @@ export const lacrimosa: Character = {
 				{
 					section: "Basic Attack: Devilish Inspiration",
 					description:
-						"Hold to enter Aim mode. Deals <dn>1</> instance of <el>Chaos DMG</> to an enemy in the crosshair and learns their combat technique.\nTemporarily forgets Morning Tomato and uses the learned technique upon successful learning.\nLearned techniques are stored permanently in Lacrimosa's memory. New techniques can be learned to replace existing ones, or Lacrimosa can actively forget a technique on the Skill page to recall Morning Tomato.",
+						"Hold to enter aiming mode. Deals <dn>1</> instance of <el>Chaos DMG</> to an enemy in the crosshair and learns their combat technique.\nTemporarily forgets Morning Tomato and uses the learned technique upon successful learning.\nLearned techniques are stored permanently in Lacrimosa's memory. New techniques can be learned to replace existing ones, or Lacrimosa can actively forget a technique on the Skill page to recall Morning Tomato.",
 				},
 				{
 					section: "Basic Attack: Lycopersicum Meteors",

@@ -241,7 +241,7 @@ export const characterBanners: CharacterBannerData[] = [
 		name: "The Paradox of Puppetry: Ellie",
 		type: "Gacha",
 		rateupItem: "ellie",
-		arcBanner: { name: "Bouquet Special", rateupItem: "the_flower_theater" },
+		arcBanner: { name: "Bouquet Special", rateupItem: "blossom_theater" },
 		getStartDate: getPhase2Start("version1_6"),
 		getEndDate: getPhase2End("version1_6"),
 		eventImage: "version1.6/gacha_ellie.webp",

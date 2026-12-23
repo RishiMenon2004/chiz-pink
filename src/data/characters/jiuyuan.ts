@@ -45,12 +45,13 @@ export const jiuyuan: Character = {
 				{
 					section: "Basic Attack: Opportunity Lock-On",
 					description:
-						"Press Aim to enter Aim mode. Fires a bullet that deals <dn>1</> instance of <el>Anima DMG</> to the enemy in the crosshair.",
+						"Press Aim to enter aiming mode. Fires a bullet that deals <dn>1</> instance of <el>Anima DMG</> to the enemy in the crosshair.",
 				},
 				{
 					section: "Critical Riposte: Turning the Tide",
-					description: "Triggers when using When Secrets Take Shape after a Critical Dodge. Swings both arms and fires in a cross pattern at targets in front, binding them with Lethal Rose Pact while dealing <dn>1</> instance of <el>Anima DMG</>, reducing Break, and granting <dn>2</> Rose Pact Bullets."
-				}
+					description:
+						"Triggers when using When Secrets Take Shape after a Critical Dodge. Swings both arms and fires in a cross pattern at targets in front, binding them with Lethal Rose Pact while dealing <dn>1</> instance of <el>Anima DMG</>, reducing Break, and granting <dn>2</> Rose Pact Bullets.",
+				},
 			],
 			maxLvl: 10,
 		},

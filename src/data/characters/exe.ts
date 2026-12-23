@@ -47,6 +47,16 @@ export const exe: Character = {
 					description:
 						"Invincibility frames. Timing windows aligned. Flawless execution. Score recorded. Triggers when using Brute-Force Hacking after a Critical Dodge. Commands the Hand of Y to deal <dn>2</> instances of <el>Chaos DMG</> and reduce the target's Break by an additional amount. Gains Frames and can spend Frames to generate <dn>1</> Digital Echo.\nAllows up to <dn>3</> Digital Echoes to be deployed during Shader Compile.",
 				},
+				{
+					section: "Basic Attack: Fast Track",
+					description:
+						"Path optimization: The shortest distance between two points is a straight line. Hack.\nPress the Aim button to enter aiming mode. Press Basic Attack to transform into a data stream and hack the selected electronic screen. Select another screen and activate the ability again to travel rapidly between the two screens.",
+				},
+				{
+					section: "Basic Attack: Signal Jam",
+					description:
+						"Full signal blackout. Range: local network. Cleanup commencing.\nHold Basic Attack while out of combat to activate. Exe disrupts signals in the surrounding area, hacks electronic screens, and blocks external interference to focus on eliminating the target.",
+				},
 			],
 			maxLvl: 10,
 		},

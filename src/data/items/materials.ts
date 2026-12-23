@@ -156,6 +156,24 @@ export const blueSnow: Material = {
 	sources: [],
 }
 
+export const indigoMoon: Material = {
+	id: "indigo_moon",
+	name: "Indigo Moon",
+	materialType: EnumMaterialType.Reward,
+	rarity: EnumRarity.Epic,
+	imageSrc: "rewards/cosmetics/outfits/indigo_moon.webp",
+	sources: [],
+}
+
+export const irisConcerto: Material = {
+	id: "iris_concerto",
+	name: "Iris Concerto",
+	materialType: EnumMaterialType.Reward,
+	rarity: EnumRarity.Epic,
+	imageSrc: "rewards/cosmetics/outfits/iris_concerto.webp",
+	sources: [],
+}
+
 /* Cosmetics - Gliders */
 export const underboss: Material = {
 	id: "underboss",
@@ -265,6 +283,24 @@ export const handOfY: Material = {
 	sources: [],
 }
 
+export const flightsOfFancy: Material = {
+	id: "flights_of_fancy",
+	name: "Flights of Fancy",
+	materialType: EnumMaterialType.Reward,
+	rarity: EnumRarity.Epic,
+	imageSrc: "rewards/cosmetics/gliders/flights_of_fancy.webp",
+	sources: [],
+}
+
+export const sugarcloudTrail: Material = {
+	id: "sugarcloud_trail",
+	name: "Sugarcloud Trail",
+	materialType: EnumMaterialType.Reward,
+	rarity: EnumRarity.Epic,
+	imageSrc: "rewards/cosmetics/gliders/sugarcloud_trail.webp",
+	sources: [],
+}
+
 /* Currencies */
 export const annulith: Material = {
 	id: "annulith",
@@ -354,7 +390,7 @@ export const hollowflowerSeed: Material = {
 
 export const smolderingBranches: Material = {
 	id: "smoldering_branches",
-	name: "Smoldering Branches",
+	name: "Smoldering Branch",
 	rarity: EnumRarity.Epic,
 	materialType: EnumMaterialType.WeeklyBossDrop,
 	imageSrc: "weekly_smoldering_branches.webp",

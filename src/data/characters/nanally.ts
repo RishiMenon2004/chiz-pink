@@ -41,7 +41,7 @@ export const nanally: Character = {
 				{
 					section: "Basic Attack: Colucci Secret Gundo",
 					description:
-						"Enters aim mode, dealing <dn>1</> instance of single-target <el>Anima DMG</> to the enemy in the crosshair.",
+						"Enters aiming mode, dealing <dn>1</> instance of single-target <el>Anima DMG</> to the enemy in the crosshair.",
 				},
 				{
 					section: "Basic Attack: Grand Entrance!",

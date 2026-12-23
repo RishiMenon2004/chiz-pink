@@ -106,13 +106,13 @@ export const BTRTimeline: EventData[] = [
 		getEndDate: (server) => serverEOD(server, 14, 1, 2027),
 	},
 	{
-		name: "TBA",
+		name: "Springtide Circle",
 		type: "BTR",
 		getStartDate: (server) => serverSOD(server, 14, 1, 2027),
 		getEndDate: (server) => serverEOD(server, 28, 1, 2027),
 	},
 	{
-		name: "TBA",
+		name: "Threshold Circle",
 		type: "BTR",
 		getStartDate: (server) => serverSOD(server, 28, 1, 2027),
 		getEndDate: (server) => serverEOD(server, 11, 2, 2027),

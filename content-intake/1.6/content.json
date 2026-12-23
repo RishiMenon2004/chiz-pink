@@ -52,7 +52,7 @@
 			"themeColor": "#83d8ed",
 			"yOffset": "27.5%",
 			"name": "The Paradox of Puppetry: Ellie",
-			"arcBanner": { "arc": "the_flower_theater", "name": "Bouquet Special" }
+			"arcBanner": { "arc": "blossom_theater", "name": "Bouquet Special" }
 		},
 		{
 			"character": "iroi",
@@ -79,14 +79,22 @@
 			"type": "Solid"
 		},
 		{
-			"id": "the_flower_theater",
-			"name": "The Flower Theater",
+			"id": "blossom_theater",
+			"name": "Blossom Theater",
 			"rarity": "S",
 			"type": "Condensate"
 		}
 	],
-	"btr": ["Muted Circle"],
+	"btr": ["Muted Circle", "Springtide Circle", "Threshold Circle"],
 	"events": [
+		{
+			"name": "\"Camp & Roam\" Mystery Box",
+			"type": "Mystery Box",
+			"start": "phase1",
+			"end": "end",
+			"image": "mystery_box_camp_roam.jpg",
+			"themeColor": "#4f8c3c"
+		},
 		{
 			"name": "Anomaly Rumble",
 			"type": "Event",
@@ -102,20 +110,6 @@
 			"themeColor": "#e25f64"
 		},
 		{
-			"name": "Dvorak Super Cup",
-			"type": "Event",
-			"start": "phase1",
-			"end": "end",
-			"themeColor": "#5d86d1"
-		},
-		{
-			"name": "Teatime Treasure Hunt",
-			"type": "Event",
-			"start": "phase1",
-			"end": "end",
-			"themeColor": "#98ecd2"
-		},
-		{
 			"name": "Zero's Companion - Pukaland Edition",
 			"type": "Event",
 			"start": "2026-12-31",
@@ -123,17 +117,31 @@
 			"themeColor": "#37399d"
 		},
 		{
+			"name": "Dvorak Super Cup",
+			"type": "Event",
+			"start": "phase2",
+			"end": "end",
+			"themeColor": "#5d86d1"
+		},
+		{
+			"name": "Teatime Treasure Hunt",
+			"type": "Event",
+			"start": "2027-01-21",
+			"end": "end",
+			"themeColor": "#98ecd2"
+		},
+		{
 			"name": "Stamina Recharge",
 			"type": "Event",
-			"start": "phase1",
-			"end": "2027-01-04",
+			"start": "2026-12-28",
+			"end": "2027-01-11",
 			"themeColor": "var(--stamina-recharge)"
 		},
 		{
 			"name": "Pixel Surge",
 			"type": "Event",
-			"start": "2027-01-18",
-			"end": "2027-01-25",
+			"start": "2027-01-25",
+			"end": "2027-01-31",
 			"themeColor": "var(--pixel-surge)"
 		}
 	]

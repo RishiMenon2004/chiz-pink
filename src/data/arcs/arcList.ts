@@ -17,10 +17,11 @@ import { EnumArcType } from "./arc"
 
 const allArcs: Record<string, Arc> = {
 	e8q3: {
-		isPlaceholder: true,
 		id: "e8q3",
 		imageSrc: "e8q3.webp",
 		name: "e8=Q#",
+		description:
+			"Press on through hardship until the moment of transformation.",
 		rarity: EnumRarity.Epic,
 		type: EnumArcType.Solid,
 		baseAtk: 37,
@@ -31,17 +32,44 @@ const allArcs: Record<string, Arc> = {
 		ascensionMaterialSet1: ascColdDessertSet,
 		ascensionMaterialSet2: ascDelusionsSet,
 		effect: {
-			name: "Details to be announced.",
-			description: "Details to be announced.",
-			values: {},
+			name: "Lone Pawn",
+			description:
+				"Increases Crit Rate by <dn>{0}</>.\nIncreases the wearer's Mental DMG by <dn>{1}</> and <el>Psyche DMG</> by <dn>{1}</>.\nIncreases the wearer's Crit DMG by <dn>{2}</> for 25s when they deal Mental DMG.",
+			values: {
+				"1": [
+					{ type: "Percent", value: 0.1 },
+					{ type: "Percent", value: 0.16 },
+					{ type: "Percent", value: 0.48 },
+				],
+				"2": [
+					{ type: "Percent", value: 0.125 },
+					{ type: "Percent", value: 0.2 },
+					{ type: "Percent", value: 0.6 },
+				],
+				"3": [
+					{ type: "Percent", value: 0.15 },
+					{ type: "Percent", value: 0.24 },
+					{ type: "Percent", value: 0.72 },
+				],
+				"4": [
+					{ type: "Percent", value: 0.175 },
+					{ type: "Percent", value: 0.28 },
+					{ type: "Percent", value: 0.84 },
+				],
+				"5": [
+					{ type: "Percent", value: 0.2 },
+					{ type: "Percent", value: 0.32 },
+					{ type: "Percent", value: 0.96 },
+				],
+			},
 		},
 	},
 
-	the_flower_theater: {
-		isPlaceholder: true,
-		id: "the_flower_theater",
-		imageSrc: "the_flower_theater.webp",
-		name: "The Flower Theater",
+	blossom_theater: {
+		id: "blossom_theater",
+		imageSrc: "blossom_theater.webp",
+		name: "Blossom Theater",
+		description: "Life is a stage, and the show only runs once.",
 		rarity: EnumRarity.Epic,
 		type: EnumArcType.Condensate,
 		baseAtk: 37,
@@ -52,9 +80,36 @@ const allArcs: Record<string, Arc> = {
 		ascensionMaterialSet1: ascDramaCoreSet,
 		ascensionMaterialSet2: ascNumeralSet,
 		effect: {
-			name: "Details to be announced.",
-			description: "Details to be announced.",
-			values: {},
+			name: "Moonlight Variations",
+			description:
+				"Increases HP by <dn>{0}</>.\nGrants healed targets a buff based on the wearer's Max HP whenever the wearer heals them:\nFor every <dn>1000</> Max HP, grants <dn>{1}</> General DMG Bonus and <dn>{2}</> Cycle Intensity, up to <dn>50</> stacks, for <dn>20</>s. Resets the duration when triggered again.",
+			values: {
+				"1": [
+					{ type: "Percent", value: 0.3 },
+					{ type: "Percent", value: 0.003 },
+					{ type: "Integer", value: 1 },
+				],
+				"2": [
+					{ type: "Percent", value: 0.375 },
+					{ type: "Percent", value: 0.00375 },
+					{ type: "Integer", value: 1.25 },
+				],
+				"3": [
+					{ type: "Percent", value: 0.45 },
+					{ type: "Percent", value: 0.0045 },
+					{ type: "Integer", value: 1.5 },
+				],
+				"4": [
+					{ type: "Percent", value: 0.525 },
+					{ type: "Percent", value: 0.00525 },
+					{ type: "Integer", value: 1.75 },
+				],
+				"5": [
+					{ type: "Percent", value: 0.6 },
+					{ type: "Percent", value: 0.006 },
+					{ type: "Integer", value: 2 },
+				],
+			},
 		},
 	},
 
@@ -76,30 +131,30 @@ const allArcs: Record<string, Arc> = {
 		effect: {
 			name: "Ethereal Bond",
 			description:
-				"Increases Crit DMG by <dn>{0}</>.\nIncreases DMG dealt by the Wearer's summons by <dn>{1}</>. Whenever the Wearer deals <el>Chaos DMG</>, DMG dealt by all summons on the field increases by <dn>{2}</> for <dn>20</>s, up to <dn>10</> stacks. Resets the duration when triggered again.",
+				"Increases Crit DMG by <dn>{0}</>.\nIncreases the Wearer's ATK by <dn>{1}</>. Every time the Wearer deals <el>Chaos DMG</>, DMG dealt by their summons increases by <dn>{2}</> for <dn>20</>s, up to <dn>10</> stacks. Resets the duration when triggered again.",
 			values: {
 				"1": [
-					{ type: "Percent", value: 0.32 },
+					{ type: "Percent", value: 0.28 },
 					{ type: "Percent", value: 0.28 },
 					{ type: "Percent", value: 0.02 },
 				],
 				"2": [
-					{ type: "Percent", value: 0.4 },
+					{ type: "Percent", value: 0.31 },
 					{ type: "Percent", value: 0.35 },
 					{ type: "Percent", value: 0.025 },
 				],
 				"3": [
-					{ type: "Percent", value: 0.48 },
+					{ type: "Percent", value: 0.34 },
 					{ type: "Percent", value: 0.42 },
 					{ type: "Percent", value: 0.03 },
 				],
 				"4": [
-					{ type: "Percent", value: 0.56 },
+					{ type: "Percent", value: 0.37 },
 					{ type: "Percent", value: 0.49 },
 					{ type: "Percent", value: 0.035 },
 				],
 				"5": [
-					{ type: "Percent", value: 0.64 },
+					{ type: "Percent", value: 0.4 },
 					{ type: "Percent", value: 0.56 },
 					{ type: "Percent", value: 0.04 },
 				],

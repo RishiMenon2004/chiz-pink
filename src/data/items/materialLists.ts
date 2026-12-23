@@ -105,8 +105,12 @@ import {
 	shiningIdol,
 	driftingPetals,
 	blueSnow,
+	indigoMoon,
+	irisConcerto,
 	joyBuoy,
 	handOfY,
+	flightsOfFancy,
+	sugarcloudTrail,
 } from "./materials"
 
 const allMaterials: Record<string, Material> = {
@@ -274,6 +278,8 @@ const allRewards: Record<string, Material> = {
 	shining_idol: shiningIdol,
 	drifting_petals: driftingPetals,
 	blue_snow: blueSnow,
+	indigo_moon: indigoMoon,
+	iris_concerto: irisConcerto,
 
 	//cosmetics - gliders
 	underboss: underboss,
@@ -288,6 +294,8 @@ const allRewards: Record<string, Material> = {
 	day_adrift: dayAdrift,
 	joy_buoy: joyBuoy,
 	hand_of_y: handOfY,
+	flights_of_fancy: flightsOfFancy,
+	sugarcloud_trail: sugarcloudTrail,
 }
 
 export function getAllRewards() {
