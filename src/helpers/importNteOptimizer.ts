@@ -48,6 +48,18 @@ function getResources(
 	return Array.isArray(resources) ? resources : []
 }
 
+// NTE Optimizer can't read these, so their absence doesn't mean 0.
+const UNREADABLE_MATERIALS = new Set([
+	"hollowflower_seed",
+	"smoldering_branches",
+	"anomaly_pilgrimage_selection_box_2",
+	"anomaly_hunt_selection_box",
+	"anomaly_material_selection_box",
+	"arc_ascension_selection_box",
+	"development_exp_selection_box_2",
+	"esper_ability_selection_box_2",
+])
+
 export function parseNteOptimizerImport(
 	data: NteOptimizerSnapshot | NteOptimizerResourcesFile
 ): ExternalImportResult {
@@ -60,6 +72,9 @@ export function parseNteOptimizerImport(
 	return {
 		source: "NTE Optimizer",
 		...mapped,
+		missingMaterials: mapped.missingMaterials.filter(
+			(id) => !UNREADABLE_MATERIALS.has(id)
+		),
 		staminaPatch: null,
 		characters: [],
 		skippedCharacterIds: [],
