@@ -1,5 +1,5 @@
 export { EnumCharacterElement } from "./character"
-export { bondGifts, DEFAULT_BOND_LEVEL_THRESHOLDS } from "./bondGifts"
+export { bondGifts, DEFAULT_BOND_LEVEL_XP } from "./bondGifts"
 export { bondRewardItems } from "./bondRewards"
 export {
 	getAllCharacters,

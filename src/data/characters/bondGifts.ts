@@ -7,7 +7,7 @@ import type { BondGiftItem } from "@/types/character"
 
 import { EnumRarity } from "@/data/items/item"
 
-export const DEFAULT_BOND_LEVEL_THRESHOLDS = [100, 500, 1000, 2000, 3500, 5000, 7000, 9000, 12000, 16000] as const
+export const DEFAULT_BOND_LEVEL_XP = [100, 500, 1000, 2000, 3500, 5000, 7000, 9000, 12000, 16000] as const
 
 export const bondGifts: Record<string, BondGiftItem> = {
 	"BigPoster001": {

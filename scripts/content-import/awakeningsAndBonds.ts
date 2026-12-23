@@ -1,6 +1,6 @@
 // Awakenings and Bonds (Likeability): reads each playable character's
 // awakening tiers + resonance bonuses from DataTable/Character/Awaken/ and
-// their bond XP thresholds + preferred gifts from DataTable/LikeabilitySystem/.
+// their bond XP per level + preferred gifts from DataTable/LikeabilitySystem/.
 //
 // With --write it updates each character's `awakening` and `bond` properties in:
 //   src/data/characters/<id>.ts
@@ -350,8 +350,9 @@ export async function importAwakeningsAndBonds() {
 	for (const [id, code] of [...idToCode.entries()].sort(([a], [b]) => a.localeCompare(b))) {
 		const role = roleTable(code)
 		if (!role?.LevelInfo?.length) continue
-		const levelThresholds = role.LevelInfo.map((l) => l.MaxValue ?? 0).filter((v) => v > 0)
-		if (levelThresholds.length === 0) continue
+		// MaxValue is the XP for that level alone, not a running total.
+		const levelXp = role.LevelInfo.map((l) => l.MaxValue ?? 0).filter((v) => v > 0)
+		if (levelXp.length === 0) continue
 
 		const gifts: CharacterBondData["gifts"] = []
 		for (const [giftId, gift] of giftTable.rows) {
@@ -400,7 +401,7 @@ export async function importAwakeningsAndBonds() {
 		}
 
 		bonds.set(id, {
-			levelThresholds,
+			levelXp,
 			gifts,
 			...(milestoneRewards.length > 0 ? { milestoneRewards } : {}),
 		})
@@ -479,20 +480,20 @@ export async function importAwakeningsAndBonds() {
 
 	// ---------- Write per-character data & shared gift catalog ----------
 
-	// Most characters share the exact same bond level thresholds; store the
+	// Most characters share the exact same XP per bond level; store the
 	// shared curve once in bondGifts.ts and only write per-character overrides
 	// if a character ever differs.
-	const thresholdCounts = new Map<string, { values: number[]; count: number }>()
+	const levelXpCounts = new Map<string, { values: number[]; count: number }>()
 	for (const data of bonds.values()) {
-		const thresholds = [...(data.levelThresholds ?? [])]
-		const key = thresholds.join(",")
-		const entry = thresholdCounts.get(key)
+		const levelXp = [...(data.levelXp ?? [])]
+		const key = levelXp.join(",")
+		const entry = levelXpCounts.get(key)
 		if (entry) entry.count++
-		else thresholdCounts.set(key, { values: thresholds, count: 1 })
+		else levelXpCounts.set(key, { values: levelXp, count: 1 })
 	}
-	const defaultThresholds =
-		[...thresholdCounts.values()].sort((a, b) => b.count - a.count)[0]?.values ?? []
-	const defaultThresholdsKey = defaultThresholds.join(",")
+	const defaultLevelXp =
+		[...levelXpCounts.values()].sort((a, b) => b.count - a.count)[0]?.values ?? []
+	const defaultLevelXpKey = defaultLevelXp.join(",")
 
 	const formatAwakening = (id: string, data: CharacterAwakeningData) => {
 		const tiers = data.tiers
@@ -516,10 +517,10 @@ export async function importAwakeningsAndBonds() {
 	}
 
 	const formatBond = (data: CharacterBondData) => {
-		const thresholds = data.levelThresholds ?? []
-		const customThresholds =
-			thresholds.length > 0 && thresholds.join(",") !== defaultThresholdsKey
-				? `\n\t\tlevelThresholds: [${thresholds.join(", ")}],`
+		const levelXp = data.levelXp ?? []
+		const customLevelXp =
+			levelXp.length > 0 && levelXp.join(",") !== defaultLevelXpKey
+				? `\n\t\tlevelXp: [${levelXp.join(", ")}],`
 				: ""
 		const gifts = data.gifts
 			.map(
@@ -537,7 +538,7 @@ export async function importAwakeningsAndBonds() {
 					)
 					.join("\n")}\n\t\t],`
 			: ""
-		return `\tbond: {${customThresholds}\n\t\tgifts: [\n${gifts}\n\t\t],${milestones}\n\t},`
+		return `\tbond: {${customLevelXp}\n\t\tgifts: [\n${gifts}\n\t\t],${milestones}\n\t},`
 	}
 
 	const staleAwakenings: string[] = []
@@ -581,7 +582,7 @@ export async function importAwakeningsAndBonds() {
 
 import { EnumRarity } from "@/data/items/item"
 
-export const DEFAULT_BOND_LEVEL_THRESHOLDS = [${defaultThresholds.join(", ")}] as const
+export const DEFAULT_BOND_LEVEL_XP = [${defaultLevelXp.join(", ")}] as const
 
 export const bondGifts: Record<string, BondGiftItem> = {
 ${giftsBlock}
