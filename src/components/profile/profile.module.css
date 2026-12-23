@@ -1793,6 +1793,24 @@ a.backLink:not(:disabled):is(:hover, :focus, :focus-visible) {
 		gap: 0.5rem;
 	}
 
+	/* Shared by the ability and awakening text, so the tabs stay matched. */
+	.abilityName {
+		font-size: 1.05rem;
+	}
+
+	.abilityKind {
+		font-size: 0.8rem;
+	}
+
+	.abilitySectionTitle {
+		font-size: 1rem;
+	}
+
+	.descriptionText {
+		font-size: 0.9rem;
+		line-height: 1.5;
+	}
+
 	.awakeningItem {
 		gap: 0.75rem;
 	}
