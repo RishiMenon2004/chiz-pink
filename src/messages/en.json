@@ -91,9 +91,9 @@
 			"ogImageAlt": "Migrate from NTEWiz to Chiz.Pink"
 		},
 		"import_external": {
-			"title": "IMPORT PULLS",
-			"head": "Import Pulls",
-			"tooltip": "Import Pulls"
+			"title": "IMPORT DATA",
+			"head": "Import Data",
+			"tooltip": "Import Data"
 		},
 		"content_tool": {
 			"title": "CONTENT TOOL",
@@ -861,6 +861,7 @@
 				"unknownBannerType": "Unrecognised Banner Type",
 				"readFailed": "Couldn't read the file - {error}",
 				"unrecognisedFile": "File is either unrecognised or does not contain pull history.",
+				"inventoryFile": "This is an inventory file. Import it from Settings with Import Data.",
 				"parseFailed": "Error while parsing file",
 				"summary_one": "Imported {count} pull.",
 				"summary_other": "Imported {count} pulls.",
@@ -871,12 +872,23 @@
 			}
 		},
 		"external": {
-			"title": "Import Pulls",
+			"title": "Import Data",
 			"source": "From NTE History Exporter",
-			"loading": "Fetching your pulls...",
+			"loading": "Fetching your data...",
 			"failed": "This import link has expired or was already used. Export again, or <link>import the file instead</link>.",
 			"bannerRow_one": "{bannerName}: {count} pull ({server})",
 			"bannerRow_other": "{bannerName}: {count} pulls ({server})",
+			"inventoryRow_one": "Inventory: {count} material",
+			"inventoryRow_other": "Inventory: {count} materials",
+			"zeroMessage_one": "{count} material isn't in this scan and will be set to 0:",
+			"zeroMessage_other": "{count} materials aren't in this scan and will be set to 0:",
+			"zeroRow": "{name} (now {count})",
+			"scanIncomplete": "The inventory scan was incomplete, so materials missing from it keep their current amounts.",
+			"noMaterials": "The inventory scan has no materials in it.",
+			"inventoryImported_one": "Imported {count} material.",
+			"inventoryImported_other": "Imported {count} materials.",
+			"importAll": "Import All",
+			"viewInventory": "View inventory",
 			"viewPulls": "View pulls"
 		}
 	},
@@ -951,6 +963,8 @@
 			"description": "Manage the data stored in your browser's IndexedDB.",
 			"migrating": "Migrating from another app? Import compatible data from: ",
 			"migrateTool": "Migration Tool",
+			"nteExporter": "Using <link>NTE History Exporter</link>? Capture with Inventory ticked, then import the Inventory JSON file here.",
+			"nteOptimizer": "Using <link>NTE Optimizer</link>? Import your inventory from <path>%LOCALAPPDATA%\\NTE Optimizer\\workspace\\account_snapshot.json</path>. Materials missing from your scan are set to 0, so check its Resources page first.",
 			"backup": "Backup",
 			"import": "Import Data",
 			"export": "Export Data",
@@ -963,7 +977,8 @@
 				"title": "Couldn't Import File",
 				"readFailed": "The selected file couldn't be read. Please try again.",
 				"invalidJson": "This file isn't valid JSON and couldn't be imported.",
-				"unsupportedFormat": "This file isn't a recognized Chiz.Pink, NTE Planner, or NTEWiz backup.",
+				"unsupportedFormat": "This file isn't a recognized Chiz.Pink, NTE Planner, NTEWiz, NTE Optimizer, or NTE History Exporter inventory file.",
+				"noMaterials": "This file has no materials in it. Scan your account again, then import the new file.",
 				"confirm": "OK"
 			},
 			"cloudEraseError": {
@@ -980,15 +995,38 @@
 				"title": "Import {source} Data",
 				"overwrite": "Overwrite",
 				"merge": "Add to Existing",
-				"mergeInfo": "Add to Existing: Replaces your Inventory. Appends Characters and Arcs onto your existing planner.",
-				"overwriteInfo": "Overwrite: Replaces your Inventory, Characters, and Arcs entirely.",
+				"import": "Import",
+				"chooseInfo": "Choose what to do with each part of this file.",
+				"sections": {
+					"inventory": "Inventory",
+					"characters": "Characters",
+					"arcs": "Arcs"
+				},
+				"sectionMergeInfo": {
+					"inventory": "Only changes the materials in this file.",
+					"characters": "Keeps your characters and adds new ones.",
+					"arcs": "Keeps your Arcs and adds new ones."
+				},
+				"sectionOverwriteInfo": {
+					"inventory": "Replaces your whole inventory.",
+					"characters": "Replaces your characters with the ones in this file.",
+					"arcs": "Replaces your Arcs with the ones in this file."
+				},
 				"pullsNote_one": "Includes {count} pull. Pull history is always merged safely without overwriting existing pulls.",
 				"pullsNote_other": "Includes {count} pulls. Pull history is always merged safely without overwriting existing pulls."
+			},
+			"zeroMaterials": {
+				"message_one": "{count} material isn't in this scan and will be set to 0. Cancel if you still have it.",
+				"message_other": "{count} materials aren't in this scan and will be set to 0. Cancel if you still have any of them.",
+				"row": "{name} (now {count})"
 			},
 			"externalSummary": {
 				"title": "{source} Data Imported",
 				"inventory": "Inventory: {imported} items imported",
 				"inventorySkipped": "Inventory: {imported} items imported, {skipped} skipped (no match)",
+				"inventoryZeroed_one": "Inventory: {count} item set to 0 (not in your scan)",
+				"inventoryZeroed_other": "Inventory: {count} items set to 0 (not in your scan)",
+				"scanIncomplete": "The scan was incomplete, so materials missing from it kept their current amounts.",
 				"characters": "Characters: {imported} imported",
 				"charactersSkipped": "Characters: {imported} imported, {skipped} skipped (unknown character)",
 				"arcs": "Arcs: {imported} imported",
@@ -1089,6 +1127,7 @@
 			"popup": {
 				"connecting": "Reading your NTEWiz data...",
 				"conflict": "Waiting for your import choice...",
+				"cancelled": "Import cancelled, nothing was changed. Run the bookmark or script on the NTEWiz tab again to retry.",
 				"saving": "Saving your migrated data...",
 				"error": "Couldn't receive data from NTEWiz automatically. You can try again or paste the data manually below.",
 				"showManual": "Show Manual Options"

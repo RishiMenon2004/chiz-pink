@@ -9,5 +9,6 @@ export {
 	EraseSyncChoiceModal,
 	ErasePullsWarningModal,
 	UnlinkAccountModal,
+	ZeroMaterialsModal,
 	type SettingsImportError,
 } from "./SettingsModals"

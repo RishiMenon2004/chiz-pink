@@ -15,6 +15,8 @@ import {
 	hasExistingPlannerData,
 	hasIncomingPlannerData,
 	type AppliedExternalImportResult,
+	type ImportMode,
+	type ImportModes,
 } from "@/helpers/applyExternalImport"
 import { NEW_ORIGIN } from "@/helpers/domainMigration"
 import type { ExternalImportResult } from "@/helpers/importExternal"
@@ -45,7 +47,13 @@ import {
 
 import styles from "./ntewizMigrate.module.css"
 
-type PopupStatus = "connecting" | "conflict" | "saving" | "done" | "error"
+type PopupStatus =
+	| "connecting"
+	| "conflict"
+	| "cancelled"
+	| "saving"
+	| "done"
+	| "error"
 
 const HANDSHAKE_TIMEOUT_MS = 15_000
 const noopSubscribe = () => () => {}
@@ -178,6 +186,7 @@ export function RenderNteWizMigrate() {
 
 	const [popupStatus, setPopupStatus] = useState<PopupStatus>("connecting")
 	const [showManualFallback, setShowManualFallback] = useState(false)
+	const isPopupView = hasOpener === true && !showManualFallback
 	const [pendingImport, setPendingImport] =
 		useState<ExternalImportResult | null>(null)
 	const [modalSummary, setModalSummary] =
@@ -199,7 +208,7 @@ export function RenderNteWizMigrate() {
 	const openerOriginRef = useRef<string | null>(null)
 
 	const finishPopupImport = useCallback(
-		async (report: ExternalImportResult, mode: "merge" | "overwrite") => {
+		async (report: ExternalImportResult, mode: ImportModes | ImportMode) => {
 			if (finishingRef.current) return
 			finishingRef.current = true
 			setPopupStatus("saving")
@@ -230,7 +239,7 @@ export function RenderNteWizMigrate() {
 	)
 
 	const finishManualImport = useCallback(
-		(report: ExternalImportResult, mode: "merge" | "overwrite") => {
+		(report: ExternalImportResult, mode: ImportModes | ImportMode) => {
 			const applied = applyExternalImport(report, mode)
 			setModalSummary(applied)
 			setCompletedSummary(applied)
@@ -240,14 +249,14 @@ export function RenderNteWizMigrate() {
 	)
 
 	const applyChosenMode = useCallback(
-		(report: ExternalImportResult, mode: "merge" | "overwrite") => {
-			if (hasOpener === true && openerOriginRef.current) {
+		(report: ExternalImportResult, mode: ImportModes | ImportMode) => {
+			if (isPopupView && openerOriginRef.current) {
 				void finishPopupImport(report, mode)
 			} else {
 				finishManualImport(report, mode)
 			}
 		},
-		[hasOpener, finishPopupImport, finishManualImport]
+		[isPopupView, finishPopupImport, finishManualImport]
 	)
 
 	useEffect(() => {
@@ -363,8 +372,6 @@ export function RenderNteWizMigrate() {
 		}
 	}
 
-	const isPopupView = hasOpener === true && !showManualFallback
-
 	return (
 		<main className={`page ${styles.page}`} role="main">
 			{isPopupView ? (
@@ -387,10 +394,10 @@ export function RenderNteWizMigrate() {
 								{t("migrate.ntewiz.popup.saving")}
 							</p>
 						)}
-						{popupStatus === "error" && (
+						{(popupStatus === "error" || popupStatus === "cancelled") && (
 							<div className={styles.statusGroup}>
 								<p className={styles.statusText}>
-									{t("migrate.ntewiz.popup.error")}
+									{t(`migrate.ntewiz.popup.${popupStatus}`)}
 								</p>
 								<button
 									type="button"
@@ -674,8 +681,8 @@ export function RenderNteWizMigrate() {
 				externalImportPending={pendingImport}
 				setExternalImportPending={(value) => {
 					setPendingImport(value)
-					if (value === null && hasOpener === true && !finishingRef.current) {
-						setPopupStatus("error")
+					if (value === null && isPopupView && !finishingRef.current) {
+						setPopupStatus("cancelled")
 					}
 				}}
 				applyExternalPlannerImport={applyChosenMode}

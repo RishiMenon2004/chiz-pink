@@ -558,6 +558,12 @@
 	letter-spacing: 5%;
 }
 
+.filePath {
+	font-weight: 750;
+	overflow-wrap: anywhere;
+	user-select: all;
+}
+
 .migrationLinks {
 	display: flex;
 	flex-wrap: wrap;

@@ -7,20 +7,29 @@ import { BackupData } from "@/types/settings"
 
 import {
 	applyExternalImport,
+	getZeroedMaterials,
 	hasExistingPlannerData,
 	hasIncomingPlannerData,
 	type AppliedExternalImportResult,
+	type ImportMode,
+	type ImportModes,
 } from "@/helpers/applyExternalImport"
 import { ExternalImportResult } from "@/helpers/importExternal"
 import { unlinkGoogleAccount } from "@/helpers/unlinkGoogleAccount"
+
+import { getCachedInventory } from "@/hooks/useInventoryStore"
 
 import {
 	backupImport,
 	backupSetImport,
 	eraseLocalData,
 	erasePullHistory,
+	isNteExporterInventory,
+	isNteOptimizerExport,
 	isNtePlannerBackup,
 	isNteWizBackup,
+	parseNteExporterInventory,
+	parseNteOptimizerImport,
 	parseNtePlannerImport,
 	parseNteWizImport,
 } from "@/helpers"
@@ -48,6 +57,7 @@ import {
 	ImportOverwriteModal,
 	SignoutWarningModal,
 	UnlinkAccountModal,
+	ZeroMaterialsModal,
 	type SettingsImportError,
 } from "@/components/settings/SettingsModals"
 
@@ -68,6 +78,8 @@ export function RenderSettings() {
 	const [importedJson, setImportedJson] = useState<BackupData | null>(null)
 	const [externalImportPending, setExternalImportPending] =
 		useState<ExternalImportResult | null>(null)
+	const [zeroingImport, setZeroingImport] =
+		useState<ExternalImportResult | null>(null)
 	const [externalImportSummary, setExternalImportSummary] =
 		useState<AppliedExternalImportResult | null>(null)
 	const [importError, setImportError] = useState<SettingsImportError | null>(
@@ -76,8 +88,8 @@ export function RenderSettings() {
 	const [cloudEraseError, setCloudEraseError] = useState<boolean>(false)
 
 	const applyExternalPlannerImport = useMemo(() => {
-		return (report: ExternalImportResult, mode: "merge" | "overwrite") => {
-			setExternalImportSummary(applyExternalImport(report, mode))
+		return (report: ExternalImportResult, modes: ImportModes | ImportMode) => {
+			setExternalImportSummary(applyExternalImport(report, modes))
 		}
 	}, [])
 
@@ -118,6 +130,26 @@ export function RenderSettings() {
 					}
 
 					let report: ExternalImportResult | null = null
+
+					if (isNteOptimizerExport(parsed)) {
+						report = parseNteOptimizerImport(parsed)
+					} else if (isNteExporterInventory(parsed)) {
+						report = parseNteExporterInventory(parsed)
+					}
+
+					// Inventory-only and re-imported often, so merged without asking
+					// unless it would set something to 0.
+					if (report) {
+						const zeroed = getZeroedMaterials(report, getCachedInventory())
+						if (!hasIncomingPlannerData(report)) {
+							setImportError("noMaterials")
+						} else if (Object.keys(zeroed).length > 0) {
+							setZeroingImport(report)
+						} else {
+							applyExternalPlannerImport(report, "merge")
+						}
+						return
+					}
 
 					if (isNtePlannerBackup(parsed)) {
 						report = parseNtePlannerImport(parsed)
@@ -209,6 +241,14 @@ export function RenderSettings() {
 				externalImportPending={externalImportPending}
 				setExternalImportPending={setExternalImportPending}
 				applyExternalPlannerImport={applyExternalPlannerImport}
+			/>
+			<ZeroMaterialsModal
+				report={zeroingImport}
+				onConfirm={(report) => {
+					setZeroingImport(null)
+					applyExternalPlannerImport(report, "merge")
+				}}
+				onCancel={() => setZeroingImport(null)}
 			/>
 			<ExternalImportSummaryModal
 				externalImportSummary={externalImportSummary}

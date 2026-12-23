@@ -981,8 +981,6 @@
 				"title": "Importar dados de {source}",
 				"overwrite": "Sobrescrever",
 				"merge": "Adicionar ao Existente",
-				"mergeInfo": "Adicionar ao existente: Substitui seu inventário. Anexa personagens e discos ao seu planejador existente.",
-				"overwriteInfo": "Sobrescrever: Substitui seu inventario, Personagens e Discos por completo.",
 				"pullsNote_one": "Incluído {count} invocação. Histórico de invocações sempre será mesclado de forma segura sem sobrescrever invocações já existentes.",
 				"pullsNote_many": "Incluído {count} invocações. Histórico de invocações sempre será mesclado de forma segura sem sobrescrever invocações já existentes.",
 				"pullsNote_other": "Incluído {count} invocações. Histórico de invocações sempre será mesclado de forma segura sem sobrescrever invocações já existentes."

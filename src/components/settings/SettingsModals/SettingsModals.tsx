@@ -1,12 +1,24 @@
 "use client"
 
 import { Session } from "next-auth"
+import { useState } from "react"
 
 import {
 	countIncomingPulls,
+	getImportSections,
+	getZeroedMaterials,
+	uniformImportModes,
 	type AppliedExternalImportResult,
+	type ImportMode,
+	type ImportModes,
+	type ImportSection,
 } from "@/helpers/applyExternalImport"
+import { getMaterialName } from "@/helpers/gameLabels"
 import { ExternalImportResult } from "@/helpers/importExternal"
+
+import { useInventoryStore } from "@/hooks/useInventoryStore"
+
+import { findMaterial } from "@/data/items"
 
 import {
 	AlertContainer,
@@ -15,15 +27,17 @@ import {
 import {
 	alertTextBox,
 	alertMessage,
-	alertTextColumns,
 } from "@/components/layout/Alert/AlertContainer"
 
 import { useCloudSyncContext, useT } from "@/contexts"
+
+import styles from "./settingsModals.module.css"
 
 export type SettingsImportError =
 	| "readFailed"
 	| "invalidJson"
 	| "unsupportedFormat"
+	| "noMaterials"
 
 /* ------------------------------------------------------------------ */
 /*  Import error notice                                                */
@@ -139,48 +153,159 @@ export function ExternalImportPendingModal({
 	setExternalImportPending: (v: null) => void
 	applyExternalPlannerImport: (
 		report: ExternalImportResult,
-		mode: "merge" | "overwrite",
+		modes: ImportModes,
 	) => void
 }) {
-	const t = useT()
-
 	if (!externalImportPending) return null
 
 	return (
-		<ModalContainer onClickOut={() => setExternalImportPending(null)}>
+		<ExternalImportPendingDialog
+			report={externalImportPending}
+			onClose={() => setExternalImportPending(null)}
+			onImport={(modes) => {
+				applyExternalPlannerImport(externalImportPending, modes)
+				setExternalImportPending(null)
+			}}
+		/>
+	)
+}
+
+const IMPORT_MODES: ImportMode[] = ["merge", "overwrite"]
+
+function ExternalImportPendingDialog({
+	report,
+	onClose,
+	onImport,
+}: {
+	report: ExternalImportResult
+	onClose: () => void
+	onImport: (modes: ImportModes) => void
+}) {
+	const t = useT()
+	// Planner backups are usually imported to replace what's here, so
+	// every section starts on overwrite.
+	const [modes, setModes] = useState<ImportModes>(() =>
+		uniformImportModes("overwrite"),
+	)
+	const sections = getImportSections(report)
+	const incomingPulls = countIncomingPulls(report)
+
+	const setMode = (section: ImportSection, mode: ImportMode) =>
+		setModes((current) => ({ ...current, [section]: mode }))
+
+	return (
+		<ModalContainer onClickOut={onClose}>
 			<AlertContainer
-				type="dangerous-choices"
-				confirmLabel={t("settings.modals.externalPending.overwrite")}
-				cancelLabel={t("settings.modals.externalPending.merge")}
-				onConfirm={() => {
-					applyExternalPlannerImport(
-						externalImportPending,
-						"overwrite",
-					)
-					setExternalImportPending(null)
-				}}
-				onCancel={() => {
-					applyExternalPlannerImport(
-						externalImportPending,
-						"merge",
-					)
-					setExternalImportPending(null)
-				}}>
+				type="confirm"
+				confirmLabel={t("settings.modals.externalPending.import")}
+				cancelLabel={t("layout.actions.cancel")}
+				onConfirm={() => onImport(modes)}
+				onCancel={onClose}>
 				{t("settings.modals.externalPending.title", {
-					source: externalImportPending.source,
+					source: report.source,
 				})}
-				<div
-					className={`inset-control ${alertTextBox} ${alertTextColumns}`}>
-					<p>{t("settings.modals.externalPending.mergeInfo")}</p>
-					<p>{t("settings.modals.externalPending.overwriteInfo")}</p>
+				<div className={`inset-control ${alertTextBox}`}>
+					<p>{t("settings.modals.externalPending.chooseInfo")}</p>
+					<div className={styles.sectionRows}>
+						{sections.map((section) => (
+							<div key={section} className={styles.sectionRow}>
+								<span
+									id={`import-section-${section}`}
+									className={styles.sectionName}>
+									{t(
+										`settings.modals.externalPending.sections.${section}`,
+									)}
+								</span>
+								<div
+									role="radiogroup"
+									aria-labelledby={`import-section-${section}`}
+									className={styles.modeTabs}>
+									{IMPORT_MODES.map((mode) => (
+										<button
+											key={mode}
+											type="button"
+											role="radio"
+											aria-checked={modes[section] === mode}
+											data-mode={mode}
+											className={styles.modeTab}
+											onClick={() => setMode(section, mode)}>
+											{t(
+												`settings.modals.externalPending.${mode}`,
+											)}
+										</button>
+									))}
+								</div>
+								<span className={styles.sectionInfo}>
+									{t(
+										modes[section] === "overwrite"
+											? `settings.modals.externalPending.sectionOverwriteInfo.${section}`
+											: `settings.modals.externalPending.sectionMergeInfo.${section}`,
+									)}
+								</span>
+							</div>
+						))}
+					</div>
 				</div>
-				{countIncomingPulls(externalImportPending) > 0 && (
+				{incomingPulls > 0 && (
 					<p className={alertMessage}>
 						{t("settings.modals.externalPending.pullsNote", {
-							count: countIncomingPulls(externalImportPending),
+							count: incomingPulls,
 						})}
 					</p>
 				)}
+			</AlertContainer>
+		</ModalContainer>
+	)
+}
+
+/* ------------------------------------------------------------------ */
+/*  Materials an import would set to 0                                 */
+/* ------------------------------------------------------------------ */
+
+export function ZeroMaterialsModal({
+	report,
+	onConfirm,
+	onCancel,
+}: {
+	report: ExternalImportResult | null
+	onConfirm: (report: ExternalImportResult) => void
+	onCancel: () => void
+}) {
+	const t = useT()
+	const { inventory } = useInventoryStore()
+
+	if (!report) return null
+
+	const zeroed = Object.keys(getZeroedMaterials(report, inventory))
+
+	return (
+		<ModalContainer onClickOut={onCancel}>
+			<AlertContainer
+				type="confirm"
+				confirmLabel={t("settings.modals.externalPending.import")}
+				cancelLabel={t("layout.actions.cancel")}
+				onConfirm={() => onConfirm(report)}
+				onCancel={onCancel}>
+				{t("settings.modals.externalPending.title", {
+					source: report.source,
+				})}
+				<div className={`inset-control ${alertTextBox}`}>
+					<p>
+						{t("settings.modals.zeroMaterials.message", {
+							count: zeroed.length,
+						})}
+					</p>
+					<ul className={styles.materialList}>
+						{zeroed.map((id) => (
+							<li key={id}>
+								{t("settings.modals.zeroMaterials.row", {
+									name: getMaterialName(findMaterial(id), t),
+									count: inventory[id],
+								})}
+							</li>
+						))}
+					</ul>
+				</div>
 			</AlertContainer>
 		</ModalContainer>
 	)
@@ -206,6 +331,11 @@ export function ExternalImportSummaryModal({
 	const pullsDuplicate = externalImportSummary.pullsDuplicateCount ?? 0
 	const pullsUnreadable = externalImportSummary.skippedPullsCount ?? 0
 	const pullsSkippedTotal = pullsDuplicate + pullsUnreadable
+	const materialsZeroed = externalImportSummary.zeroedMaterialsCount ?? 0
+	const charactersImported = externalImportSummary.characters.length
+	const charactersSkipped = externalImportSummary.skippedCharacterIds.length
+	const arcsImported = externalImportSummary.arcs.length
+	const arcsSkipped = externalImportSummary.skippedArcIds.length
 
 	return (
 		<ModalContainer>
@@ -233,31 +363,40 @@ export function ExternalImportSummaryModal({
 									).length,
 								})}
 					</div>
-					<div>
-						{externalImportSummary.skippedCharacterIds.length > 0
-							? t("settings.modals.externalSummary.charactersSkipped", {
-									imported:
-										externalImportSummary.characters.length,
-									skipped:
-										externalImportSummary.skippedCharacterIds
-											.length,
-								})
-							: t("settings.modals.externalSummary.characters", {
-									imported:
-										externalImportSummary.characters.length,
-								})}
-					</div>
-					<div>
-						{externalImportSummary.skippedArcIds.length > 0
-							? t("settings.modals.externalSummary.arcsSkipped", {
-									imported: externalImportSummary.arcs.length,
-									skipped:
-										externalImportSummary.skippedArcIds.length,
-								})
-							: t("settings.modals.externalSummary.arcs", {
-									imported: externalImportSummary.arcs.length,
-								})}
-					</div>
+					{materialsZeroed > 0 && (
+						<div>
+							{t("settings.modals.externalSummary.inventoryZeroed", {
+								count: materialsZeroed,
+							})}
+						</div>
+					)}
+					{externalImportSummary.isScanIncomplete && (
+						<div>{t("settings.modals.externalSummary.scanIncomplete")}</div>
+					)}
+					{charactersImported + charactersSkipped > 0 && (
+						<div>
+							{charactersSkipped > 0
+								? t("settings.modals.externalSummary.charactersSkipped", {
+										imported: charactersImported,
+										skipped: charactersSkipped,
+									})
+								: t("settings.modals.externalSummary.characters", {
+										imported: charactersImported,
+									})}
+						</div>
+					)}
+					{arcsImported + arcsSkipped > 0 && (
+						<div>
+							{arcsSkipped > 0
+								? t("settings.modals.externalSummary.arcsSkipped", {
+										imported: arcsImported,
+										skipped: arcsSkipped,
+									})
+								: t("settings.modals.externalSummary.arcs", {
+										imported: arcsImported,
+									})}
+						</div>
+					)}
 					{(totalIncomingPulls > 0 || pullsUnreadable > 0) && (
 						<div>
 							{pullsSkippedTotal > 0

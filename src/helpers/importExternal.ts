@@ -136,6 +136,10 @@ export type ExternalImportResult = {
 	source: string
 	inventory: Inventory
 	unmatchedMaterials: string[]
+	// Materials the source tracks but left out, i.e. the account has none.
+	missingMaterials?: string[]
+	// The source warned that its scan missed part of the account.
+	isScanIncomplete?: boolean
 	staminaPatch: Partial<SettingsRecord["userdata"]> | null
 	characters: ImportedCharacter[]
 	skippedCharacterIds: string[]

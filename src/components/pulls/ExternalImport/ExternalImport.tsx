@@ -7,13 +7,28 @@ import { api } from "@convex/_generated/api"
 
 import { ImportedPullsResult, ImportMessage } from "@/types/pulls"
 
+import {
+	applyExternalImport,
+	getZeroedMaterials,
+	hasIncomingPlannerData,
+} from "@/helpers/applyExternalImport"
+import { getMaterialName } from "@/helpers/gameLabels"
 import { decryptDrop, parseDropFragment } from "@/helpers/importDrop"
+import { ExternalImportResult } from "@/helpers/importExternal"
+import {
+	isNteExporterInventory,
+	parseNteExporterInventory,
+} from "@/helpers/importNteExporterInventory"
 import {
 	importParsedPulls,
 	isNteExporterData,
 	parseNteExporterImport,
 } from "@/helpers/importNteExporterPulls"
 import { useInitialSyncPending } from "@/helpers/syncGate"
+
+import { useInventoryStore } from "@/hooks/useInventoryStore"
+
+import { findMaterial } from "@/data/items"
 
 import { useT } from "@/contexts"
 
@@ -29,6 +44,9 @@ export function ExternalImport() {
 	const syncPending = useInitialSyncPending()
 	const [status, setStatus] = useState<Status>("loading")
 	const [results, setResults] = useState<ImportedPullsResult[]>([])
+	const [inventoryReport, setInventoryReport] =
+		useState<ExternalImportResult | null>(null)
+	const { inventory } = useInventoryStore()
 	const [messages, setMessages] = useState<ImportMessage[]>([])
 	// Effects run twice in dev, and a second claim would find the drop gone.
 	const started = useRef(false)
@@ -58,10 +76,32 @@ export function ExternalImport() {
 				const parsed = exports
 					.filter(isNteExporterData)
 					.map(parseNteExporterImport)
-				if (parsed.length === 0) throw new Error("No exports in the drop")
+				const inventoryExport = exports.find(isNteExporterInventory)
+				if (parsed.length === 0 && !inventoryExport) {
+					throw new Error("No exports in the drop")
+				}
+
+				const initialMessages = parsed.flatMap((row) => row.messages)
+				if (inventoryExport) {
+					const report = parseNteExporterInventory(inventoryExport)
+					if (hasIncomingPlannerData(report)) {
+						setInventoryReport(report)
+						if (report.isScanIncomplete) {
+							initialMessages.push({
+								message: "pulls.external.scanIncomplete",
+								status: "warn",
+							})
+						}
+					} else {
+						initialMessages.push({
+							message: "pulls.external.noMaterials",
+							status: "warn",
+						})
+					}
+				}
 
 				setResults(parsed)
-				setMessages(parsed.flatMap((row) => row.messages))
+				setMessages(initialMessages)
 				setStatus("ready")
 			} catch (error) {
 				// Usually just an expired or reused link, which the page explains.
@@ -72,14 +112,30 @@ export function ExternalImport() {
 		load()
 	}, [])
 
+	const materialCount = Object.keys(inventoryReport?.inventory ?? {}).length
+	const zeroed = inventoryReport
+		? Object.keys(getZeroedMaterials(inventoryReport, inventory))
+		: []
+
 	const importAll = () => {
 		if (syncPending) return
 		const outcomes = results.map((row) => importParsedPulls(row))
 		if (outcomes.some((outcome) => outcome.status === "pending")) return
 
+		const inventoryMessages: ImportMessage[] = []
+		if (inventoryReport) {
+			applyExternalImport(inventoryReport, "merge")
+			inventoryMessages.push({
+				message: "pulls.external.inventoryImported",
+				params: { count: materialCount },
+				status: "info",
+			})
+		}
+
 		setMessages([
 			...messages,
 			...outcomes.flatMap((outcome) => outcome.messages),
+			...inventoryMessages,
 		])
 		setStatus("imported")
 	}
@@ -118,7 +174,32 @@ export function ExternalImport() {
 								})}
 							</li>
 						))}
+						{inventoryReport && (
+							<li>
+								{t("pulls.external.inventoryRow", {
+									count: materialCount,
+								})}
+							</li>
+						)}
 					</ul>
+				)}
+
+				{status === "ready" && zeroed.length > 0 && (
+					<div>
+						<p>
+							{t("pulls.external.zeroMessage", { count: zeroed.length })}
+						</p>
+						<ul className={styles.bannerList}>
+							{zeroed.map((id) => (
+								<li key={id}>
+									{t("pulls.external.zeroRow", {
+										name: getMaterialName(findMaterial(id), t),
+										count: inventory[id],
+									})}
+								</li>
+							))}
+						</ul>
+					</div>
 				)}
 
 				{status !== "failed" && messages.length > 0 && (
@@ -138,15 +219,29 @@ export function ExternalImport() {
 			{status === "ready" && (
 				<button
 					className={`pill-button ${styles.action}`}
-					disabled={hasErrors || pullCount === 0 || syncPending}
+					disabled={
+						hasErrors ||
+						(pullCount === 0 && !inventoryReport) ||
+						syncPending
+					}
 					onClick={importAll}>
 					{syncPending
 						? t("settings.shared.syncStatus.syncing")
-						: t("pulls.import.importButton", { count: pullCount })}
+						: inventoryReport
+							? t("pulls.external.importAll")
+							: t("pulls.import.importButton", { count: pullCount })}
 				</button>
 			)}
 
-			{status === "imported" && (
+			{status === "imported" && inventoryReport && (
+				<LocaleLink
+					className={`pill-button ${styles.action}`}
+					href="/inventory">
+					{t("pulls.external.viewInventory")}
+				</LocaleLink>
+			)}
+
+			{status === "imported" && results.length > 0 && (
 				<LocaleLink className={`pill-button ${styles.action}`} href="/pulls">
 					{t("pulls.external.viewPulls")}
 				</LocaleLink>
