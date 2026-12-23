@@ -1,4 +1,5 @@
 import type { GameServer } from "./server"
+import type { CharacterBondsRecord } from "./character"
 import type { ChecklistRecord } from "./checklist"
 import type { Inventory } from "./inventory"
 import type { StoredPlannerItem } from "./planner"
@@ -25,13 +26,15 @@ export type SettingsRecord = {
 	}
 }
 
-// Decoupled main payload for Convex cloud sync (checklist, inventory, planner, settings)
+// Decoupled main payload for Convex cloud sync (checklist, inventory, planner, settings, bonds)
 export type MainBackupData = {
 	checklist: ChecklistRecord
 	lastUpdated: number
 	inventory: Inventory
 	planner: StoredPlannerItem[]
 	settings: SettingsRecord
+	// Missing from backups made before bond tracking existed.
+	characterBonds?: CharacterBondsRecord
 }
 
 // Decoupled gacha payload for Convex cloud sync

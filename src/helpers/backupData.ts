@@ -1,5 +1,6 @@
 import type { PlannerRecord, StoredPlannerItem } from "@/types/planner"
 import { BackupData, MainBackupData, GachaBackupData } from "@/types/settings"
+import { SERVER_FALLBACK as BONDS_FALLBACK } from "@/hooks/useCharacterBondsStore"
 import { SERVER_FALLBACK as CHECKLIST_FALLBACK } from "@/hooks/useChecklistStore"
 import {
 	getCachedPlanner,
@@ -76,6 +77,7 @@ export function buildMainPayload(): MainBackupData {
 		inventory: getCachedInventory(),
 		planner: getOrderedPlannerItems(),
 		settings: memoryStorage.getItem("settings", SETTINGS_FALLBACK),
+		characterBonds: memoryStorage.getItem("characterBonds", BONDS_FALLBACK),
 	}
 }
 
@@ -160,6 +162,14 @@ function isValidCustomTask(value: unknown): boolean {
 	)
 }
 
+function isValidBondProgress(value: unknown): boolean {
+	return (
+		isPlainObject(value) &&
+		Number.isFinite(value.level) &&
+		Number.isFinite(value.xp)
+	)
+}
+
 // Only the current export shape is accepted - JSON.parse gives no runtime
 // guarantee an imported file matches BackupData, and older chiz-pink export
 // formats aren't supported. gachaPulls is optional since the main cloud
@@ -179,6 +189,9 @@ function isCurrentBackup(data: unknown): data is BackupData {
 		Array.isArray(data.planner) &&
 		data.planner.every(isStoredPlannerItem) &&
 		isPlainObject(data.settings) &&
+		(data.characterBonds === undefined ||
+			(isPlainObject(data.characterBonds) &&
+				Object.values(data.characterBonds).every(isValidBondProgress))) &&
 		(data.gachaPulls === undefined || isPlainObject(data.gachaPulls))
 	)
 }
@@ -272,6 +285,7 @@ export function backupImport(json: string) {
 }
 
 const ERASABLE_KEYS = [
+	"characterBonds",
 	"checklist",
 	"plannerOrder",
 	"settings",
@@ -300,6 +314,7 @@ export function backupSetMainImport({
 	planner,
 	inventory,
 	settings,
+	characterBonds,
 }: MainBackupData) {
 	memoryStorage.setItem("checklist", checklist ?? CHECKLIST_FALLBACK)
 	replaceInventory(inventory ?? INVENTORY_FALLBACK)
@@ -330,6 +345,8 @@ export function backupSetMainImport({
 
 	memoryStorage.setItem("lastUpdated", lastUpdated)
 	memoryStorage.setItem("settings", settings ?? SETTINGS_FALLBACK)
+	// Older backups have no bonds, which shouldn't wipe the ones saved here.
+	if (characterBonds) memoryStorage.setItem("characterBonds", characterBonds)
 }
 
 export function backupSetImport(data: BackupData) {
