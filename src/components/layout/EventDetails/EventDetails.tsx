@@ -252,6 +252,15 @@ function EventDetailsBox({
 					})}
 				</LocaleLink>
 			)}
+			{!rateUpCharacter && eventData.url && (
+				<a
+					href={eventData.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					className={`pill-button ${styles.profileLink}`}>
+					{t("layout.eventDetails.openEvent")}
+				</a>
+			)}
 		</div>
 	)
 }

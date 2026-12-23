@@ -442,7 +442,8 @@
 		"eventDetails": {
 			"localTime": "(Local Time)",
 			"serverTime": "(Server Time)",
-			"viewCharacter": "VIEW {name}"
+			"viewCharacter": "VIEW {name}",
+			"openEvent": "OPEN WEB EVENT"
 		},
 		"footer": {
 			"copyright": "© <name>Rishi Menon</name> 2026",

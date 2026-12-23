@@ -17,6 +17,7 @@ export type EventData = {
 	themeColor?: string
 	yOffset?: string
 	rateupItem?: string
+	url?: string
 }
 
 export type PatchTimings = {

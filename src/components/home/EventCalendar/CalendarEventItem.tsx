@@ -122,6 +122,11 @@ export function CalendarEventItem({
 			onClick={async (e) => {
 				e.stopPropagation()
 				await scrollToPos(eventBoxRef.current)
+				if (!eventData.eventImage && eventData.url) {
+					window.open(eventData.url, "_blank", "noopener,noreferrer")
+					return
+				}
+
 				if (
 					["Patch", "Circle Gift", "BTR"].includes(eventData.type) ||
 					!eventData.eventImage ||
