@@ -19,7 +19,7 @@ import { useSyncExternalStore } from "react"
 //   stale defaults right before the real data lands and get clobbered by
 //   it - the same race as the cloud-sync one, just against IndexedDB
 //   instead of Convex. AppStorageInitializer is the only writer of this
-//   half; see docs/plans/localstorage-to-indexeddb-migration.md Phase 4.
+//   half.
 type Listener = () => void
 
 let cloudSyncPending = false

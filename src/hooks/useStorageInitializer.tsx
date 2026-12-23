@@ -10,8 +10,7 @@ import { hydrateInventoryCache } from "./useInventoryStore"
 import { hydratePlannerCache } from "./usePlannerStore"
 import { decideToolIntros } from "./useToolIntro"
 
-// Boots the IndexedDB-backed storage layer once per page load (see
-// docs/plans/localstorage-to-indexeddb-migration.md Phase 4):
+// Boots the IndexedDB-backed storage layer once per page load:
 //
 // 1. memoryStorage.hydrate() - loads the records store into the synchronous
 //    cache every *Store hook reads from (or flips into localStorage

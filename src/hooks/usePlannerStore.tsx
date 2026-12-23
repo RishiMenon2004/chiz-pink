@@ -71,7 +71,7 @@ memoryStorage.onCustomBroadcast(PLANNER_BROADCAST_CHANNEL, (payload) => {
 
 // Bootstraps the planner cache from IndexedDB. Safe to call more than once -
 // only the first call does anything. Mirrors memoryStorage.hydrate() and
-// useGachaStore's hydratePullsCache(); AppStorageInitializer (Phase 4) calls
+// useGachaStore's hydratePullsCache(); AppStorageInitializer calls
 // all three (plus useInventoryStore's) on app start.
 export async function hydratePlannerCache(): Promise<void> {
 	if (hydrated || typeof window === "undefined") return

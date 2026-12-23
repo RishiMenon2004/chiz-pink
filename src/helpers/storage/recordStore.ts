@@ -28,8 +28,7 @@ export function createRecordStore<T>(key: string, fallback: T) {
 	}
 
 	// Every store write is expected to bump the shared lastUpdated marker
-	// (see docs/plans/localstorage-to-indexeddb-migration.md §2) - pass
-	// { silent: true } for a schema-default backfill that isn't a real user
+	// - pass { silent: true } for a schema-default backfill that isn't a real user
 	// edit and shouldn't make local data look newer than an otherwise-
 	// identical Drive backup (see useSettingsStore.tsx's SettingsProvider).
 	function write(value: T, options?: { silent?: boolean }): void {

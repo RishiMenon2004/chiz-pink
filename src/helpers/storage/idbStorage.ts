@@ -4,7 +4,7 @@ import { PlannerItemType, StoredPlannerItem } from "@/types/planner"
 
 // Raw IndexedDB access. No React, no caching - memoryStorage.ts is the
 // synchronous layer stores actually talk to; this module only knows how to
-// read and write "chiz-pink-db" itself. See docs/plans/localstorage-to-indexeddb-migration.md.
+// read and write "chiz-pink-db" itself.
 const DB_NAME = "chiz-pink-db"
 const DB_VERSION = 3
 const RECORDS_STORE = "records"
@@ -159,7 +159,7 @@ export function getAll(): Promise<Record<string, unknown>> {
 }
 
 // Batched per-pull writes so importing new pulls only touches the rows that
-// changed, instead of rewriting the whole gachaPulls history (see plan §4).
+// changed, instead of rewriting the whole gachaPulls history.
 // `seq` (see StoredPull) is the caller's job to assign - migratePulls() and
 // addPulls() each know their own already-correctly-ordered input.
 export function putPulls(

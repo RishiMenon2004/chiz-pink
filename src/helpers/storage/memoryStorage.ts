@@ -6,8 +6,7 @@ import * as idbStorage from "./idbStorage"
 import { reportStorageWriteError } from "./storageError"
 
 // Synchronous in-memory cache backing the *Store hooks' getSnapshot(), with
-// async write-through to IndexedDB. See
-// docs/plans/localstorage-to-indexeddb-migration.md (§3, §4, Phase 1 & 3).
+// async write-through to IndexedDB.
 //
 // - getItem() is synchronous and returns the same cached reference until the
 //   key changes - required for useSyncExternalStore, whose bailout depends on
@@ -19,7 +18,7 @@ import { reportStorageWriteError } from "./storageError"
 //   localStorage-backed stores used to dispatch themselves - centralized
 //   here so CloudSyncProvider's auto-sync listener (and anything else on
 //   that event) didn't need to change when the stores were ported to this
-//   module in Phase 3.
+//   module.
 // - hydrate() bootstraps the cache from IndexedDB on app start. If IndexedDB
 //   is unavailable (e.g. blocked in private browsing), falls back to
 //   synchronous localStorage read/write instead of losing writes.
@@ -299,7 +298,7 @@ export function removeItem(key: string): void {
 }
 
 // Bootstraps the cache from IndexedDB. Safe to call more than once - only
-// the first call does anything. AppStorageInitializer (Phase 4) is
+// the first call does anything. AppStorageInitializer is
 // responsible for calling this once on app start, before any writes.
 export async function hydrate(): Promise<void> {
 	if (hydrationStarted || typeof window === "undefined") return

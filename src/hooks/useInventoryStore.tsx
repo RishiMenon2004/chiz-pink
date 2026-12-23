@@ -11,8 +11,7 @@ import { reportStorageWriteError } from "@/helpers/storage/storageError"
 import type { Inventory, StoredInventoryItem } from "@/types/inventory"
 
 // Inventory lives in IndexedDB's normalized `inventory` store (one row per
-// material - see docs/plans/localstorage-to-indexeddb-migration.md §4-style
-// rationale), not memoryStorage's generic records cache, so this module
+// material), not memoryStorage's generic records cache, so this module
 // keeps its own small in-memory cache instead of going through
 // memoryStorage.getItem/setItem. It rides memoryStorage's shared subscriber
 // list and BroadcastChannel via notifyListeners()/broadcastCustom(), the
@@ -47,7 +46,7 @@ memoryStorage.onCustomBroadcast(INVENTORY_BROADCAST_CHANNEL, (payload) => {
 
 // Bootstraps the inventory cache from IndexedDB. Safe to call more than
 // once - only the first call does anything. Mirrors memoryStorage.hydrate()
-// and useGachaStore's hydratePullsCache(); AppStorageInitializer (Phase 4)
+// and useGachaStore's hydratePullsCache(); AppStorageInitializer
 // calls all three on app start.
 export async function hydrateInventoryCache(): Promise<void> {
 	if (hydrated || typeof window === "undefined") return
