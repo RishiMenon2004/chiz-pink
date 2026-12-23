@@ -1194,27 +1194,53 @@ a.backLink:not(:disabled):is(:hover, :focus, :focus-visible) {
 .bondBody {
 	gap: 1.25rem;
 	padding-block: 1.25rem;
+
+	/* Gift art is detailed and has built-in margins, so it needs a bigger
+	   tile than the ascension materials. */
+	.materialFrame {
+		width: 4.5rem;
+		padding: 0.125rem;
+		border-radius: 0.85rem;
+	}
+
+	.materialList {
+		grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+	}
 }
 
-.bondControls {
+/* Sits on the metallic panel itself, like the planner's level controls. */
+.bondOverview {
+	/* Height of the planner's level dropdowns. */
+	--control-height: 1.625rem;
+
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 0.75rem 1rem;
+	grid-template-columns: 1fr 1fr auto 1fr auto;
+	align-items: end;
+	gap: 0.75rem;
+	padding: 0.25rem 1rem 1rem;
+}
+
+.bondControlsArrow {
+	font-size: var(--control-height);
 }
 
 .bondField {
 	display: flex;
 	flex-direction: column;
 	gap: 0.35rem;
+	min-width: 0;
 }
 
 .bondFieldLabel {
-	color: color-mix(in srgb, var(--foreground), transparent 35%);
+	padding-inline-start: 0.75rem;
+
+	color: color-mix(in srgb, var(--interactive-bg), transparent 15%);
 	font-family: var(--font-barlow-condensed);
-	font-size: 0.95rem;
+	font-size: 0.9rem;
 	font-weight: 700;
-	letter-spacing: 2%;
+	letter-spacing: 0.02em;
 	text-transform: uppercase;
+	white-space: nowrap;
 }
 
 .bondSelect {
@@ -1222,20 +1248,18 @@ a.backLink:not(:disabled):is(:hover, :focus, :focus-visible) {
 	place-items: center;
 
 	width: 100%;
-	min-width: fit-content;
-	height: 2rem;
-	padding: 0.125rem 1.75rem 0.125rem 0.85rem;
+	height: var(--control-height);
+	padding: 0.125rem 1.5rem;
 	border: none;
 	border-radius: 100vh;
 
 	color: var(--foreground);
 	font-family: var(--font-barlow-condensed);
 	font-size: 1.125rem;
-	font-weight: 650;
+	font-weight: 600;
 	font-style: italic;
 	text-align: center;
 
-	background-color: color-mix(in srgb, var(--shadow-deep), var(--interactive-bg) 35%);
 	cursor: var(--dropdown-cursor);
 
 	&:focus-visible {
@@ -1248,9 +1272,9 @@ a.backLink:not(:disabled):is(:hover, :focus, :focus-visible) {
 
 		&::picker-icon {
 			position: absolute;
-			right: 0.45rem;
+			right: 0.25rem;
 			content: "";
-			width: 2.2ch;
+			width: 2.5ch;
 			aspect-ratio: 1;
 			background-image: url("/icons/less.png");
 			background-size: contain;
@@ -1284,61 +1308,41 @@ a.backLink:not(:disabled):is(:hover, :focus, :focus-visible) {
 	}
 }
 
-.bondXpInputWrap {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-
-	&[data-disabled="true"] {
-		opacity: 0.45;
-		pointer-events: none;
-	}
+.bondSelectTarget:not(:open) {
+	background-color: color-mix(in srgb, var(--pink) 40%, var(--shadow-deep));
 }
 
 .bondStepper {
-	flex: 1;
-	min-width: 0;
 	display: flex;
 
 	> span {
 		width: 100%;
-		height: 2rem;
+		height: var(--control-height);
 		border-radius: 100vh;
-		background-color: color-mix(in srgb, var(--shadow-deep), var(--interactive-bg) 35%);
+		background-color: var(--interactive-bg);
 	}
 
 	> span > span:not(:nth-child(2)) {
-		height: 1.25rem;
-		margin: 0.3rem;
+		height: 1.125rem;
+		margin: 0.25rem;
 	}
 }
 
 .bondXpCap {
-	color: color-mix(in srgb, var(--foreground), transparent 40%);
+	opacity: 0.7;
+}
+
+/* Wide enough for five digits, so the row holds still as the level changes. */
+.bondResult {
+	min-width: 5.5rem;
+	padding-inline-start: 0.75rem;
+
+	color: var(--darker-pink);
 	font-family: var(--font-barlow-condensed);
-	font-size: 1rem;
-	font-weight: 600;
-	white-space: nowrap;
-}
-
-.bondSummary {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem 1.5rem;
-
-	padding: 1rem 1.15rem;
-	border-radius: 1rem;
-	background-color: color-mix(in srgb, var(--shadow-deep), var(--interactive-bg) 45%);
-	outline: 1px solid rgba(255, 255, 255, 0.12);
-	outline-offset: -1px;
-}
-
-.bondRemaining {
-	display: flex;
-	flex-direction: column;
-	gap: 0.15rem;
+	font-size: 1.6rem;
+	font-style: italic;
+	font-weight: 750;
+	line-height: var(--control-height);
 }
 
 .bondRemainingValue {
@@ -1357,145 +1361,11 @@ a.backLink:not(:disabled):is(:hover, :focus, :focus-visible) {
 	font-weight: 600;
 }
 
-.bondTierCounts {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.6rem;
-}
-
-.bondTierCard {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 0.1rem;
-
-	min-width: 5.5rem;
-	padding: 0.45rem 0.75rem;
-	border-radius: 0.75rem;
-
-	background-color: rgba(255, 255, 255, 0.05);
-	outline: 1px solid rgba(255, 255, 255, 0.12);
-	outline-offset: -1px;
-}
-
-.bondTierXp {
-	color: color-mix(in srgb, var(--foreground), transparent 35%);
-	font-family: var(--font-barlow-condensed);
-	font-size: 0.85rem;
-	font-weight: 700;
-	text-transform: uppercase;
-}
-
-.bondTierCount {
-	color: var(--foreground);
-	font-family: var(--font-syne);
-	font-size: 1.15rem;
-	font-weight: 700;
-}
-
-.bondMilestones {
-	display: flex;
-	flex-direction: column;
-	gap: 0.35rem;
-}
-
 .bondSubheading {
 	margin: 0;
 	font-family: var(--font-syne);
 	font-size: 1.05rem;
 	font-weight: 700;
-}
-
-.bondHint {
-	margin: 0 0 0.25rem;
-	color: color-mix(in srgb, var(--foreground), transparent 40%);
-	font-family: var(--font-barlow-condensed);
-	font-style: italic;
-	font-size: 0.98rem;
-}
-
-.bondTableWrap {
-	overflow-x: auto;
-	border-radius: 1rem;
-	background-color: color-mix(in srgb, var(--shadow-deep), var(--interactive-bg) 55%);
-	box-shadow:
-		var(--shadow-dark-60) 0px -1px 2px,
-		var(--shadow-glow-white-40) 0px 1px 1px,
-		var(--shadow-dark-30) 0px 1px 4px inset;
-}
-
-.bondTable {
-	width: 100%;
-	border-collapse: collapse;
-	font-family: var(--font-barlow-condensed);
-	font-size: 1.05rem;
-	font-weight: 600;
-
-	th,
-	td {
-		padding: 0.55rem 0.9rem;
-		text-align: right;
-		white-space: nowrap;
-
-		&:first-child {
-			text-align: left;
-		}
-	}
-
-	thead tr {
-		background-color: color-mix(in srgb, var(--pink) 60%, var(--interactive-bg));
-	}
-
-	thead th {
-		padding-block: 0.45rem;
-		color: var(--foreground);
-		font-family: var(--font-barlow-condensed);
-		font-style: italic;
-		font-size: 1rem;
-		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		paint-order: stroke fill;
-		-webkit-text-stroke: 2px black;
-		user-select: none;
-	}
-
-	tbody tr {
-		border-top: 1px solid rgba(255, 255, 255, 0.08);
-		transition: background-color 120ms ease-out;
-
-		td:first-child strong {
-			font-family: var(--font-syne);
-			font-size: 0.92rem;
-			font-weight: 700;
-		}
-
-		&[data-selectable="true"] {
-			cursor: var(--pointer-cursor);
-
-			&:hover {
-				background-color: rgba(255, 255, 255, 0.07);
-			}
-		}
-
-		&[data-reached="true"] {
-			color: color-mix(in srgb, var(--foreground), transparent 45%);
-			font-style: italic;
-		}
-
-		&[data-target="true"],
-		&[data-target="true"]:hover {
-			background-color: color-mix(in srgb, var(--pink) 42%, var(--interactive-bg));
-			box-shadow: var(--pink) 3px 0 0 inset;
-			color: var(--foreground);
-			font-style: normal;
-
-			td:first-child strong {
-				paint-order: stroke fill;
-				-webkit-text-stroke: 2px black;
-			}
-		}
-	}
 }
 
 .bondGiftGroup {
@@ -1509,7 +1379,122 @@ a.backLink:not(:disabled):is(:hover, :focus, :focus-visible) {
 	}
 }
 
+/* ---------- Bond milestone rewards ---------- */
+
+.bondRewardList {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bondRewardRow {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	padding: 0.65rem 0.85rem;
+	border-radius: 0.9rem;
+
+	background-color: color-mix(in srgb, var(--shadow-deep), var(--interactive-bg) 50%);
+	outline: 1px solid rgba(255, 255, 255, 0.08);
+	outline-offset: -1px;
+	transition: background-color 120ms ease-out, outline-color 120ms ease-out;
+
+	&[data-selectable="true"] {
+		cursor: var(--pointer-cursor);
+
+		&:hover {
+			background-color: rgba(255, 255, 255, 0.07);
+		}
+	}
+
+	&[data-reached="true"] {
+		opacity: 0.65;
+	}
+
+	&[data-target="true"],
+	&[data-target="true"]:hover {
+		opacity: 1;
+		background-color: color-mix(in srgb, var(--pink) 24%, var(--interactive-bg));
+		outline-color: color-mix(in srgb, var(--pink) 65%, transparent);
+	}
+}
+
+.bondRewardLevel {
+	flex-shrink: 0;
+	min-width: 3.75rem;
+
+	color: var(--foreground);
+	font-family: var(--font-syne);
+	font-size: 0.92rem;
+	font-weight: 700;
+	white-space: nowrap;
+
+	.bondRewardRow[data-target="true"] & {
+		color: var(--pink);
+	}
+}
+
+.bondRewardItems {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 0.9rem;
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bondRewardChip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-width: 0;
+
+	.materialFrame {
+		width: 3.75rem;
+		border-radius: 0.75rem;
+	}
+}
+
+.bondRewardMeta {
+	display: flex;
+	flex-direction: column;
+	gap: 0.05rem;
+	min-width: 0;
+}
+
+.bondRewardName {
+	color: var(--foreground);
+	font-family: var(--font-barlow-condensed);
+	font-size: 0.98rem;
+	font-weight: 600;
+	line-height: 1.15;
+}
+
 /* ---------- Bond gifting routes ---------- */
+
+.bondRoutes {
+	gap: 0.75rem;
+}
+
+.bondRoutesHeader {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.bondRoutePreset {
+	color: var(--pink);
+	font-family: var(--font-barlow-condensed);
+	font-style: italic;
+	font-size: 1.15rem;
+	font-weight: 700;
+}
 
 .bondRouteSlider {
 	padding-block: 0.25rem 0.85rem;
@@ -1583,6 +1568,22 @@ a.backLink:not(:disabled):is(:hover, :focus, :focus-visible) {
 	line-height: 1;
 }
 
+.bondSchedule {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	padding-top: 1rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bondScheduleDay {
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+	gap: 0.15rem;
+	min-width: 7.5rem;
+}
+
 .bondRouteComboMeta {
 	color: color-mix(in srgb, var(--foreground), transparent 35%);
 	font-family: var(--font-barlow-condensed);
@@ -1653,11 +1654,10 @@ a.backLink:not(:disabled):is(:hover, :focus, :focus-visible) {
 }
 
 .bondGiftMeta {
-	display: inline-flex;
-	align-items: center;
-	justify-content: flex-end;
-	flex-wrap: wrap;
-	gap: 0.2rem 0.5rem;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.2rem;
 	flex-shrink: 0;
 }
 
@@ -1761,8 +1761,20 @@ a.backLink:not(:disabled):is(:hover, :focus, :focus-visible) {
 		font-size: 0.98rem;
 	}
 
-	.bondControls {
-		grid-template-columns: minmax(0, 1fr);
+	.bondBody .materialFrame {
+		width: 3.5rem;
+		border-radius: 0.7rem;
+	}
+
+	.bondRewardChip .materialFrame {
+		width: 3rem;
+		border-radius: 0.6rem;
+	}
+
+	.bondRewardRow {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
 	}
 
 	.awakeningItem {
@@ -1788,5 +1800,16 @@ a.backLink:not(:disabled):is(:hover, :focus, :focus-visible) {
 		flex: 1;
 		justify-content: space-between;
 		gap: 0;
+	}
+}
+
+/* Narrow Bond Planner: two by two. */
+@container (width < 640px) {
+	.bondOverview {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.bondControlsArrow {
+		display: none;
 	}
 }

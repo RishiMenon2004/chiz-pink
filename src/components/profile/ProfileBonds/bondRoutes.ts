@@ -8,26 +8,35 @@ export type TierGift = {
 	fonsCost: number
 }
 
-export type DailyGiftPart = {
+export type GiftPlanPart = {
 	tier: TierGift
 	count: number
 }
 
-export type DailyMix = {
-	id: string
-	parts: DailyGiftPart[]
+export type DayRange = {
+	minDays: number
+	maxDays: number
+	balancedDays: number
+}
+
+/** A run of consecutive days with the same gifts; counts are per day. */
+export type ScheduleBlock = {
+	fromDay: number
+	toDay: number
+	parts: GiftPlanPart[]
 	dailyXp: number
 	dailyFons: number
 }
 
-export type RouteTotals = {
+export type DayRoutePlan = {
 	days: number
-	dailyXp: number
-	dailyFons: number
+	totalXp: number
+	avgDailyXp: number
+	avgDailyFons: number
 	totalFons: number
 	fonsPer100Xp: number
-	dailyParts: DailyGiftPart[]
-	totalParts: DailyGiftPart[]
+	totalParts: GiftPlanPart[]
+	schedule: ScheduleBlock[]
 }
 
 export function getCheapestGiftByTier(
@@ -57,190 +66,214 @@ export function getCheapestGiftByTier(
 	return [...bestByXp.values()].sort((a, b) => b.xp - a.xp)
 }
 
-function generateCombos(
-	tiers: TierGift[],
-	maxGifts: number,
-	exactCount: boolean
-): DailyGiftPart[][] {
-	const results: DailyGiftPart[][] = []
-	const counts = new Array<number>(tiers.length).fill(0)
+// Fastest possible days (3x highest-XP gift/day) through slowest useful days
+// (3x most Fons-efficient gift/day; taking even longer never reduces Fons).
+export function getDayRange(
+	remainingXp: number,
+	tiers: TierGift[]
+): DayRange {
+	if (remainingXp <= 0 || tiers.length === 0) {
+		return { minDays: 0, maxDays: 0, balancedDays: 0 }
+	}
 
-	const walk = (tierIdx: number, remaining: number) => {
-		if (tierIdx === tiers.length - 1) {
-			if (exactCount) {
-				counts[tierIdx] = remaining
-				const parts: DailyGiftPart[] = []
-				for (let i = 0; i < tiers.length; i++) {
-					if (counts[i] > 0) parts.push({ tier: tiers[i], count: counts[i] })
-				}
-				results.push(parts)
-			} else {
-				for (let c = 0; c <= remaining; c++) {
-					counts[tierIdx] = c
-					const parts: DailyGiftPart[] = []
-					for (let i = 0; i < tiers.length; i++) {
-						if (counts[i] > 0) parts.push({ tier: tiers[i], count: counts[i] })
-					}
-					if (parts.length > 0) results.push(parts)
-				}
+	const fastestTier = tiers[0]
+	const minDays = Math.ceil(remainingXp / (fastestTier.xp * DAILY_GIFT_LIMIT))
+
+	// Find the tier with the lowest Fons per XP (tie-break: higher XP -> fewer days).
+	let cheapestPerXp = tiers[0]
+	for (const tier of tiers) {
+		const ratio = tier.fonsCost / tier.xp
+		const bestRatio = cheapestPerXp.fonsCost / cheapestPerXp.xp
+		if (ratio < bestRatio || (ratio === bestRatio && tier.xp > cheapestPerXp.xp)) {
+			cheapestPerXp = tier
+		}
+	}
+
+	const maxDays = Math.max(
+		minDays,
+		Math.ceil(remainingXp / (cheapestPerXp.xp * DAILY_GIFT_LIMIT))
+	)
+
+	// Balanced default: roughly 600 XP/day (halfway between 300 and 1200),
+	// clamped to the valid [minDays, maxDays] range.
+	const targetBalanced = Math.ceil(remainingXp / 600)
+	const balancedDays = Math.min(maxDays, Math.max(minDays, targetBalanced))
+
+	return { minDays, maxDays, balancedDays }
+}
+
+// Hands the gifts out day by day, highest XP first, merging identical days.
+function buildSchedule(totalParts: GiftPlanPart[]): ScheduleBlock[] {
+	const left = totalParts.map((part) => part.count)
+	const blocks: ScheduleBlock[] = []
+	let day = 1
+
+	while (left.some((count) => count > 0)) {
+		const parts: GiftPlanPart[] = []
+		let slots = DAILY_GIFT_LIMIT
+		totalParts.forEach(({ tier }, i) => {
+			const count = Math.min(slots, left[i])
+			if (count === 0) return
+			parts.push({ tier, count })
+			left[i] -= count
+			slots -= count
+		})
+
+		const previous = blocks.at(-1)
+		const isRepeat =
+			previous?.parts.length === parts.length &&
+			previous.parts.every(
+				(part, i) =>
+					part.tier === parts[i].tier && part.count === parts[i].count
+			)
+		if (previous && isRepeat) {
+			previous.toDay = day
+		} else {
+			blocks.push({
+				fromDay: day,
+				toDay: day,
+				parts,
+				dailyXp: parts.reduce((sum, p) => sum + p.tier.xp * p.count, 0),
+				dailyFons: parts.reduce(
+					(sum, p) => sum + p.tier.fonsCost * p.count,
+					0
+				),
+			})
+		}
+		day++
+	}
+
+	return blocks
+}
+
+// Finds the minimum-Fons combination of at most (days * DAILY_GIFT_LIMIT) gifts
+// that reaches at least remainingXp.
+export function solveRouteForDays(
+	days: number,
+	remainingXp: number,
+	tiers: TierGift[]
+): DayRoutePlan | null {
+	if (tiers.length === 0) return null
+
+	if (remainingXp <= 0 || days <= 0) {
+		return {
+			days: 0,
+			totalXp: 0,
+			avgDailyXp: 0,
+			avgDailyFons: 0,
+			totalFons: 0,
+			fonsPer100Xp: 0,
+			totalParts: [],
+			schedule: [],
+		}
+	}
+
+	const maxGifts = days * DAILY_GIFT_LIMIT
+	// Sort descending by XP so branch-and-bound prunes tightly.
+	const sorted = [...tiers].sort((a, b) => b.xp - a.xp)
+	const n = sorted.length
+
+	let bestFons = Number.POSITIVE_INFINITY
+	let bestGifts = Number.POSITIVE_INFINITY
+	let bestCounts: number[] | null = null
+	const counts = new Array<number>(n).fill(0)
+
+	const walk = (
+		idx: number,
+		remXp: number,
+		remSlots: number,
+		fonsSoFar: number,
+		giftsSoFar: number
+	) => {
+		if (fonsSoFar > bestFons) return
+
+		if (remXp <= 0) {
+			if (
+				fonsSoFar < bestFons ||
+				(fonsSoFar === bestFons && giftsSoFar < bestGifts)
+			) {
+				bestFons = fonsSoFar
+				bestGifts = giftsSoFar
+				bestCounts = [...counts]
 			}
-			counts[tierIdx] = 0
 			return
 		}
 
-		for (let c = 0; c <= remaining; c++) {
-			counts[tierIdx] = c
-			walk(tierIdx + 1, remaining - c)
-		}
-		counts[tierIdx] = 0
-	}
+		const tier = sorted[idx]
+		// Max XP still achievable with remaining tiers and slots.
+		if (remSlots * tier.xp < remXp) return
 
-	if (tiers.length > 0) walk(0, maxGifts)
-	return results
-}
-
-export function buildParetoDailyMixes(tiers: TierGift[]): DailyMix[] {
-	if (tiers.length === 0) return []
-
-	const combos = generateCombos(tiers, DAILY_GIFT_LIMIT, true)
-	const bestByXp = new Map<number, DailyMix>()
-
-	for (const parts of combos) {
-		const dailyXp = parts.reduce((sum, p) => sum + p.tier.xp * p.count, 0)
-		const dailyFons = parts.reduce(
-			(sum, p) => sum + p.tier.fonsCost * p.count,
-			0
-		)
-		const id = parts.map((p) => `${p.count}x${p.tier.xp}`).join("+")
-		const existing = bestByXp.get(dailyXp)
-		if (!existing || dailyFons < existing.dailyFons) {
-			bestByXp.set(dailyXp, { id, parts, dailyXp, dailyFons })
-		}
-	}
-
-	// Keep only Pareto-optimal mixes: if a faster mix is no more expensive,
-	// drop the slower dominated mix.
-	const descending = [...bestByXp.values()].sort(
-		(a, b) => b.dailyXp - a.dailyXp
-	)
-	const pareto: DailyMix[] = []
-	let minFonsSoFar = Number.POSITIVE_INFINITY
-
-	for (const mix of descending) {
-		if (mix.dailyFons < minFonsSoFar) {
-			pareto.push(mix)
-			minFonsSoFar = mix.dailyFons
-		}
-	}
-
-	return pareto.reverse()
-}
-
-export function evaluateRoute(
-	mix: DailyMix,
-	remainingXp: number,
-	allTiers: TierGift[]
-): RouteTotals {
-	const fonsPer100Xp =
-		mix.dailyXp > 0 ? Math.round((mix.dailyFons / mix.dailyXp) * 100) : 0
-
-	if (remainingXp <= 0) {
-		return {
-			days: 0,
-			dailyXp: mix.dailyXp,
-			dailyFons: mix.dailyFons,
-			totalFons: 0,
-			fonsPer100Xp,
-			dailyParts: mix.parts,
-			totalParts: [],
-		}
-	}
-
-	const fullDays = Math.floor(remainingXp / mix.dailyXp)
-	const remainderXp = remainingXp - fullDays * mix.dailyXp
-
-	const totalsByXp = new Map<number, DailyGiftPart>()
-	for (const part of mix.parts) {
-		if (fullDays > 0) {
-			totalsByXp.set(part.tier.xp, {
-				tier: part.tier,
-				count: part.count * fullDays,
-			})
-		}
-	}
-
-	let totalFons = fullDays * mix.dailyFons
-	let days = fullDays
-
-	if (remainderXp > 0) {
-		days += 1
-		// On the final partial day, pick the cheapest combo (<= 3 gifts) from
-		// tiers no higher than the route's highest tier that still covers the
-		// remaining XP.
-		const maxTierXp = Math.max(...mix.parts.map((p) => p.tier.xp))
-		const eligibleTiers = allTiers.filter((t) => t.xp <= maxTierXp)
-		const partialCombos = generateCombos(eligibleTiers, DAILY_GIFT_LIMIT, false)
-
-		let bestPartial: DailyGiftPart[] | null = null
-		let bestPartialFons = Number.POSITIVE_INFINITY
-
-		for (const parts of partialCombos) {
-			const xp = parts.reduce((sum, p) => sum + p.tier.xp * p.count, 0)
-			if (xp < remainderXp) continue
-			const fons = parts.reduce((sum, p) => sum + p.tier.fonsCost * p.count, 0)
-			if (fons < bestPartialFons) {
-				bestPartialFons = fons
-				bestPartial = parts
+		if (idx === n - 1) {
+			const needed = Math.ceil(remXp / tier.xp)
+			if (needed > remSlots) return
+			const totalFons = fonsSoFar + needed * tier.fonsCost
+			const totalGifts = giftsSoFar + needed
+			if (
+				totalFons < bestFons ||
+				(totalFons === bestFons && totalGifts < bestGifts)
+			) {
+				bestFons = totalFons
+				bestGifts = totalGifts
+				counts[idx] = needed
+				bestCounts = [...counts]
+				counts[idx] = 0
 			}
+			return
 		}
 
-		const finalParts = bestPartial ?? mix.parts
-		const finalFons = bestPartial ? bestPartialFons : mix.dailyFons
-		totalFons += finalFons
+		const nextMaxXp = sorted[idx + 1].xp
+		// Minimum count of this tier needed so remaining slots can still cover remXp.
+		// c * tier.xp + (remSlots - c) * nextMaxXp >= remXp
+		const diffXp = tier.xp - nextMaxXp
+		const minC =
+			diffXp > 0
+				? Math.max(0, Math.ceil((remXp - remSlots * nextMaxXp) / diffXp))
+				: 0
+		const maxC = Math.min(remSlots, Math.ceil(remXp / tier.xp))
 
-		for (const part of finalParts) {
-			const existing = totalsByXp.get(part.tier.xp)
-			if (existing) {
-				existing.count += part.count
-			} else {
-				totalsByXp.set(part.tier.xp, { tier: part.tier, count: part.count })
-			}
+		for (let c = minC; c <= maxC; c++) {
+			counts[idx] = c
+			walk(
+				idx + 1,
+				remXp - c * tier.xp,
+				remSlots - c,
+				fonsSoFar + c * tier.fonsCost,
+				giftsSoFar + c
+			)
+		}
+		counts[idx] = 0
+	}
+
+	walk(0, remainingXp, maxGifts, 0, 0)
+
+	if (!bestCounts) return null
+
+	const totalParts: GiftPlanPart[] = []
+	let totalXp = 0
+	for (let i = 0; i < n; i++) {
+		const count = bestCounts[i]
+		if (count > 0) {
+			totalParts.push({ tier: sorted[i], count })
+			totalXp += sorted[i].xp * count
 		}
 	}
 
-	const totalParts = [...totalsByXp.values()].sort(
-		(a, b) => b.tier.xp - a.tier.xp
-	)
+	// The cheapest combination can need fewer days than allowed.
+	const schedule = buildSchedule(totalParts)
+	const usedDays = schedule.at(-1)?.toDay ?? days
+
+	const avgDailyXp = Math.round(totalXp / usedDays)
+	const avgDailyFons = Math.round(bestFons / usedDays)
+	const fonsPer100Xp = totalXp > 0 ? Math.round((bestFons / totalXp) * 100) : 0
 
 	return {
-		days,
-		dailyXp: mix.dailyXp,
-		dailyFons: mix.dailyFons,
-		totalFons,
+		days: usedDays,
+		totalXp,
+		avgDailyXp,
+		avgDailyFons,
+		totalFons: bestFons,
 		fonsPer100Xp,
-		dailyParts: mix.parts,
 		totalParts,
+		schedule,
 	}
-}
-
-export function pickPresetIndices(mixes: DailyMix[]): {
-	cheapest: number
-	balanced: number
-	fastest: number
-} {
-	if (mixes.length === 0) return { cheapest: 0, balanced: 0, fastest: 0 }
-	const cheapest = 0
-	const fastest = mixes.length - 1
-
-	let balanced = Math.floor(mixes.length / 2)
-	let bestDiff = Number.POSITIVE_INFINITY
-	for (let i = 0; i < mixes.length; i++) {
-		const diff = Math.abs(mixes[i].dailyXp - 600)
-		if (diff < bestDiff) {
-			bestDiff = diff
-			balanced = i
-		}
-	}
-
-	return { cheapest, balanced, fastest }
 }

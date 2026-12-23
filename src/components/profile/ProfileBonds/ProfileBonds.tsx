@@ -18,16 +18,16 @@ import { QuantityInput } from "@/components/layout/QuantityInput"
 import { SectionPanel } from "@/components/layout/SectionPanel"
 
 import {
-	buildParetoDailyMixes,
-	evaluateRoute,
 	getCheapestGiftByTier,
-	pickPresetIndices,
+	getDayRange,
+	solveRouteForDays,
 } from "./bondRoutes"
 
 import inventoryStyles from "@/components/inventory/MaterialBox/inventoryMaterial.module.css"
 import styles from "../profile.module.css"
 
-const SUMMARY_TIERS = [400, 200, 100] as const
+// Bond XP keeps adding up past the last level, so only the input is capped.
+const MAX_OVERCAP_XP = 999_999
 
 type GiftEntry = {
 	item: BondGiftItem
@@ -65,13 +65,16 @@ export function ProfileBonds({
 		return Math.max(0, cumulativeAt(level + 1) - cumulativeAt(level))
 	}
 
+	const maxXpFor = (level: number) =>
+		level >= maxLevel ? MAX_OVERCAP_XP : Math.max(0, stepXpFor(level) - 1)
+
 	const saved = bonds[characterId]
-	const currentLevel = Math.min(maxLevel, Math.max(0, saved?.level ?? 1))
+	const currentLevel = Math.min(maxLevel, Math.max(0, saved?.level ?? 0))
 	const currentStepMax = stepXpFor(currentLevel)
-	const currentXp =
-		currentLevel >= maxLevel
-			? 0
-			: Math.min(Math.max(0, currentStepMax - 1), Math.max(0, saved?.xp ?? 0))
+	const currentXp = Math.min(
+		maxXpFor(currentLevel),
+		Math.max(0, saved?.xp ?? 0)
+	)
 
 	const [targetLevelState, setTargetLevelState] = useState(maxLevel)
 	const [xpDraft, setXpDraft] = useState<string | null>(null)
@@ -84,39 +87,41 @@ export function ProfileBonds({
 		() => getCheapestGiftByTier(bond.gifts, giftItems),
 		[bond.gifts, giftItems]
 	)
-	const dailyMixes = useMemo(
-		() => buildParetoDailyMixes(cheapestByTier),
-		[cheapestByTier]
-	)
-	const presetIndices = useMemo(
-		() => pickPresetIndices(dailyMixes),
-		[dailyMixes]
-	)
-	const [selectedMixIndexState, setSelectedMixIndexState] = useState<
-		number | null
-	>(null)
-	const selectedMixIndex = Math.min(
-		Math.max(0, selectedMixIndexState ?? presetIndices.balanced),
-		Math.max(0, dailyMixes.length - 1)
+	const [selectedDaysState, setSelectedDaysState] = useState<number | null>(
+		null
 	)
 
 	const currentTotalXp = cumulativeAt(currentLevel) + currentXp
 	const targetTotalXp = cumulativeAt(targetLevel)
 	const remainingXp = Math.max(0, targetTotalXp - currentTotalXp)
 
+	const dayRange = useMemo(
+		() => getDayRange(remainingXp, cheapestByTier),
+		[remainingXp, cheapestByTier]
+	)
+	const selectedDays =
+		dayRange.maxDays > 0
+			? Math.min(
+					dayRange.maxDays,
+					Math.max(
+						dayRange.minDays,
+						selectedDaysState ?? dayRange.balancedDays
+					)
+				)
+			: 0
+
 	const setCurrentLevel = (nextLevel: number) => {
 		const clamped = Math.min(maxLevel, Math.max(0, nextLevel))
-		const nextStepMax = stepXpFor(clamped)
-		const nextXp =
-			clamped >= maxLevel ? 0 : Math.min(currentXp, Math.max(0, nextStepMax - 1))
+		// Overcapped XP means nothing at another level, and vice versa.
+		const crossesMax = clamped >= maxLevel !== currentLevel >= maxLevel
+		const nextXp = crossesMax ? 0 : Math.min(currentXp, maxXpFor(clamped))
 		actions.setProgress(characterId, { level: clamped, xp: nextXp })
 		if (targetLevelState < clamped) setTargetLevelState(clamped)
 	}
 
 	const setCurrentXp = (nextXp: number) => {
-		if (currentLevel >= maxLevel) return
 		const clamped = Math.min(
-			Math.max(0, currentStepMax - 1),
+			maxXpFor(currentLevel),
 			Math.max(0, Number.isFinite(nextXp) ? Math.floor(nextXp) : 0)
 		)
 		actions.setProgress(characterId, { level: currentLevel, xp: clamped })
@@ -143,44 +148,34 @@ export function ProfileBonds({
 		return [...groups.entries()].sort(([a], [b]) => b - a)
 	}, [bond.gifts, giftItems])
 
-	const routeEvaluations = useMemo(
-		() =>
-			dailyMixes.map((mix) => evaluateRoute(mix, remainingXp, cheapestByTier)),
-		[dailyMixes, remainingXp, cheapestByTier]
+	const selectedRoute = useMemo(
+		() => solveRouteForDays(selectedDays, remainingXp, cheapestByTier),
+		[selectedDays, remainingXp, cheapestByTier]
 	)
 
-	const presetCards = useMemo(() => {
-		if (dailyMixes.length === 0) return []
-		const candidates = [
-			{
-				key: "cheapest",
-				label: t("profile.bonds.routeCheapest"),
-				index: presetIndices.cheapest,
-			},
-			{
-				key: "balanced",
-				label: t("profile.bonds.routeBalanced"),
-				index: presetIndices.balanced,
-			},
-			{
-				key: "fastest",
-				label: t("profile.bonds.routeFastest"),
-				index: presetIndices.fastest,
-			},
-		]
-		const seen = new Set<number>()
-		return candidates.filter((c) => {
-			if (seen.has(c.index)) return false
-			seen.add(c.index)
-			return true
-		})
-	}, [dailyMixes.length, presetIndices, t])
+	const dayNotches = useMemo(() => {
+		const { minDays, maxDays } = dayRange
+		const span = maxDays - minDays
+		if (span <= 0) return []
+		const steps = Math.min(span, 6)
+		const values: number[] = []
+		for (let i = 0; i <= steps; i++) {
+			const day = Math.round(minDays + (span * i) / steps)
+			if (values[values.length - 1] !== day) values.push(day)
+		}
+		return values
+	}, [dayRange])
 
-	const selectedRoute = routeEvaluations[selectedMixIndex]
-
-	const activePresetLabel = presetCards.find(
-		(c) => c.index === selectedMixIndex
-	)?.label
+	const activePresetLabel =
+		dayRange.maxDays === 0
+			? undefined
+			: selectedDays === dayRange.minDays
+				? t("profile.bonds.routeFastest")
+				: selectedDays === dayRange.maxDays
+					? t("profile.bonds.routeCheapest")
+					: selectedDays === dayRange.balancedDays
+						? t("profile.bonds.routeBalanced")
+						: undefined
 
 	const formatMonths = (days: number) =>
 		days >= 30 ? (days / 30).toFixed(1) : null
@@ -189,276 +184,182 @@ export function ProfileBonds({
 		<>
 			<SectionPanel
 				as="section"
-				title={t("profile.bonds.plannerTitle")}
-				action={
-					<span className={styles.levelReadout}>
-						{t("profile.bonds.levelLabel", { level: currentLevel })}{" "}
-						<span
-							className={styles.levelArrow}
-							role="img"
-							aria-label={t("profile.materials.to")}
-						/>
-						<strong>
-							{t("profile.bonds.levelLabel", { level: targetLevel })}
-						</strong>
-					</span>
-				}>
-				<div className={`inset-control ${styles.panelBody} ${styles.bondBody}`}>
-					<div className={styles.bondControls}>
-						<label className={styles.bondField}>
-							<span className={styles.bondFieldLabel}>
-								{t("profile.bonds.currentLevel")}
-							</span>
-							<select
-								className={`inset-control ${styles.bondSelect}`}
-								value={currentLevel}
+				title={t("profile.bonds.plannerTitle")}>
+				<div className={styles.bondOverview}>
+					<div className={styles.bondField}>
+						<span className={styles.bondFieldLabel} aria-hidden>
+							{t("profile.bonds.currentLevel")}
+						</span>
+						<select
+							aria-label={t("profile.bonds.currentLevel")}
+							className={`inset-control ${styles.bondSelect}`}
+							value={currentLevel}
+							onChange={(e) => {
+								setXpDraft(null)
+								setCurrentLevel(Number(e.currentTarget.value))
+							}}>
+							{Array.from({ length: maxLevel + 1 }, (_, level) => (
+								<option key={level} value={level}>
+									{t("profile.bonds.levelLabel", { level })}
+								</option>
+							))}
+						</select>
+					</div>
+
+					<div className={styles.bondField}>
+						<span className={styles.bondFieldLabel}>
+							{t("profile.bonds.currentXp")}
+							{currentLevel < maxLevel && (
+								<span className={styles.bondXpCap}>
+									{" / "}
+									{numFormat.format(currentStepMax)}
+								</span>
+							)}
+						</span>
+						<span className={styles.bondStepper}>
+							<QuantityInput
+								name={t("profile.bonds.currentXp")}
+								styles={inventoryStyles}
+								value={xpDraft ?? currentXp}
 								onChange={(e) => {
+									const digits = e.currentTarget.value.replace(/\D/g, "")
+									setXpDraft(digits)
+									if (digits !== "") setCurrentXp(Number(digits))
+								}}
+								onFocus={(e) => e.currentTarget.select()}
+								onBlur={() => setXpDraft(null)}
+								onKeyDown={(e) => {
+									if (e.key === "ArrowUp") {
+										e.preventDefault()
+										setXpDraft(null)
+										setCurrentXp(currentXp + 50)
+									} else if (e.key === "ArrowDown") {
+										e.preventDefault()
+										setXpDraft(null)
+										setCurrentXp(currentXp - 50)
+									}
+								}}
+								onIncrement={() => {
 									setXpDraft(null)
-									setCurrentLevel(Number(e.currentTarget.value))
-								}}>
-								{Array.from({ length: maxLevel + 1 }, (_, level) => (
-									<option key={level} value={level}>
+									setCurrentXp(currentXp + 50)
+								}}
+								onDecrement={() => {
+									setXpDraft(null)
+									setCurrentXp(currentXp - 50)
+								}}
+							/>
+						</span>
+					</div>
+
+					<span
+						className={`${styles.levelArrow} ${styles.bondControlsArrow}`}
+						role="img"
+						aria-label={t("profile.materials.to")}
+					/>
+
+					<div className={styles.bondField}>
+						<span className={styles.bondFieldLabel} aria-hidden>
+							{t("profile.bonds.targetLevel")}
+						</span>
+						<select
+							aria-label={t("profile.bonds.targetLevel")}
+							className={`inset-control ${styles.bondSelect} ${styles.bondSelectTarget}`}
+							value={targetLevel}
+							onChange={(e) =>
+								setTargetLevelState(Number(e.currentTarget.value))
+							}>
+							{Array.from({ length: maxLevel }, (_, i) => i + 1).map(
+								(level) => (
+									<option
+										key={level}
+										value={level}
+										disabled={level < currentLevel}>
 										{t("profile.bonds.levelLabel", { level })}
 									</option>
-								))}
-							</select>
-						</label>
-
-						<div className={styles.bondField}>
-							<span className={styles.bondFieldLabel}>
-								{t("profile.bonds.currentXp")}
-							</span>
-							<div
-								className={styles.bondXpInputWrap}
-								data-disabled={currentLevel >= maxLevel}>
-								<span className={styles.bondStepper}>
-									<QuantityInput
-										name={t("profile.bonds.currentXp")}
-										styles={inventoryStyles}
-										value={
-											currentLevel >= maxLevel ? 0 : (xpDraft ?? currentXp)
-										}
-										onChange={(e) => {
-											if (currentLevel >= maxLevel) return
-											const digits = e.currentTarget.value.replace(/\D/g, "")
-											setXpDraft(digits)
-											if (digits !== "") setCurrentXp(Number(digits))
-										}}
-										onFocus={(e) => e.currentTarget.select()}
-										onBlur={() => setXpDraft(null)}
-										onKeyDown={(e) => {
-											if (currentLevel >= maxLevel) return
-											if (e.key === "ArrowUp") {
-												e.preventDefault()
-												setXpDraft(null)
-												setCurrentXp(currentXp + 50)
-											} else if (e.key === "ArrowDown") {
-												e.preventDefault()
-												setXpDraft(null)
-												setCurrentXp(currentXp - 50)
-											}
-										}}
-										onIncrement={() => {
-											if (currentLevel >= maxLevel) return
-											setXpDraft(null)
-											setCurrentXp(currentXp + 50)
-										}}
-										onDecrement={() => {
-											if (currentLevel >= maxLevel) return
-											setXpDraft(null)
-											setCurrentXp(currentXp - 50)
-										}}
-									/>
-								</span>
-								<span className={styles.bondXpCap}>
-									/ {numFormat.format(currentStepMax)}
-								</span>
-							</div>
-						</div>
-
-						<label className={styles.bondField}>
-							<span className={styles.bondFieldLabel}>
-								{t("profile.bonds.targetLevel")}
-							</span>
-							<select
-								className={`inset-control ${styles.bondSelect}`}
-								value={targetLevel}
-								onChange={(e) =>
-									setTargetLevelState(Number(e.currentTarget.value))
-								}>
-								{Array.from({ length: maxLevel }, (_, i) => i + 1).map(
-									(level) => (
-										<option
-											key={level}
-											value={level}
-											disabled={level < currentLevel}>
-											{t("profile.bonds.levelLabel", { level })}
-										</option>
-									)
-								)}
-							</select>
-						</label>
-					</div>
-
-					<div className={styles.bondSummary} aria-live="polite">
-						<div className={styles.bondRemaining}>
-							<span className={styles.bondRemainingValue}>
-								{numFormat.format(remainingXp)}
-							</span>
-							<span className={styles.bondRemainingLabel}>
-								{remainingXp > 0
-									? t("profile.bonds.xpNeeded", { level: targetLevel })
-									: t("profile.bonds.targetReached")}
-							</span>
-						</div>
-
-						<div className={styles.bondTierCounts}>
-							{SUMMARY_TIERS.map((tierXp) => {
-								const count =
-									remainingXp > 0 ? Math.ceil(remainingXp / tierXp) : 0
-								return (
-									<div key={tierXp} className={styles.bondTierCard}>
-										<span className={styles.bondTierXp}>
-											+{numFormat.format(tierXp)} XP
-										</span>
-										<strong className={styles.bondTierCount}>
-											×{numFormat.format(count)}
-										</strong>
-									</div>
 								)
-							})}
-						</div>
+							)}
+						</select>
 					</div>
 
-					<div className={styles.bondMilestones}>
-						<h3 className={styles.bondSubheading}>
-							{t("profile.bonds.milestonesTitle")}
-						</h3>
-						<p className={styles.bondHint}>
-							{t("profile.bonds.milestonesHint")}
-						</p>
-						<div className={styles.bondTableWrap}>
-							<table className={styles.bondTable}>
-								<thead>
-									<tr>
-										<th>{t("profile.bonds.colLevel")}</th>
-										<th>{t("profile.bonds.colStepXp")}</th>
-										<th>{t("profile.bonds.colTotalXp")}</th>
-										<th>{t("profile.bonds.colRemaining")}</th>
-									</tr>
-								</thead>
-								<tbody>
-									{levelThresholds.map((totalXp, index) => {
-										const level = index + 1
-										const prevTotal = index === 0 ? 0 : levelThresholds[index - 1]
-										const stepXp = totalXp - prevTotal
-										const left = Math.max(0, totalXp - currentTotalXp)
-										const isReached = currentTotalXp >= totalXp
-										const isTarget = level === targetLevel
-										const isSelectable = level >= currentLevel
-
-										return (
-											<tr
-												key={level}
-												data-reached={isReached}
-												data-target={isTarget}
-												data-selectable={isSelectable}
-												onClick={() => {
-													if (isSelectable) setTargetLevelState(level)
-												}}>
-												<td>
-													<strong>
-														{t("profile.bonds.levelLabel", { level })}
-													</strong>
-												</td>
-												<td>+{numFormat.format(stepXp)}</td>
-												<td>{numFormat.format(totalXp)}</td>
-												<td>
-													{isReached
-														? t("profile.bonds.reached")
-														: numFormat.format(left)}
-												</td>
-											</tr>
-										)
-									})}
-								</tbody>
-							</table>
-						</div>
+					<div className={styles.bondField} aria-live="polite">
+						<span className={styles.bondFieldLabel}>
+							{remainingXp > 0
+								? t("profile.bonds.xpNeeded")
+								: t("profile.bonds.targetReached")}
+						</span>
+						<strong className={styles.bondResult}>
+							{numFormat.format(remainingXp)}
+						</strong>
 					</div>
 				</div>
-			</SectionPanel>
 
-			{selectedRoute && (
-				<SectionPanel
-					as="section"
-					title={t("profile.bonds.routesTitle")}
-					action={
-						<span className={styles.levelReadout}>
-							<strong>
+				{selectedRoute && (
+					<div
+						className={`inset-control ${styles.panelBody} ${styles.bondBody} ${styles.bondRoutes}`}>
+						<div className={styles.bondRoutesHeader}>
+							<h3 className={styles.bondSubheading}>
+								{t("profile.bonds.routesTitle")}
+							</h3>
+							<span className={styles.bondRoutePreset}>
 								{activePresetLabel ??
-									t("profile.bonds.routeXpPerDay", {
-										xp: numFormat.format(selectedRoute.dailyXp),
+									t("profile.bonds.routeDays", {
+										count: selectedRoute.days,
 									})}
-							</strong>
-						</span>
-					}>
-					<div className={`inset-control ${styles.panelBody} ${styles.bondBody}`}>
-						{dailyMixes.length > 1 && (
+							</span>
+						</div>
+
+						{dayRange.maxDays > dayRange.minDays && (
 							<div className={`${styles.levelSlider} ${styles.bondRouteSlider}`}>
 								<div className={styles.bondRouteSliderEnds}>
 									<button
 										type="button"
 										className={styles.bondRouteEndBtn}
-										data-active={selectedMixIndex === presetIndices.cheapest}
-										onClick={() =>
-											setSelectedMixIndexState(presetIndices.cheapest)
-										}>
-										{t("profile.bonds.routeCheapest")}
+										data-active={selectedDays === dayRange.minDays}
+										onClick={() => setSelectedDaysState(dayRange.minDays)}>
+										{t("profile.bonds.routeFastest")}
 									</button>
 									<span className={styles.bondRouteXpRate}>
-										{t("profile.bonds.routeXpPerDay", {
-											xp: numFormat.format(selectedRoute.dailyXp),
+										{t("profile.bonds.routeDays", {
+											count: selectedDays,
 										})}
 									</span>
 									<button
 										type="button"
 										className={styles.bondRouteEndBtn}
-										data-active={selectedMixIndex === presetIndices.fastest}
-										onClick={() =>
-											setSelectedMixIndexState(presetIndices.fastest)
-										}>
-										{t("profile.bonds.routeFastest")}
+										data-active={selectedDays === dayRange.maxDays}
+										onClick={() => setSelectedDaysState(dayRange.maxDays)}>
+										{t("profile.bonds.routeCheapest")}
 									</button>
 								</div>
 								<div
 									className={styles.levelTrack}
 									style={
 										{
-											"--percentage": `${(selectedMixIndex / (dailyMixes.length - 1)) * 100}%`,
+											"--percentage": `${((selectedDays - dayRange.minDays) / (dayRange.maxDays - dayRange.minDays)) * 100}%`,
 										} as CSSProperties
 									}>
 									<input
 										type="range"
-										min={0}
-										max={dailyMixes.length - 1}
+										min={dayRange.minDays}
+										max={dayRange.maxDays}
 										step={1}
-										value={selectedMixIndex}
+										value={selectedDays}
 										aria-label={t("profile.bonds.routeSliderLabel")}
-										aria-valuetext={t("profile.bonds.routeXpPerDay", {
-											xp: numFormat.format(selectedRoute.dailyXp),
+										aria-valuetext={t("profile.bonds.routeDays", {
+											count: selectedDays,
 										})}
 										onChange={(e) =>
-											setSelectedMixIndexState(Number(e.currentTarget.value))
+											setSelectedDaysState(Number(e.currentTarget.value))
 										}
 									/>
 								</div>
 								<div className={styles.levelNotches} aria-hidden>
-									{dailyMixes.map((mix, mixIndex) => (
+									{dayNotches.map((day) => (
 										<span
-											key={mix.id}
-											data-reached={mixIndex <= selectedMixIndex}
-											onClick={() => setSelectedMixIndexState(mixIndex)}>
-											+{numFormat.format(mix.dailyXp)}
+											key={day}
+											data-reached={day <= selectedDays}
+											onClick={() => setSelectedDaysState(day)}>
+											{t("profile.bonds.routeDayShort", { count: day })}
 										</span>
 									))}
 								</div>
@@ -478,10 +379,10 @@ export function ProfileBonds({
 											? `${t("profile.bonds.routeMonths", {
 													months: formatMonths(selectedRoute.days)!,
 												})} · ${t("profile.bonds.routeXpPerDay", {
-													xp: numFormat.format(selectedRoute.dailyXp),
+													xp: numFormat.format(selectedRoute.avgDailyXp),
 												})}`
 											: t("profile.bonds.routeXpPerDay", {
-													xp: numFormat.format(selectedRoute.dailyXp),
+													xp: numFormat.format(selectedRoute.avgDailyXp),
 												})}
 									</span>
 								</div>
@@ -499,7 +400,7 @@ export function ProfileBonds({
 									</span>
 									<span className={styles.bondRemainingLabel}>
 										{t("profile.bonds.routeFonsPerDay", {
-											fons: numFormat.format(selectedRoute.dailyFons),
+											fons: numFormat.format(selectedRoute.avgDailyFons),
 										})}{" "}
 										·{" "}
 										{t("profile.bonds.routeFonsPer100Xp", {
@@ -512,66 +413,129 @@ export function ProfileBonds({
 
 						{selectedRoute.totalParts.length > 0 && (
 							<ul className={styles.materialList}>
-								{selectedRoute.totalParts.map((totalPart) => {
-									const dailyCount =
-										selectedRoute.dailyParts.find(
-											(dp) => dp.tier.xp === totalPart.tier.xp
-										)?.count ?? 0
-									return (
-										<li
-											key={totalPart.tier.item.id}
-											className={`${styles.material} ${getItemRarityStyle(totalPart.tier.item)}`}>
-											<span className={styles.materialFrame}>
-												{totalPart.tier.item.iconSrc && (
-													<Image
-														src={totalPart.tier.item.iconSrc}
-														alt={totalPart.tier.item.name}
-														width={96}
-														height={96}
-														className={styles.materialIcon}
-													/>
-												)}
+								{selectedRoute.totalParts.map((totalPart) => (
+									<li
+										key={totalPart.tier.item.id}
+										className={`${styles.material} ${getItemRarityStyle(totalPart.tier.item)}`}>
+										<span className={styles.materialFrame}>
+											{totalPart.tier.item.iconSrc && (
+												<Image
+													src={totalPart.tier.item.iconSrc}
+													alt={totalPart.tier.item.name}
+													width={96}
+													height={96}
+													className={styles.materialIcon}
+												/>
+											)}
+										</span>
+										<span className={styles.bondGiftInfo}>
+											<span className={styles.materialName}>
+												{totalPart.tier.item.name}
 											</span>
-											<span className={styles.bondGiftInfo}>
-												<span className={styles.materialName}>
-													{totalPart.tier.item.name}
+											<span className={styles.bondRouteComboMeta}>
+												+{numFormat.format(totalPart.tier.xp)} XP
+											</span>
+										</span>
+										<span className={styles.bondGiftMeta}>
+											<span className={styles.materialAmount}>
+												×{numFormat.format(totalPart.count)}
+											</span>
+											<span className={styles.bondFonsTotal}>
+												<Image
+													src="/materials/currency_fons.webp"
+													alt={t("profile.bonds.fons")}
+													width={18}
+													height={18}
+													className={styles.bondFonsIcon}
+												/>
+												<span>
+													{numFormat.format(
+														totalPart.tier.fonsCost * totalPart.count
+													)}
+												</span>
+											</span>
+										</span>
+									</li>
+								))}
+							</ul>
+						)}
+
+						{selectedRoute.schedule.length > 0 && (
+							<div className={styles.bondSchedule}>
+								<h3 className={styles.bondSubheading}>
+									{t("profile.bonds.scheduleTitle")}
+								</h3>
+								<ol className={styles.bondRewardList}>
+									{selectedRoute.schedule.map((block) => (
+										<li
+											key={block.fromDay}
+											className={styles.bondRewardRow}>
+											<span className={styles.bondScheduleDay}>
+												<span className={styles.bondRewardLevel}>
+													{block.fromDay === block.toDay
+														? t("profile.bonds.scheduleDay", {
+																day: block.fromDay,
+															})
+														: t("profile.bonds.scheduleDayRange", {
+																from: block.fromDay,
+																to: block.toDay,
+															})}
 												</span>
 												<span className={styles.bondRouteComboMeta}>
-													{dailyCount > 0
-														? t("profile.bonds.routePerDay", {
-																count: dailyCount,
-															})
-														: t("profile.bonds.routeFinalDay")}{" "}
-													· +{numFormat.format(totalPart.tier.xp)} XP
+													{t("profile.bonds.routeXpPerDay", {
+														xp: numFormat.format(block.dailyXp),
+													})}
 												</span>
 											</span>
-											<span className={styles.bondGiftMeta}>
-												<span className={styles.materialAmount}>
-													×{numFormat.format(totalPart.count)}
-												</span>
-												<span className={styles.bondFonsTotal}>
-													<Image
-														src="/materials/currency_fons.webp"
-														alt={t("profile.bonds.fons")}
-														width={18}
-														height={18}
-														className={styles.bondFonsIcon}
-													/>
-													<span>
-														{numFormat.format(
-															totalPart.tier.fonsCost * totalPart.count
-														)}
-													</span>
+											<ul className={styles.bondRewardItems}>
+												{block.parts.map(({ tier, count }) => (
+													<li
+														key={tier.item.id}
+														className={`${styles.bondRewardChip} ${getItemRarityStyle(tier.item)}`}>
+														<span className={styles.materialFrame}>
+															{tier.item.iconSrc && (
+																<Image
+																	src={tier.item.iconSrc}
+																	alt=""
+																	width={96}
+																	height={96}
+																	className={styles.materialIcon}
+																/>
+															)}
+														</span>
+														<span className={styles.bondRewardMeta}>
+															<span className={styles.bondRewardName}>
+																{tier.item.name}
+															</span>
+															<span className={styles.materialAmount}>
+																×{numFormat.format(count)}
+															</span>
+														</span>
+													</li>
+												))}
+											</ul>
+											<span className={styles.bondFonsTotal}>
+												<Image
+													src="/materials/currency_fons.webp"
+													alt={t("profile.bonds.fons")}
+													width={18}
+													height={18}
+													className={styles.bondFonsIcon}
+												/>
+												<span>
+													{t("profile.bonds.routeFonsPerDay", {
+														fons: numFormat.format(block.dailyFons),
+													})}
 												</span>
 											</span>
 										</li>
-									)
-								})}
-							</ul>
+									))}
+								</ol>
+							</div>
 						)}
 					</div>
-				</SectionPanel>
-			)}
+				)}
+			</SectionPanel>
 
 			<SectionPanel as="section" title={t("profile.bonds.giftsTitle")}>
 				<div className={`inset-control ${styles.panelBody} ${styles.bondBody}`}>
