@@ -4,9 +4,9 @@ import path from "node:path"
 import Image from "next/image"
 import sharp from "sharp"
 
-import type { Ability, BondGiftItem, Character } from "@/types/character"
+import type { Ability, BondGiftItem, BondRewardItem, Character } from "@/types/character"
 
-import { bondGifts } from "@/data/characters"
+import { bondGifts, bondRewardItems } from "@/data/characters"
 import { placeholderAbilities } from "@/data/characters/placeholder"
 
 import { getCharacterBannerThemeColor } from "@/helpers/bannerStatus"
@@ -108,10 +108,17 @@ export async function CharacterProfile({
 	const awakening = character.isPlaceholder ? undefined : character.awakening
 	const bond = character.isPlaceholder ? undefined : character.bond
 	const bondGiftItems: Record<string, BondGiftItem> = {}
+	const bondRewardItemMap: Record<string, BondRewardItem> = {}
 	if (bond) {
 		for (const entry of bond.gifts) {
 			const item = bondGifts[entry.giftId]
 			if (item) bondGiftItems[entry.giftId] = item
+		}
+		for (const milestone of bond.milestoneRewards ?? []) {
+			for (const reward of milestone.rewards) {
+				const item = bondRewardItems[reward.itemId]
+				if (item) bondRewardItemMap[reward.itemId] = item
+			}
 		}
 	}
 	const universalGifts = Object.values(bondGifts)
@@ -200,6 +207,7 @@ export async function CharacterProfile({
 					characterId={character.id}
 					bond={bond}
 					giftItems={bondGiftItems}
+					rewardItems={bondRewardItemMap}
 					universalGifts={universalGifts}
 				/>
 			),

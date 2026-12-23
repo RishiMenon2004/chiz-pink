@@ -747,7 +747,9 @@
 			"routeSliderLabel": "Target days to reach goal",
 			"scheduleTitle": "Daily Plan",
 			"scheduleDay": "Day {day}",
-			"scheduleDayRange": "Days {from}–{to}"
+			"scheduleDayRange": "Days {from}–{to}",
+			"milestoneRewardsTitle": "Milestone Rewards",
+			"milestoneRewardsProgress": "{reached} / {total} reached"
 		}
 	},
 	"pulls": {

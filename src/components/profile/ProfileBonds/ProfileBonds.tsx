@@ -3,7 +3,7 @@
 import { CSSProperties, useMemo, useState } from "react"
 import Image from "next/image"
 
-import type { BondGiftItem, CharacterBondData } from "@/types/character"
+import type { BondGiftItem, BondRewardItem, CharacterBondData } from "@/types/character"
 
 import { DEFAULT_BOND_LEVEL_THRESHOLDS } from "@/data/characters/bondGifts"
 import { getItemRarityStyle } from "@/data/items/item"
@@ -39,11 +39,13 @@ export function ProfileBonds({
 	characterId,
 	bond,
 	giftItems,
+	rewardItems,
 	universalGifts,
 }: {
 	characterId: string
 	bond: CharacterBondData
 	giftItems: Record<string, BondGiftItem>
+	rewardItems: Record<string, BondRewardItem>
 	universalGifts: BondGiftItem[]
 }) {
 	const t = useT()
@@ -179,6 +181,11 @@ export function ProfileBonds({
 
 	const formatMonths = (days: number) =>
 		days >= 30 ? (days / 30).toFixed(1) : null
+
+	const milestoneRewards = bond.milestoneRewards ?? []
+	const reachedMilestonesCount = milestoneRewards.filter(
+		(m) => currentLevel >= m.level
+	).length
 
 	return (
 		<>
@@ -536,6 +543,86 @@ export function ProfileBonds({
 					</div>
 				)}
 			</SectionPanel>
+
+			{milestoneRewards.length > 0 && (
+				<SectionPanel
+					as="section"
+					title={t("profile.bonds.milestoneRewardsTitle")}
+					action={
+						<span className={styles.levelReadout}>
+							<strong>
+								{t("profile.bonds.milestoneRewardsProgress", {
+									reached: reachedMilestonesCount,
+									total: milestoneRewards.length,
+								})}
+							</strong>
+						</span>
+					}>
+					<div className={`inset-control ${styles.panelBody} ${styles.bondBody}`}>
+						<ol className={styles.bondRewardList}>
+							{milestoneRewards.map((milestone) => {
+								const isReached = currentLevel >= milestone.level
+								const isTarget = milestone.level === targetLevel
+								const isSelectable = milestone.level >= currentLevel
+								return (
+									<li
+										key={milestone.level}
+										className={styles.bondRewardRow}
+										data-reached={isReached}
+										data-target={isTarget}
+										data-selectable={isSelectable}
+										onClick={() => {
+											if (isSelectable) setTargetLevelState(milestone.level)
+										}}>
+										<span className={styles.bondRewardLevel}>
+											{t("profile.bonds.levelLabel", {
+												level: milestone.level,
+											})}
+										</span>
+										<ul className={styles.bondRewardItems}>
+											{milestone.rewards.map((entry) => {
+												const item = rewardItems[entry.itemId]
+												if (!item) return null
+												return (
+													<li
+														key={`${milestone.level}-${entry.itemId}`}
+														className={`${styles.bondRewardChip} ${getItemRarityStyle(item)}`}>
+														<span className={styles.materialFrame}>
+															{item.iconSrc ? (
+																<Image
+																	src={item.iconSrc}
+																	alt={item.name}
+																	width={96}
+																	height={96}
+																	className={styles.materialIcon}
+																/>
+															) : (
+																<span className={styles.bondRewardNoIcon} aria-hidden>
+																	?
+																</span>
+															)}
+														</span>
+														<span className={styles.bondRewardMeta}>
+															<span className={styles.bondRewardName}>
+																{item.name}
+															</span>
+															{entry.count > 1 && (
+																<span className={styles.bondRewardCount}>
+																	×{numFormat.format(entry.count)}
+																</span>
+															)}
+														</span>
+													</li>
+												)
+											})}
+										</ul>
+									</li>
+								)
+							})}
+						</ol>
+					</div>
+				</SectionPanel>
+			)}
 
 			<SectionPanel as="section" title={t("profile.bonds.giftsTitle")}>
 				<div className={`inset-control ${styles.panelBody} ${styles.bondBody}`}>
