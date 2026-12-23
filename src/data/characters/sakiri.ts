@@ -133,4 +133,66 @@ export const sakiri: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [1360, 3427, 4515, 5603, 6691, 7779, 8867, 9955, 11043, 12131, 13219, 14307, 15395, 16483],
+		atk: [78, 152, 191, 230, 269, 308, 347, 386, 425, 464, 503, 542, 581, 620],
+		def: [75, 189, 249, 309, 369, 429, 489, 549, 609, 669, 729, 789, 849, 909],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Diffusive Haze",
+				description: "Extends the immovable effect inflicted by Feast of Gluttony to <dn>6</>s.",
+			},
+			{
+				tier: 2,
+				name: "Dextrous Separation",
+				description: "Deals extra damage with Feast of Gluttony to airborne enemies, scaling with the target's mass and capped at <dn>600%</> of ATK.",
+			},
+			{
+				tier: 3,
+				name: "Adhesive Grip",
+				description: "Increases Devour Whole and Feast of Gluttony damage by <dn>6%</> for <dn>each</> enemy defeated by the Team over the next <dn>15</>s, up to <dn>60%</>. Resets when out of combat.",
+			},
+			{
+				tier: 4,
+				name: "Wishful Reliance",
+				description: "Increases Team ATK (excluding Sakiri) by <dn>30%</> of Sakiri's Base ATK for <dn>20</>s after casting Feast of Gluttony.",
+			},
+			{
+				tier: 5,
+				name: "Sensory Collapse",
+				description: "Fully restores Feast of Gluttony's Ultimate Energy and resets its cooldown immediately when Devour Whole makes the target airborne.",
+			},
+			{
+				tier: 6,
+				name: "Gluttonous Dissolution",
+				description: "Allows Kiroumaru to devour and digest up to <dn>3</> enemies at a time in Eating Mode, with the digestion time for each enemy calculated independently.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Insatiable Appetite",
+				description: "Increases the skill level of Kiroumaru Headbutt, Devour Whole, and Feast of Gluttony by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "Fog Penetration",
+				description: "For each negative effect on the target, Sakiri deals <dn>3%</> increased damage to the target, up to <dn>12%</>.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "Furniture_Ornament_001", xp: 400 },
+			{ giftId: "Flower0002", xp: 200 },
+			{ giftId: "Furniture_draw_002", xp: 200 },
+			{ giftId: "Food_015", xp: 100 },
+			{ giftId: "Food_064", xp: 100 },
+			{ giftId: "Food_093", xp: 100 },
+			{ giftId: "Food_133", xp: 100 },
+		],
+	},
 }

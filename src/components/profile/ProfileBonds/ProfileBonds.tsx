@@ -5,6 +5,7 @@ import Image from "next/image"
 
 import type { BondGiftItem, CharacterBondData } from "@/types/character"
 
+import { DEFAULT_BOND_LEVEL_THRESHOLDS } from "@/data/characters/bondGifts"
 import { getItemRarityStyle } from "@/data/items/item"
 
 import { useCharacterBondsStore } from "@/hooks/useCharacterBondsStore"
@@ -53,10 +54,11 @@ export function ProfileBonds({
 	)
 
 	const { bonds, actions } = useCharacterBondsStore()
-	const maxLevel = bond.levelThresholds.length
+	const levelThresholds = bond.levelThresholds ?? DEFAULT_BOND_LEVEL_THRESHOLDS
+	const maxLevel = levelThresholds.length
 
 	const cumulativeAt = (level: number) =>
-		level <= 0 ? 0 : (bond.levelThresholds[Math.min(level, maxLevel) - 1] ?? 0)
+		level <= 0 ? 0 : (levelThresholds[Math.min(level, maxLevel) - 1] ?? 0)
 
 	const stepXpFor = (level: number) => {
 		if (level >= maxLevel) return 0
@@ -346,9 +348,9 @@ export function ProfileBonds({
 									</tr>
 								</thead>
 								<tbody>
-									{bond.levelThresholds.map((totalXp, index) => {
+									{levelThresholds.map((totalXp, index) => {
 										const level = index + 1
-										const prevTotal = index === 0 ? 0 : bond.levelThresholds[index - 1]
+										const prevTotal = index === 0 ? 0 : levelThresholds[index - 1]
 										const stepXp = totalXp - prevTotal
 										const left = Math.max(0, totalXp - currentTotalXp)
 										const isReached = currentTotalXp >= totalXp

@@ -134,4 +134,66 @@ export const hathor: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [1320, 3326, 4382, 5438, 6494, 7550, 8606, 9662, 10718, 11774, 12830, 13886, 14942, 15998],
+		atk: [81, 158, 199, 239, 279, 320, 361, 401, 441, 482, 523, 563, 603, 644],
+		def: [73, 184, 242, 300, 359, 418, 476, 534, 593, 652, 710, 768, 826, 884],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Elite Courier",
+				description: "Holding the Redirect Skill button for the first time in battle grants <dn>6</> stacks of Express Delivery Power.",
+			},
+			{
+				tier: 2,
+				name: "Thorn Dominion",
+				description: "Grants Hathor Express Delivery Power when Excellent Rating Lock and Five-Star Tracking naturally expire.",
+			},
+			{
+				tier: 3,
+				name: "Lost Wings",
+				description: "Hathor deals <dn>15%</> increased damage to non-Boss targets.",
+			},
+			{
+				tier: 4,
+				name: "Engine Resonance",
+				description: "Increases the Crit Chance of the next Cyclone Strike by <dn>25%</> each time Cyclone Strike is successfully cast while in Emergency Delivery state. This effect is cleared when the current Emergency Delivery state ends.",
+			},
+			{
+				tier: 5,
+				name: "Regular Sandwich",
+				description: "Increases damage against targets by <dn>1%</> for <dn>every</> stack of Express Delivery Power gained. This effect stacks up to <dn>15%</> and is removed upon leaving combat.",
+			},
+			{
+				tier: 6,
+				name: "Daily Life Walkthrough",
+				description: "Increases Crit DMG by <dn>30%</> while in Emergency Delivery state.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Doubled Capacity",
+				description: "Increases the skill level of Rapid Delivery, Aerial Command, and Rider Express by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "Unhindered Passage",
+				description: "Ignores <dn>10%</> of the target's DEF while in Emergency Delivery state.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "Furniture_Ornament_003", xp: 400 },
+			{ giftId: "Flower0001", xp: 200 },
+			{ giftId: "Furniture_draw_002", xp: 200 },
+			{ giftId: "Food_003", xp: 100 },
+			{ giftId: "Food_092", xp: 100 },
+			{ giftId: "Food_094", xp: 100 },
+			{ giftId: "Food_129", xp: 100 },
+		],
+	},
 }

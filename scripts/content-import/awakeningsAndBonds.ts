@@ -2,9 +2,10 @@
 // awakening tiers + resonance bonuses from DataTable/Character/Awaken/ and
 // their bond XP thresholds + preferred gifts from DataTable/LikeabilitySystem/.
 //
-// With --write it regenerates:
-//   src/data/characters/characterAwakenings.ts
-//   src/data/characters/characterBonds.ts
+// With --write it updates each character's `awakening` and `bond` properties in:
+//   src/data/characters/<id>.ts
+// regenerates the shared gift catalog:
+//   src/data/characters/bondGifts.ts
 // and downloads/optimizes missing awakening and gift icons into:
 //   public/characters/awakening/<characterId>_<tier>.webp
 //   public/gifts/<giftId>.webp
@@ -28,6 +29,7 @@ import { optimizeImageBuffer } from "../image-optimize"
 import { siteMarkup, textByRef } from "./abilities"
 import { SITE_IDS } from "./characters"
 import {
+	editFileIfChanged,
 	fromRoot,
 	listAssets,
 	type LocalizedText,
@@ -42,6 +44,7 @@ import {
 	str,
 	TEXT_FILE,
 	textLookup,
+	upsertTopLevelProperty,
 	write,
 	writeGenerated,
 } from "./source"
@@ -316,21 +319,32 @@ export async function importAwakeningsAndBonds() {
 		job.onDone(ok)
 	})
 
-	// ---------- Write generated files ----------
+	// ---------- Write per-character data & shared gift catalog ----------
 
-	const awakenFile = "src/data/characters/characterAwakenings.ts"
-	const awakenBody = `import type { CharacterAwakeningData } from "@/types/character"
+	// Most characters share the exact same bond level thresholds; store the
+	// shared curve once in bondGifts.ts and only write per-character overrides
+	// if a character ever differs.
+	const thresholdCounts = new Map<string, { values: number[]; count: number }>()
+	for (const data of bonds.values()) {
+		const thresholds = [...(data.levelThresholds ?? [])]
+		const key = thresholds.join(",")
+		const entry = thresholdCounts.get(key)
+		if (entry) entry.count++
+		else thresholdCounts.set(key, { values: thresholds, count: 1 })
+	}
+	const defaultThresholds =
+		[...thresholdCounts.values()].sort((a, b) => b.count - a.count)[0]?.values ?? []
+	const defaultThresholdsKey = defaultThresholds.join(",")
 
-export const characterAwakenings: Record<string, CharacterAwakeningData> = {
-${[...awakenings.entries()]
-	.map(([id, data]) => {
+	const formatAwakening = (id: string, data: CharacterAwakeningData) => {
 		const tiers = data.tiers
-			.map(
-				(t) =>
-					`\t\t\t{\n\t\t\t\ttier: ${t.tier},\n\t\t\t\tname: ${str(t.name)},\n\t\t\t\tdescription: ${str(t.description)},${
-						t.iconSrc ? `\n\t\t\t\ticonSrc: ${str(t.iconSrc)},` : ""
-					}\n\t\t\t},`
-			)
+			.map((t) => {
+				const standardIcon = `/characters/awakening/${id}_${t.tier}.webp`
+				const customIcon = t.iconSrc && t.iconSrc !== standardIcon ? t.iconSrc : undefined
+				return `\t\t\t{\n\t\t\t\ttier: ${t.tier},\n\t\t\t\tname: ${str(t.name)},\n\t\t\t\tdescription: ${str(t.description)},${
+					customIcon ? `\n\t\t\t\ticonSrc: ${str(customIcon)},` : ""
+				}\n\t\t\t},`
+			})
 			.join("\n")
 		const resonances = data.resonances
 			.map(
@@ -338,20 +352,51 @@ ${[...awakenings.entries()]
 					`\t\t\t{\n\t\t\t\ttier: ${r.tier},\n\t\t\t\tname: ${str(r.name)},\n\t\t\t\tdescription: ${str(r.description)},\n\t\t\t},`
 			)
 			.join("\n")
-		return `\t${id}: {\n\t\ttiers: [\n${tiers}\n\t\t],\n\t\tresonances: [${
+		return `\tawakening: {\n\t\ttiers: [\n${tiers}\n\t\t],\n\t\tresonances: [${
 			resonances ? `\n${resonances}\n\t\t` : ""
 		}],\n\t},`
-	})
-	.join("\n")}
-}
-`
-	const awakenOutdated = writeGenerated(
-		awakenFile,
-		"Each character's awakening tiers (1-6) and resonance bonuses (3 and 6).",
-		awakenBody
-	)
+	}
 
-	const bondsFile = "src/data/characters/characterBonds.ts"
+	const formatBond = (data: CharacterBondData) => {
+		const thresholds = data.levelThresholds ?? []
+		const customThresholds =
+			thresholds.length > 0 && thresholds.join(",") !== defaultThresholdsKey
+				? `\n\t\tlevelThresholds: [${thresholds.join(", ")}],`
+				: ""
+		const gifts = data.gifts
+			.map(
+				(g) =>
+					`\t\t\t{ giftId: ${str(g.giftId)}, xp: ${g.xp}${g.exclusive ? ", exclusive: true" : ""} },`
+			)
+			.join("\n")
+		return `\tbond: {${customThresholds}\n\t\tgifts: [\n${gifts}\n\t\t],\n\t},`
+	}
+
+	const staleAwakenings: string[] = []
+	for (const [id, data] of awakenings.entries()) {
+		const file = `src/data/characters/${id}.ts`
+		if (
+			editFileIfChanged(file, (text) =>
+				upsertTopLevelProperty(text, "awakening", formatAwakening(id, data), ["levelStats", "abilities"])
+			)
+		) {
+			staleAwakenings.push(file)
+		}
+	}
+
+	const staleBonds: string[] = []
+	for (const [id, data] of bonds.entries()) {
+		const file = `src/data/characters/${id}.ts`
+		if (
+			editFileIfChanged(file, (text) =>
+				upsertTopLevelProperty(text, "bond", formatBond(data), ["awakening", "levelStats", "abilities"])
+			)
+		) {
+			staleBonds.push(file)
+		}
+	}
+
+	const giftsFile = "src/data/characters/bondGifts.ts"
 	const rarityKey = (rarity: EnumRarity) => EnumRarity[rarity]
 	const giftsBlock = [...giftItems.values()]
 		.map(
@@ -363,34 +408,21 @@ ${[...awakenings.entries()]
 				}${g.isUniversal ? "\n\t\tisUniversal: true," : ""}\n\t},`
 		)
 		.join("\n")
-	const charBondsBlock = [...bonds.entries()]
-		.map(([id, data]) => {
-			const gifts = data.gifts
-				.map(
-					(g) =>
-						`\t\t\t{ giftId: ${str(g.giftId)}, xp: ${g.xp}${g.exclusive ? ", exclusive: true" : ""} },`
-				)
-				.join("\n")
-			return `\t${id}: {\n\t\tlevelThresholds: [${data.levelThresholds.join(", ")}],\n\t\tgifts: [\n${gifts}\n\t\t],\n\t},`
-		})
-		.join("\n")
 
-	const bondsBody = `import type { BondGiftItem, CharacterBondData } from "@/types/character"
+	const giftsBody = `import type { BondGiftItem } from "@/types/character"
 
 import { EnumRarity } from "@/data/items/item"
+
+export const DEFAULT_BOND_LEVEL_THRESHOLDS = [${defaultThresholds.join(", ")}] as const
 
 export const bondGifts: Record<string, BondGiftItem> = {
 ${giftsBlock}
 }
-
-export const characterBonds: Record<string, CharacterBondData> = {
-${charBondsBlock}
-}
 `
-	const bondsOutdated = writeGenerated(
-		bondsFile,
-		"Each character's bond level XP thresholds and preferred gift items.",
-		bondsBody
+	const giftsOutdated = writeGenerated(
+		giftsFile,
+		"Shared bond gift item catalog (name, rarity, icon, default XP, and Fons cost).",
+		giftsBody
 	)
 
 	// ---------- Report ----------
@@ -400,9 +432,12 @@ ${charBondsBlock}
 	if (savedIcons.length > 0) printList("Saved icons", savedIcons, (line) => line)
 	if (missingIcons.length > 0) printList("Missing icons", missingIcons, (line) => line)
 	if (write) {
-		if (awakenOutdated) console.log(`Wrote ${awakenFile}`)
-		if (bondsOutdated) console.log(`Wrote ${bondsFile}`)
-	} else if (awakenOutdated || bondsOutdated) {
-		console.log(`Run again with --write to update ${awakenFile} and ${bondsFile}.`)
+		if (staleAwakenings.length > 0) console.log(`Updated awakening in ${staleAwakenings.length} character file(s)`)
+		if (staleBonds.length > 0) console.log(`Updated bond in ${staleBonds.length} character file(s)`)
+		if (giftsOutdated) console.log(`Wrote ${giftsFile}`)
+	} else if (staleAwakenings.length > 0 || staleBonds.length > 0 || giftsOutdated) {
+		console.log(
+			`Run again with --write to update ${staleAwakenings.length} awakening(s), ${staleBonds.length} bond(s), and ${giftsFile}.`
+		)
 	}
 }

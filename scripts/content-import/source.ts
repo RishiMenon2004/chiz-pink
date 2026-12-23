@@ -329,6 +329,89 @@ export function editFile(file: string, edit: (text: string) => string) {
 	writeFileSync(fullPath, original.includes("\r\n") ? edited.replaceAll("\n", "\r\n") : edited)
 }
 
+// Like editFile, but checks whether the edit changes the file and only writes
+// when --write is set. Returns whether the file was stale.
+export function editFileIfChanged(file: string, edit: (text: string) => string): boolean {
+	const fullPath = fromRoot(file)
+	if (!existsSync(fullPath)) return false
+	const original = readFileSync(fullPath, "utf8")
+	const normalized = original.replaceAll("\r\n", "\n")
+	const edited = edit(normalized)
+	const stale = edited !== normalized
+	if (write && stale) {
+		writeFileSync(fullPath, original.includes("\r\n") ? edited.replaceAll("\n", "\r\n") : edited)
+	}
+	return stale
+}
+
+function findTopLevelPropertyRange(text: string, key: string): [number, number] | undefined {
+	const needle = `\n\t${key}:`
+	const match = text.indexOf(needle)
+	if (match === -1) return undefined
+
+	const start = match + 1
+	let i = match + needle.length
+	while (i < text.length && (text[i] === " " || text[i] === "\t")) i++
+
+	if (text[i] === "{" || text[i] === "[") {
+		let depth = 0
+		let quote: string | null = null
+		for (; i < text.length; i++) {
+			const ch = text[i]
+			if (quote) {
+				if (ch === "\\") {
+					i++
+				} else if (ch === quote) {
+					quote = null
+				}
+				continue
+			}
+			if (ch === '"' || ch === "'" || ch === "`") {
+				quote = ch
+			} else if (ch === "{" || ch === "[") {
+				depth++
+			} else if (ch === "}" || ch === "]") {
+				depth--
+				if (depth === 0) {
+					i++
+					if (text[i] === ",") i++
+					return [start, i]
+				}
+			}
+		}
+		throw new Error(`unclosed block for ${key}`)
+	}
+
+	const lineEnd = text.indexOf("\n", i)
+	return [start, lineEnd === -1 ? text.length : lineEnd]
+}
+
+// Replaces a top-level "\t<key>: ..." property in a data object file, or
+// inserts it after the first present key in `afterKeys` (else before the
+// closing "\n}").
+export function upsertTopLevelProperty(
+	text: string,
+	key: string,
+	block: string,
+	afterKeys: readonly string[] = []
+): string {
+	const existing = findTopLevelPropertyRange(text, key)
+	if (existing) {
+		return `${text.slice(0, existing[0])}${block}${text.slice(existing[1])}`
+	}
+
+	for (const afterKey of afterKeys) {
+		const anchor = findTopLevelPropertyRange(text, afterKey)
+		if (anchor) {
+			return `${text.slice(0, anchor[1])}\n${block}${text.slice(anchor[1])}`
+		}
+	}
+
+	const end = text.lastIndexOf("\n}")
+	if (end === -1) throw new Error(`couldn't find closing brace while inserting ${key}`)
+	return `${text.slice(0, end)}\n${block}${text.slice(end)}`
+}
+
 export function printList<T>(title: string, items: T[], line: (item: T) => string) {
 	console.log(`\n${title}: ${items.length}`)
 	for (const item of items) console.log(`  - ${line(item)}`)

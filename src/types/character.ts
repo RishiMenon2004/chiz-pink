@@ -70,7 +70,7 @@ export type CharacterBondGift = {
 }
 
 export type CharacterBondData = {
-	levelThresholds: number[]
+	levelThresholds?: readonly number[]
 	gifts: CharacterBondGift[]
 }
 
@@ -100,6 +100,9 @@ export interface Character extends Item {
 	element: EnumCharacterElement
 	arcType: EnumArcType
 	abilities: CharacterAbilitySet
+	levelStats?: CharacterLevelStats
+	awakening?: CharacterAwakeningData
+	bond?: CharacterBondData
 	ascensionMaterialSet: MaterialSet
 	ascensionBossMaterial: Material
 	talentMaterialSet: MaterialSet

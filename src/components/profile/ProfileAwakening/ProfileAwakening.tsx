@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs"
+import path from "node:path"
+
 import Image from "next/image"
 
 import type { CharacterAwakeningData } from "@/types/character"
@@ -10,10 +13,22 @@ import { SectionPanel } from "@/components/layout/SectionPanel"
 
 import styles from "../profile.module.css"
 
+function resolveAwakeningIcon(
+	characterId: string,
+	tier: number,
+	override?: string
+) {
+	if (override) return override
+	const src = `/characters/awakening/${characterId}_${tier}.webp`
+	return existsSync(path.join(process.cwd(), "public", src)) ? src : null
+}
+
 export async function ProfileAwakening({
+	characterId,
 	awakening,
 	locale,
 }: {
+	characterId: string
 	awakening: CharacterAwakeningData
 	locale: Locale
 }) {
@@ -23,36 +38,43 @@ export async function ProfileAwakening({
 		<>
 			<SectionPanel as="section" title={t("profile.awakening.title")}>
 				<div className={`inset-control ${styles.panelBody}`}>
-					{awakening.tiers.map((tier) => (
-						<article key={tier.tier} className={styles.awakeningItem}>
-							<div className={styles.awakeningIconFrame}>
-								{tier.iconSrc ? (
-									<Image
-										src={tier.iconSrc}
-										alt={tier.name}
-										width={64}
-										height={64}
-										className={styles.awakeningIcon}
-									/>
-								) : (
-									<span className={styles.awakeningFallback}>
-										{tier.tier}
-									</span>
-								)}
-							</div>
-							<div className={styles.awakeningBody}>
-								<header className={styles.abilityHeader}>
-									<span className={styles.abilityKind}>
-										{t("profile.awakening.tier", { tier: tier.tier })}
-									</span>
-									<h3 className={styles.abilityName}>{tier.name}</h3>
-								</header>
-								<p className={styles.descriptionText}>
-									{parseDescription(tier.description, 1)}
-								</p>
-							</div>
-						</article>
-					))}
+					{awakening.tiers.map((tier) => {
+						const iconSrc = resolveAwakeningIcon(
+							characterId,
+							tier.tier,
+							tier.iconSrc
+						)
+						return (
+							<article key={tier.tier} className={styles.awakeningItem}>
+								<div className={styles.awakeningIconFrame}>
+									{iconSrc ? (
+										<Image
+											src={iconSrc}
+											alt={tier.name}
+											width={64}
+											height={64}
+											className={styles.awakeningIcon}
+										/>
+									) : (
+										<span className={styles.awakeningFallback}>
+											{tier.tier}
+										</span>
+									)}
+								</div>
+								<div className={styles.awakeningBody}>
+									<header className={styles.abilityHeader}>
+										<span className={styles.abilityKind}>
+											{t("profile.awakening.tier", { tier: tier.tier })}
+										</span>
+										<h3 className={styles.abilityName}>{tier.name}</h3>
+									</header>
+									<p className={styles.descriptionText}>
+										{parseDescription(tier.description, 1)}
+									</p>
+								</div>
+							</article>
+						)
+					})}
 				</div>
 			</SectionPanel>
 

@@ -179,4 +179,74 @@ export const shinku: Character = {
 			maxLvl: 2,
 		},
 	},
+	levelStats: {
+		hp: [1330, 3352, 4416, 5480, 6544, 7608, 8672, 9736, 10800, 11864, 12928, 13992, 15056, 16120],
+		atk: [80, 156, 196, 236, 276, 316, 356, 396, 436, 476, 516, 556, 596, 636],
+		def: [74, 186, 245, 305, 364, 423, 483, 542, 601, 660, 719, 778, 837, 897],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Rain-Lashed Alley",
+				description: "Shinku's damage ignores <dn>12%</> of the target's DEF.",
+			},
+			{
+				tier: 2,
+				name: "Pre-Dawn Training Grounds",
+				description: "Reduces the target's Cosmos Resistance by <dn>10%</> for <dn>20</>s after the Ultimate hits.",
+			},
+			{
+				tier: 3,
+				name: "Sunset Beach",
+				description: "Keeps Menacing Gaze active after switching characters and allows Shinku to gain Menacing Gaze stacks while off-field.",
+			},
+			{
+				tier: 4,
+				name: "Snowfall Slope",
+				description: "Increases the Menacing Gaze stack cap to <dn>16</> stacks. Enhances the triggered Instant Strike when Menacing Gaze reaches <dn>16</> stacks, granting it the additional effects of the Instant Strike triggered by Parry Attack or Critical Riposte: inflicts Forced Knockback on the target, briefly stuns (not effective against Bosses) them, and deals an additional instance of DMG equal to <dn>20%</> of Instant Strike DMG.",
+			},
+			{
+				tier: 5,
+				name: "Room of Laughter",
+				description: "Increases Shinku's DEF by <dn>50%</> and Resistance to Interruptions by <dn>50%</> during Surging Crimson, and recovers HP equal to <dn>300%</> of her Base ATK after casting Scarlet Descent.",
+			},
+			{
+				tier: 6,
+				name: "Dragon's Treasure",
+				description: "Increases Shinku's damage ratios for Scarlet Descent, Crimson Judgment, and Dragonflame Verdict by <dn>30%</>, and allows Scarlet Descent and Crimson Judgment to pull in targets within range.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Awakened Resolve",
+				description: "Increases the skill level of Basic Attack, Redirect Skill, and Ultimate by <dn>1</>. Increases DMG dealt by an additional <dn>30%</> while in Surging Crimson.",
+			},
+			{
+				tier: 6,
+				name: "Crimson Hero",
+				description: "Increases Shinku's Crit Rate by <dn>10%</> and causes her damage to ignore <dn>15%</> of the target's DEF.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "SpecialGift_1076", xp: 1200, exclusive: true },
+			{ giftId: "Doll_amusementpark_spc004", xp: 400 },
+			{ giftId: "Doll_amusementpark_spc005", xp: 400 },
+			{ giftId: "Doll_amusementpark_spc006", xp: 400 },
+			{ giftId: "Doll_amusementpark_spc007", xp: 400 },
+			{ giftId: "Figure_maskerrider_02_001", xp: 400 },
+			{ giftId: "Figure_miniblack_01_002", xp: 400 },
+			{ giftId: "Furniture_Ornament_002", xp: 400 },
+			{ giftId: "Furniture_Ornament_038", xp: 400 },
+			{ giftId: "Flower0000", xp: 200 },
+			{ giftId: "Furniture_Gacha_eri_002", xp: 200 },
+			{ giftId: "Furniture_Gacha_MiniBlack_002", xp: 200 },
+			{ giftId: "Food_026", xp: 100 },
+			{ giftId: "Furniture_Gacha_eri_004", xp: 100 },
+			{ giftId: "Furniture_Gacha_MiniBlack_005", xp: 100 },
+		],
+	},
 }

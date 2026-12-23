@@ -128,4 +128,65 @@ export const fadia: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [1410, 3553, 4681, 5809, 6937, 8065, 9193, 10321, 11449, 12577, 13705, 14833, 15961, 17089],
+		atk: [75, 146, 184, 222, 259, 296, 334, 372, 409, 446, 484, 522, 559, 596],
+		def: [75, 189, 249, 309, 369, 429, 489, 549, 609, 669, 729, 789, 849, 909],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Apostate",
+				description: "Fadia's damage redirect ratio is increased to <dn>75%</>.",
+			},
+			{
+				tier: 2,
+				name: "Instinct",
+				description: "Increases the damage ratio enemies take through Destructive Experience to <dn>600%</> and raises its damage cap to <dn>25%</> of Fadia's Max HP. Deals immediate damage equal to the difference between the damage already taken and the damage cap when Destructive Experience is removed.",
+			},
+			{
+				tier: 3,
+				name: "Curser of Blessings",
+				description: "Upon entering combat, Fadia increases her base Max HP by <dn>30%</>. After leaving combat, she loses the increased Max HP.",
+			},
+			{
+				tier: 4,
+				name: "Breaker of Taboos",
+				description: "Increases Fadia's healing ratio to <dn>30%</> of Max HP while in Lilith form. Further increases the healing ratio to <dn>60%</> of Max HP when her lost HP is greater than or equal to the <sh>Destructive Threshold</>.",
+			},
+			{
+				tier: 5,
+				name: "Survivor of Death",
+				description: "Increases Fadia's CRIT Rate by <dn>50%</> while in Lilith state.",
+			},
+			{
+				tier: 6,
+				name: "Bringer of Love and Death",
+				description: "Inflicts Destructive Experience on up to <dn>10</> targets within range. Each Destructive Experience's duration and damage cap are calculated individually.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "The Disrespecting Saint",
+				description: "Increases the skill level of Wordless Rejection, Existence, and Agony to Euphoria by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "The Unified Saint",
+				description: "Grants all team members <dn>10%</> ATK while Fadia is on the team.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "Furniture_FlowerPot_005", xp: 400 },
+			{ giftId: "Flower0000", xp: 200 },
+			{ giftId: "Furniture_draw_005", xp: 200 },
+			{ giftId: "Food_011", xp: 100 },
+			{ giftId: "Food_060", xp: 100 },
+			{ giftId: "Food_085", xp: 100 },
+		],
+	},
 }

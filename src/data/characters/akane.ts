@@ -135,4 +135,67 @@ export const akane: Character = {
 			maxLvl: 2,
 		},
 	},
+	levelStats: {
+		hp: [1320, 3326, 4382, 5438, 6494, 7550, 8606, 9662, 10718, 11774, 12830, 13886, 14942, 15998],
+		atk: [80, 156, 196, 236, 276, 316, 356, 396, 436, 476, 516, 556, 596, 636],
+		def: [76, 192, 253, 313, 374, 435, 495, 556, 617, 678, 739, 800, 861, 921],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "After-School Tabs",
+				description: "Restores HP equal to <dn>1000%</> of Akane Rin's Base ATK each time Synced Resonance is cast. Increases her DEF by <dn>50%</> and Resistance to Interruptions by <dn>60%</> for <dn>15</>s.",
+			},
+			{
+				tier: 2,
+				name: "Capo On",
+				description: "Reduces enemies' Lakshana Resistance by <dn>12%</> while affected by Overtone or within Reverb Field.",
+			},
+			{
+				tier: 3,
+				name: "Shade Capsules",
+				description: "Adds a flat <dn>1000%</> to Rhythm Wave's DMG Ratio when it's pressed to inflict Overtone. Increases Reverb Field's radius by <dn>30%</>. Pulls in enemies within range when Reverb Field is deployed by holding down Rhythm Wave.",
+			},
+			{
+				tier: 4,
+				name: "Headphone Static",
+				description: "Increases Akane Rin's Crit DMG by <dn>30%</> for <dn>15</>s after casting Synced Resonance.",
+			},
+			{
+				tier: 5,
+				name: "Rehearsal Click",
+				description: "Increases the DMG Ratio bonus for Basic Attacks relayed by Overtone to <dn>64%</>. Increases the DMG bonus for Basic Attacks relayed by Reverb Field to <dn>90%</>.",
+			},
+			{
+				tier: 6,
+				name: "Front-Row Supernova",
+				description: "Starlit Anthem additionally grants Akane Rin <dn>16%</> DEF ignore.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Diatonic",
+				description: "Increases the skill level of Akane Rin's Basic Attack, Redirect Skill, and Ultimate by <dn>1</>. Fully restores String Energy upon entering battle. Adds a flat <dn>800%</> to Synced Resonance's DMG Ratio. Adds a flat <dn>1000%</> to Sonic Boom's second-instance DMG Ratio.",
+			},
+			{
+				tier: 6,
+				name: "Polyphony",
+				description: "Refunds <dn>10</> String Energy after Synced Resonance is cast. Increases Akane Rin's Crit DMG by <dn>64%</> for <dn>25</>s after she casts Synced Resonance.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "SpecialGift_1057", xp: 1200, exclusive: true },
+			{ giftId: "SpecialGift_CD", xp: 400 },
+			{ giftId: "Flower0004", xp: 200 },
+			{ giftId: "Furniture_draw_002", xp: 200 },
+			{ giftId: "Food_010", xp: 100 },
+			{ giftId: "Food_028", xp: 100 },
+			{ giftId: "Food_041", xp: 100 },
+			{ giftId: "Food_142", xp: 100 },
+		],
+	},
 }

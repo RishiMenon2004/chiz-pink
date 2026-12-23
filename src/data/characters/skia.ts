@@ -128,4 +128,66 @@ export const skia: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [1100, 2772, 3652, 4532, 5412, 6292, 7172, 8052, 8932, 9812, 10692, 11572, 12452, 13332],
+		atk: [70, 137, 172, 207, 242, 277, 312, 347, 382, 417, 452, 487, 522, 557],
+		def: [55, 139, 183, 227, 271, 315, 359, 403, 447, 491, 535, 579, 623, 667],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Process of Elimination",
+				description: "Increses the auto-attack DMG Ratio for Fang Thrust by <dn>60%</>.",
+			},
+			{
+				tier: 2,
+				name: "Law and Order",
+				description: "Increases Skia's Crit Chance by <dn>10%</> and Resistance to Interruptions by <dn>50%</> for <dn>15</>s after casting Shadow Hound Chase.",
+			},
+			{
+				tier: 3,
+				name: "Solution",
+				description: "Skia's damage to targets locked by Fang Thrust is increased by <dn>4%</>.\nIf only one target is locked onto by Fang Thrust on the field, Skia's damage to it is further increased by <dn>4%</>.",
+			},
+			{
+				tier: 4,
+				name: "Resolution",
+				description: "Extends the duration of Tailed to <dn>12</>s. Increases Attachment DMG by <dn>2%</> per second a target is attached, up to <dn>40%</>.",
+			},
+			{
+				tier: 5,
+				name: "Social Contract",
+				description: "Increases the target's mass by <dn>50</> and reduces its Movement Speed by <dn>20%</> for each Fang Thrust locked onto it.",
+			},
+			{
+				tier: 6,
+				name: "Unbothered Appearance",
+				description: "Increases the Extra DMG Ratio of Fang Thrust by <dn>20%</> while in Shadow Hound Gnaw mode when touching an enemy locked onto by Fang Thrust.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Cubical Survival Manual",
+				description: "Increases the skill level of Arresting Art, Shadow Hound Chase, and The Pack by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "Employee of the Month",
+				description: "Reduces the locked-on target's Lakshana Resistance by <dn>2%</> per Fang Thrust, up to <dn>6%</>.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "Furniture_Light_007", xp: 400 },
+			{ giftId: "SmallPoster002", xp: 200 },
+			{ giftId: "SmallPoster005", xp: 200 },
+			{ giftId: "SmallPoster006", xp: 200 },
+			{ giftId: "Food_018", xp: 100 },
+			{ giftId: "Food_045", xp: 100 },
+			{ giftId: "Food_062", xp: 100 },
+		],
+	},
 }

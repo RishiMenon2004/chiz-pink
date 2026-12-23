@@ -148,4 +148,69 @@ export const baicang: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [1370, 3452, 4548, 5644, 6740, 7836, 8932, 10028, 11124, 12220, 13316, 14412, 15508, 16604],
+		atk: [81, 158, 199, 239, 279, 320, 361, 401, 441, 482, 523, 563, 603, 644],
+		def: [66, 166, 219, 272, 325, 378, 430, 483, 536, 589, 642, 694, 747, 800],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Yo, Captain!",
+				description: "Increases Baicang's next Skill's damage by <dn>30%</> when Silence triggers during Judgment of Autumn. Effect stacks. Reduces Baicang's Skill cooldown by <dn>4</>s when Objurgate triggers. Effect stacks (applies to the next use if no Skill is on cooldown).",
+			},
+			{
+				tier: 2,
+				name: "Soul Caller",
+				description: "Like those mountain ranges, layer upon layer. Every <dn>1</> Power Word generated increases Baicang's ATK by <dn>6%</>, up to <dn>4</> stacks. Each stack lasts <dn>10</>s.",
+			},
+			{
+				tier: 3,
+				name: "Curses Spoken Into Being",
+				description: "Increases Power Word generation limit to <dn>4</>.",
+			},
+			{
+				tier: 4,
+				name: "Or Perhaps Blessings",
+				description: "Restores an additional <dn>5%</> of Max HP when any <dn>1</> Power Word triggers during Judgment of Autumn.",
+			},
+			{
+				tier: 5,
+				name: "In Honor of Moonlight",
+				description: "It's not over yet. Increases the duration of Judgment of Autumn to <dn>16</>s.",
+			},
+			{
+				tier: 6,
+				name: "White Aspect",
+				description: "Increases Baicang's CRIT Rate by <dn>30%</> during Judgment of Autumn.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Earth Sequence",
+				description: "Increases the skill level of Walk the Talk, Generous Guidance, and Judgment of Autumn by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "Remained",
+				description: "Captain, sometimes. Grants all allies within the domain <dn>20%</> ATK and the Execution effect during Judgment of Autumn.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "Figure_miniblack_01_001", xp: 400 },
+			{ giftId: "Figure_miniblack_01_002", xp: 400 },
+			{ giftId: "Furniture_Gacha_MiniBlack_001", xp: 400 },
+			{ giftId: "Flower0004", xp: 200 },
+			{ giftId: "Furniture_draw_004", xp: 200 },
+			{ giftId: "Furniture_Gacha_MiniBlack_002", xp: 200 },
+			{ giftId: "Food_025", xp: 100 },
+			{ giftId: "Food_083", xp: 100 },
+			{ giftId: "Food_093", xp: 100 },
+			{ giftId: "Food_138", xp: 100 },
+		],
+	},
 }

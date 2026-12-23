@@ -132,4 +132,55 @@ export const hotori: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [1330, 3352, 4416, 5480, 6544, 7608, 8672, 9736, 10800, 11864, 12928, 13992, 15056, 16120],
+		atk: [82, 160, 201, 242, 283, 324, 365, 406, 447, 488, 529, 570, 611, 652],
+		def: [70, 176, 232, 288, 344, 400, 456, 512, 568, 624, 680, 736, 792, 848],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Flourish",
+				description: "Increases Hotori's damage during Time Stop by <dn>12%</> for each recorded Support Skill or Redirect Skill.",
+			},
+			{
+				tier: 2,
+				name: "Distant Memories",
+				description: "Increases Hotori's damage by <dn>20%</> during Time Stop.",
+			},
+			{
+				tier: 3,
+				name: "Momentary Gaze",
+				description: "Recovers the energy spent on Present Replay after using it and completing the recording. Triggers at most once every <dn>60</>s. Interrupts energy restoration if energy is spent during the recovery process.",
+			},
+			{
+				tier: 4,
+				name: "Scattered Relics",
+				description: "Grants an additional <dn>10</> energy to the Non-Closed Timepiece for every <dn>1</> target defeated by the Team while the pointer is not rewinding, up to <dn>3</> times. Resets the count when casting World's Tide.",
+			},
+			{
+				tier: 5,
+				name: "All-Seeing",
+				description: "When Hotori is deployed, if there is only <dn>1</> enemy on the field, the entire team's damage against that target is increased by <dn>15%</>. This effect is lost when Hotori is down.",
+			},
+			{
+				tier: 6,
+				name: "Time Takes Away",
+				description: "Hotori ignores <dn>30%</> of the target's DEF during Time Stop.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Eternity Shattered",
+				description: "Increases the skill level of Misty Moon Style, Present Replay, and World's Tide by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "The Ultimate Treasure of Clear Understanding",
+				description: "Grants all team members <dn>30%</> ATK while Hotori is on the team and alive.",
+			},
+		],
+	},
 }

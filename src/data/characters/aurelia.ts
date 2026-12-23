@@ -128,4 +128,68 @@ export const aurelia: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [980, 2470, 3254, 4038, 4822, 5606, 6390, 7174, 7958, 8742, 9526, 10310, 11094, 11878],
+		atk: [76, 148, 186, 224, 262, 300, 338, 376, 414, 452, 490, 528, 566, 604],
+		def: [60, 151, 199, 247, 295, 343, 391, 439, 487, 535, 583, 631, 679, 727],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Futuristic Prelude",
+				description: "Increases Crit Rate by <dn>15%</> while in the Cadenza state.",
+			},
+			{
+				tier: 2,
+				name: "Unique Melody",
+				description: "Enters the Cadenza state for <dn>5</>s after a successful Critical Dodge or casting Dissonance. Extends the duration by <dn>5</>s if the state's already active. The Cadenza state lasts for up to <dn>12</>s.",
+			},
+			{
+				tier: 3,
+				name: "Trio Rest",
+				description: "Increases Canon Chorus DMG by <dn>20%</> while in the Cadenza state.",
+			},
+			{
+				tier: 4,
+				name: "Staff Gap",
+				description: "Increases Aurelia's DEF by <dn>20%</> when casting Staccato.",
+			},
+			{
+				tier: 5,
+				name: "Simple Melody",
+				description: "Increases Canon Chorus's Crit Rate by <dn>15%</>.",
+			},
+			{
+				tier: 6,
+				name: "Bygone Fugue",
+				description: "Increases the maximum stacks of Crescendo to <dn>20</>. Grants <dn>10</> Crescendo stacks after casting Cadenza Aria.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Universal Harmony",
+				description: "Increases the skill levels of Cappella, Cadenza Aria, and Canon Chorus by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "Shared Melody",
+				description: "Increases all allies' <el>Psyche DMG</> by <dn>8%</> for <dn>15</>s when entering the Cadenza state or when its duration is extended. Resets the duration when reapplied.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "Furniture_draw_006", xp: 400 },
+			{ giftId: "Furniture_Light_002", xp: 400 },
+			{ giftId: "BigPoster004", xp: 200 },
+			{ giftId: "Flower0002", xp: 200 },
+			{ giftId: "Flower0009", xp: 200 },
+			{ giftId: "Food_009", xp: 100 },
+			{ giftId: "Food_078", xp: 100 },
+			{ giftId: "Food_103", xp: 100 },
+			{ giftId: "Food_137", xp: 100 },
+		],
+	},
 }

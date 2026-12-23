@@ -157,4 +157,67 @@ export const zankou: Character = {
 			maxLvl: 2,
 		},
 	},
+	levelStats: {
+		hp: [1280, 3226, 4250, 5274, 6298, 7322, 8346, 9370, 10394, 11418, 12442, 13466, 14490, 15514],
+		atk: [83, 162, 204, 245, 286, 328, 370, 411, 452, 494, 536, 577, 618, 660],
+		def: [75, 189, 249, 309, 369, 429, 489, 549, 609, 669, 729, 789, 849, 909],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Eyes of Abyss",
+				description: "Allows Wildfire, Flickering Shadow, Voidstep, enhanced Sanguine Dash, and enhanced Soulcross to spread DoT effects upon Awakening. Grants Zankou Hunt and Delusion at all times. Keeps both buffs active without delayed removal and prevents them from being removed when Zankou leaves the field or switches forms. Removes them only when Zankou is defeated.\nThe DMG bonus granted to Zankou by Hunt increases to <dn>40%</>. The DoT Crit DMG bonus granted to the whole team by Delusion increases to <dn>50%</>.",
+			},
+			{
+				tier: 2,
+				name: "Abyssal Kiss",
+				description: "Builds up Kindling whenever Zankou participates in a Cycle that triggers Scorch or Hexed, increasing the Final DMG dealt by the next Inferno Flamenco by <dn>150%</>. Allows Kindling to accumulate even before Inferno Flamenco becomes available, up to <dn>1</> stack.",
+			},
+			{
+				tier: 3,
+				name: "Kiss in a Nightmare",
+				description: "Hunt increases Zankou's Resistance to Interruptions by an additional <dn>50%</>. Delusion restores HP equal to <dn>4%</> of her Max HP per second.",
+			},
+			{
+				tier: 4,
+				name: "Nightmare Bloom",
+				description: "Activates Bloodfeast Reverie immediately when Inferno Flamenco becomes available.\nApplies the DMG Bonus from Kindling to Bloodfeast Reverie, which shares the same Kindling stacks with Inferno Flamenco.",
+			},
+			{
+				tier: 5,
+				name: "Bloom in Blood",
+				description: "Guarantees that the first Breakable target hit by enhanced Sanguine Dash enters the Broken state. Triggers only <dn>once</> per target per battle and does not affect bosses in Character Balance Mode.\nIncreases all allies' Break DMG by <dn>300%</> while Zankou is on the team.",
+			},
+			{
+				tier: 6,
+				name: "Blood Stained Eyes",
+				description: "Increases the DMG dealt by the <dn>final</> hit of <sh>Oblivion</> to a single target by <dn>12%</> for each DoT stack on that target, up to <dn>240%</>. Calculates the DMG Bonus separately for each target when multiple targets are hit, based on the total number of DoT stacks on each target.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Scarlet Feast",
+				description: "Increases the skill levels of Wildfire, Nightmare Waltz, Sanguine Dash, Soulcross, Inferno Flamenco, and Bloodfeast Reverie by <dn>1</>. Increases the DMG Ratios of Bloodfeast Reverie and Inferno Flamenco by <dn>20%</>.",
+			},
+			{
+				tier: 6,
+				name: "Venom Flame",
+				description: "Increases Zankou's ATK by <dn>40%</> for <dn>20</>s after she deals damage. This effect does not stack. Resets the duration when triggered again.\nGrants an enhanced effect for <dn>60</>s when a target afflicted with Scorch is defeated. Maxes out the target's Scorch stacks whenever Zankou inflicts DoTs on them during the enhancement. Refreshes the enhancement's duration whenever another target afflicted with Scorch is defeated.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "SpecialGift_1036", xp: 1200, exclusive: true },
+			{ giftId: "Furniture_Ornament_026", xp: 400 },
+			{ giftId: "Flower0001", xp: 200 },
+			{ giftId: "Flower0007", xp: 200 },
+			{ giftId: "Flower0008", xp: 200 },
+			{ giftId: "Food_034", xp: 100 },
+			{ giftId: "Food_060", xp: 100 },
+			{ giftId: "Food_094", xp: 100 },
+		],
+	},
 }

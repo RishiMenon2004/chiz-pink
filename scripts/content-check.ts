@@ -18,7 +18,6 @@ import { BTRTimeline, Events, patchTimings } from "@/data/activities/events"
 import { arcLevelStats } from "@/data/arcs/arcLevelStats"
 import { getAllArcsList } from "@/data/arcs/arcList"
 import { EnumCharacterElement } from "@/data/characters/character"
-import { characterLevelStats } from "@/data/characters/characterLevelStats"
 import { getAllCharactersList } from "@/data/characters/characterList"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -189,7 +188,7 @@ section(
 section(
 	unfinished,
 	"Characters without level stats (run npm run content:import -- --write)",
-	characters.filter((c) => !c.isPlaceholder && !characterLevelStats[c.id]).map(label)
+	characters.filter((c) => !c.isPlaceholder && !c.levelStats).map(label)
 )
 section(
 	unfinished,

@@ -123,4 +123,69 @@ export const edgar: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [1350, 3402, 4482, 5562, 6642, 7722, 8802, 9882, 10962, 12042, 13122, 14202, 15282, 16362],
+		atk: [53, 103, 130, 157, 183, 209, 236, 263, 289, 315, 342, 369, 395, 421],
+		def: [68, 171, 225, 280, 335, 389, 443, 498, 553, 607, 661, 715, 769, 824],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Anomaly-Loving Observer",
+				description: "Grants Edgar <dn>1</> Key of Truth whenever any teammate casts a Support Skill.",
+			},
+			{
+				tier: 2,
+				name: "Intern Anomaly Hunter",
+				description: "Caps the max cooldown extension from Wild Current at <dn>3</>s.",
+			},
+			{
+				tier: 3,
+				name: "One of the Eibon Detectives",
+				description: "Increases Wild Current's healing effectiveness for allies with current HP below <dn>30%</> by <dn>15%</>.",
+			},
+			{
+				tier: 4,
+				name: "Skilled Strategist",
+				description: "Wild Current DMG +<dn>50%</>",
+			},
+			{
+				tier: 5,
+				name: "Guardian of the Antique Shop's Light",
+				description: "Edgar's Max HP +<dn>20%</>",
+			},
+			{
+				tier: 6,
+				name: "Visitor from Planet Curiosity",
+				description: "Grants <dn>15%</> DEF to all allies in the range of Finnegan's Wake.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Pursuit of Knowledge",
+				description: "Increases the skill level of Wild Current, Finnegan's Wake, and Weight of Knowledge by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "Keen Insight",
+				description: "Edgar's thoughts are stirred by his allies' safety. Converts <dn>3%</> of any teammate's Max HP lost into <dn>1</> Charge for Finnegan's Vigil, up to <dn>20</> Charges. Resets after casting Finnegan's Vigil.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "Doll_amusementpark_spc004", xp: 400 },
+			{ giftId: "Furniture_draw_001", xp: 400 },
+			{ giftId: "SpecialGift_CD", xp: 400 },
+			{ giftId: "Flower0002", xp: 200 },
+			{ giftId: "SmallPoster001", xp: 200 },
+			{ giftId: "SmallPoster003", xp: 200 },
+			{ giftId: "SmallPoster004", xp: 200 },
+			{ giftId: "Food_032", xp: 100 },
+			{ giftId: "Food_044", xp: 100 },
+			{ giftId: "Food_078", xp: 100 },
+		],
+	},
 }

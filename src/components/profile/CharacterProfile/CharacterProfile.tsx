@@ -6,12 +6,7 @@ import sharp from "sharp"
 
 import type { Ability, BondGiftItem, Character } from "@/types/character"
 
-import {
-	bondGifts,
-	characterAwakenings,
-	characterBonds,
-	characterLevelStats,
-} from "@/data/characters"
+import { bondGifts } from "@/data/characters"
 import { placeholderAbilities } from "@/data/characters/placeholder"
 
 import { getCharacterBannerThemeColor } from "@/helpers/bannerStatus"
@@ -103,19 +98,15 @@ export async function CharacterProfile({
 
 	// Base stats follow the Materials slider's level; characters the game
 	// data doesn't cover yet show none.
-	const stats = character.isPlaceholder ? undefined : characterLevelStats[character.id]
+	const stats = character.isPlaceholder ? undefined : character.levelStats
 	const levelStats = stats && [
 		{ label: t("profile.stats.hp"), values: stats.hp.map(statFormat.format) },
 		{ label: t("profile.stats.atk"), values: stats.atk.map(statFormat.format) },
 		{ label: t("profile.stats.def"), values: stats.def.map(statFormat.format) },
 	]
 
-	const awakening = character.isPlaceholder
-		? undefined
-		: characterAwakenings[character.id]
-	const bond = character.isPlaceholder
-		? undefined
-		: characterBonds[character.id]
+	const awakening = character.isPlaceholder ? undefined : character.awakening
+	const bond = character.isPlaceholder ? undefined : character.bond
 	const bondGiftItems: Record<string, BondGiftItem> = {}
 	if (bond) {
 		for (const entry of bond.gifts) {
@@ -191,7 +182,13 @@ export async function CharacterProfile({
 		tabs.push({
 			id: "awakening",
 			label: t("profile.tabs.awakening"),
-			content: <ProfileAwakening awakening={awakening} locale={locale} />,
+			content: (
+				<ProfileAwakening
+					characterId={character.id}
+					awakening={awakening}
+					locale={locale}
+				/>
+			),
 		})
 	}
 	if (bond) {

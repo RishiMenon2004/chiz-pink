@@ -1,6 +1,6 @@
 // Characters: reads each playable character's stats, element, arc type,
 // materials and abilities from the character tables, compares them with the
-// character files, and regenerates characterLevelStats.ts.
+// character files, and updates each character file's levelStats property.
 //
 // With --write it fills placeholder characters (abilities, materials,
 // rarity, element, arc type) and drops their placeholder flag; their
@@ -30,6 +30,7 @@ import {
 	ARC_TYPES,
 	differenceList,
 	editFile,
+	editFileIfChanged,
 	exportNameOf,
 	fits,
 	fromRoot,
@@ -48,8 +49,8 @@ import {
 	TEXT_FILE,
 	textLookup,
 	updateIds,
+	upsertTopLevelProperty,
 	write,
-	writeGenerated,
 } from "./source"
 
 type CharacterRow = {
@@ -252,13 +253,11 @@ export async function importCharacters() {
 	const unwritten: string[] = []
 	const characterFile = (id: string) => `src/data/characters/${id}.ts`
 
-	// The abilities are the last property of every character file.
-	const replaceAbilities = (text: string, abilities: ImportedAbilities) => {
-		const start = text.indexOf("\n\tabilities:")
-		const end = text.lastIndexOf("\n}")
-		if (start === -1 || end < start) throw new Error("couldn't find the abilities")
-		return `${text.slice(0, start + 1)}${abilitiesBlock(abilities)}${text.slice(end)}`
-	}
+	const replaceAbilities = (text: string, abilities: ImportedAbilities) =>
+		upsertTopLevelProperty(text, "abilities", abilitiesBlock(abilities))
+
+	const levelStatsBlock = (stats: ImportedCharacter["levelStats"]) =>
+		`\tlevelStats: {\n\t\thp: [${stats.hp.join(", ")}],\n\t\tatk: [${stats.atk.join(", ")}],\n\t\tdef: [${stats.def.join(", ")}],\n\t},`
 
 	const edit = (character: Character, what: string, change: (text: string) => string) => {
 		const file = characterFile(character.id)
@@ -308,24 +307,14 @@ export async function importCharacters() {
 		}
 	}
 
-	const statsFile = "src/data/characters/characterLevelStats.ts"
-	const statsOutdated = writeGenerated(
-		statsFile,
-		"Each character's base HP, ATK and DEF at every level step the planner\noffers (1, 20, 20+, 30, ... 80), in EnumItemLvls order.",
-		`import type { CharacterLevelStats } from "@/types/character"
-
-export const characterLevelStats: Record<string, CharacterLevelStats> = {
-${[...levelStats]
-	.sort(([a], [b]) => a.localeCompare(b))
-	.map(
-		([id, stats]) =>
-			`\t${id}: {\n\t\thp: [${stats.hp.join(", ")}],\n\t\tatk: [${stats.atk.join(", ")}],\n\t\tdef: [${stats.def.join(", ")}],\n\t},`
-	)
-	.join("\n")}
-}
-`
-	)
-	if (write && statsOutdated) written.push(`${statsFile} (${levelStats.size} characters)`)
+	const staleStats: string[] = []
+	for (const [id, stats] of [...levelStats].sort(([a], [b]) => a.localeCompare(b))) {
+		const file = characterFile(id)
+		if (editFileIfChanged(file, (text) => upsertTopLevelProperty(text, "levelStats", levelStatsBlock(stats), ["abilities"]))) {
+			staleStats.push(file)
+		}
+	}
+	if (write && staleStats.length > 0) written.push(`levelStats in ${staleStats.length} character file(s)`)
 
 	// ---------- Report ----------
 
@@ -346,7 +335,7 @@ ${[...levelStats]
 
 	if (written.length > 0) printList("Wrote", written, (line) => line)
 	if (unwritten.length > 0) printList("Couldn't write", unwritten, (line) => line)
-	if (!write && (placeholders.length > 0 || statsOutdated)) {
-		console.log(`\nRun again with --write to fill placeholders and update ${statsFile}.`)
+	if (!write && (placeholders.length > 0 || staleStats.length > 0)) {
+		console.log(`\nRun again with --write to fill placeholders and update levelStats (${staleStats.length} file(s)).`)
 	}
 }

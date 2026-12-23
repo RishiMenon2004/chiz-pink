@@ -151,4 +151,68 @@ export const exe: Character = {
 			maxLvl: 2,
 		},
 	},
+	levelStats: {
+		hp: [1260, 3175, 4183, 5191, 6199, 7207, 8215, 9223, 10231, 11239, 12247, 13255, 14263, 15271],
+		atk: [85, 166, 209, 251, 293, 336, 379, 421, 463, 506, 549, 591, 633, 676],
+		def: [73, 184, 242, 300, 359, 418, 476, 534, 593, 652, 710, 768, 826, 884],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "print Hello, My World!",
+				description: "Increases Exe's <el>Chaos DMG</> by X% while his Rating is SS or higher.",
+			},
+			{
+				tier: 2,
+				name: "define X/Y",
+				description: "Increases Exe's ATK by <dn>10%</>/<dn>12%</>/<dn>15%</>/<dn>20%</>/<dn>30%</> at Rating B/A/S/SS/SSS, respectively.",
+			},
+			{
+				tier: 3,
+				name: "for Playing Together Forever",
+				description: "Causes Data Exfiltration to pull in enemies within range and reduce their Chaos Resistance by X% for Xs.",
+			},
+			{
+				tier: 4,
+				name: "kill Process",
+				description: "Increases DMG dealt by summons on the field by X%. Digital Echoes gain an additional X% DMG Bonus.",
+			},
+			{
+				tier: 5,
+				name: "null Pointer",
+				description: "Causes Digital Echoes to release a shockwave when they vanish while Shader Compile from Exe's Ultimate is active. Each shockwave deals additional DMG equal to X% of ATK to targets in range.",
+			},
+			{
+				tier: 6,
+				name: "log Bone-Animating Code",
+				description: "Restores HP equal to X% of ATK per Rating point gained when gaining Frames.\nGrants additional Rating equal to X times the Rating gained from spending Frames.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "save A Future We Never Imagined",
+				description: "Increases the skill levels of Basic Attack, Redirect Skill, and Ultimate by <dn>1</>. Increases Charge Efficiency by X%.\nPrevents Rating from decreasing for the rest of the battle.",
+			},
+			{
+				tier: 6,
+				name: "load The Unprovable Treasure",
+				description: "Increases Rating gain by X% and unlocks Ω Rating. Modifies Awaken: define X/Y to grant Exe an additional <dn>50%</> ATK during Ω Rating.\nAllows Network Penetration to execute Boss targets below <dn>10%</> HP while Shader Compile from Exe's Ultimate is active.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "SpecialGift_1074", xp: 1200, exclusive: true },
+			{ giftId: "Furniture_Light_005", xp: 400 },
+			{ giftId: "Furniture_Ornament_020", xp: 400 },
+			{ giftId: "Furniture_Ornament_021", xp: 400 },
+			{ giftId: "Food_003", xp: 100 },
+			{ giftId: "Food_055", xp: 100 },
+			{ giftId: "Food_058", xp: 100 },
+			{ giftId: "Food_094", xp: 100 },
+			{ giftId: "Food_098", xp: 100 },
+		],
+	},
 }

@@ -99,4 +99,9 @@ export const ellie: Character = {
 		lifeSkill1: placeholderAbilities.lifeSkill1,
 		lifeSkill2: placeholderAbilities.lifeSkill2,
 	},
+	levelStats: {
+		hp: [1430, 3604, 4748, 5892, 7036, 8180, 9324, 10468, 11612, 12756, 13900, 15044, 16188, 17332],
+		atk: [74, 144, 181, 218, 255, 292, 329, 366, 403, 440, 477, 514, 551, 588],
+		def: [75, 189, 249, 309, 369, 429, 489, 549, 609, 669, 729, 789, 849, 909],
+	},
 }

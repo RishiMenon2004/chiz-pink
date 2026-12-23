@@ -133,4 +133,71 @@ export const nanally: Character = {
 			maxLvl: 5,
 		},
 	},
+	levelStats: {
+		hp: [1320, 3326, 4382, 5438, 6494, 7550, 8606, 9662, 10718, 11774, 12830, 13886, 14942, 15998],
+		atk: [80, 156, 196, 236, 276, 316, 356, 396, 436, 476, 516, 556, 596, 636],
+		def: [75, 189, 249, 309, 369, 429, 489, 549, 609, 669, 729, 789, 849, 909],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Gang Formation",
+				description: "Grants Nanally <dn>2.5</> Ultimate Energy for <dn>each</> <sh>follow-up attack</> she performs. Triggers at most <dn>once</> every <dn>1</>s.",
+			},
+			{
+				tier: 2,
+				name: "Second Member",
+				description: "Underboss lasts <dn>3</>s longer.",
+			},
+			{
+				tier: 3,
+				name: "Call Me the Boss",
+				description: "Applies <dn>1</> <sh>follow-up attack</> to a single enemy, dealing <el>Anima DMG</> of <dn>{0}%</> ATK whenever Nanally deals damage to an enemy while she's in Ichi-daime's Authority state. DMG Ratio scales with Basic Attack skill level, reaching <dn>107.9%</> at Lvl <dn>11</>. Triggers <dn>once</> per second.",
+			},
+			{
+				tier: 4,
+				name: "Not a Troublemaker",
+				description: "Increases Underboss's damage by <dn>100%</>.",
+			},
+			{
+				tier: 5,
+				name: "Followers Everywhere",
+				description: "Increases Nanally's ATK by <dn>2%</> for <dn>each</> <sh>follow-up attack</> she performs, up to <dn>20%</>. Disappears when Nanally leaves the battlefield or exits combat.",
+			},
+			{
+				tier: 6,
+				name: "Because We're Family",
+				description: "Extends the duration of Ichi-daime's Authority state to <dn>15</>s, and further extends it to <dn>20</>s when out of combat.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Colucci Secrets - Part 1",
+				description: "Increases the skill level of Colucci Secret Skill, Colucci Howling Technique, and Colucci Ultimate Technique by <dn>1</>.",
+			},
+			{
+				tier: 6,
+				name: "Colucci Secrets - Part 2",
+				description: "Increases damage dealt by <dn>15%</>.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "SpecialGift_1010", xp: 1200, exclusive: true },
+			{ giftId: "Figure_maskerrider_01_001", xp: 400 },
+			{ giftId: "Figure_maskerrider_01_002", xp: 400 },
+			{ giftId: "Furniture_Gacha_Blue_001", xp: 400 },
+			{ giftId: "BigPoster001", xp: 200 },
+			{ giftId: "BigPoster003", xp: 200 },
+			{ giftId: "Flower0007", xp: 200 },
+			{ giftId: "Furniture_Gacha_Blue_002", xp: 200 },
+			{ giftId: "Food_006", xp: 100 },
+			{ giftId: "Food_012", xp: 100 },
+			{ giftId: "Food_084", xp: 100 },
+			{ giftId: "Food_136", xp: 100 },
+		],
+	},
 }

@@ -138,4 +138,67 @@ export const chiz: Character = {
 			maxLvl: 1,
 		},
 	},
+	levelStats: {
+		hp: [1280, 3226, 4250, 5274, 6298, 7322, 8346, 9370, 10394, 11418, 12442, 13466, 14490, 15514],
+		atk: [83, 162, 204, 245, 286, 328, 370, 411, 452, 494, 536, 577, 618, 660],
+		def: [75, 189, 249, 309, 369, 429, 489, 549, 609, 669, 729, 789, 849, 909],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Sun, Sun… speak to me!",
+				description: "Increases the storage capacity of Grain and Grain Loan by <dn>10%</>.",
+			},
+			{
+				tier: 2,
+				name: "Fireworks in Silence",
+				description: "Grants <dn>10%</> of current Grain as interest per second while Chiz is in the Surplus state.",
+			},
+			{
+				tier: 3,
+				name: "If There Were No Rainy Days",
+				description: "Increases the chance of a Grain Price increase by <dn>50%</>.",
+			},
+			{
+				tier: 4,
+				name: "To Riceball, Bandage, Fons",
+				description: "Increases Grain acquisition efficiency by <dn>20%</>.",
+			},
+			{
+				tier: 5,
+				name: "Blank Diary Pages",
+				description: "Grants Chiz Grain equal to <dn>100%</> of the Grain storage limit upon entering combat.",
+			},
+			{
+				tier: 6,
+				name: "Thirty-Three Days",
+				description: "Increases the Bonus <el>Cosmos DMG</> of Grain by <dn>15%</>.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "Friends and Family",
+				description: "Increases Grain acquisition efficiency by an extra <dn>50%</> while in the Debt state.",
+			},
+			{
+				tier: 6,
+				name: "Homecoming",
+				description: "Reduces the target's Cosmos Resistance by <dn>10%</> upon Chiz dealing damage.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "Furniture_Ornament_001", xp: 400 },
+			{ giftId: "Flower0003", xp: 200 },
+			{ giftId: "Flower0006", xp: 200 },
+			{ giftId: "Flower0009", xp: 200 },
+			{ giftId: "Food_027", xp: 100 },
+			{ giftId: "Food_051", xp: 100 },
+			{ giftId: "Food_063", xp: 100 },
+			{ giftId: "Food_130", xp: 100 },
+		],
+	},
 }

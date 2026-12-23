@@ -163,4 +163,68 @@ export const lacrimosa: Character = {
 			maxLvl: 2,
 		},
 	},
+	levelStats: {
+		hp: [1320, 3326, 4382, 5438, 6494, 7550, 8606, 9662, 10718, 11774, 12830, 13886, 14942, 15998],
+		atk: [80, 156, 196, 236, 276, 316, 356, 396, 436, 476, 516, 556, 596, 636],
+		def: [75, 189, 249, 309, 369, 429, 489, 549, 609, 669, 729, 789, 849, 909],
+	},
+	awakening: {
+		tiers: [
+			{
+				tier: 1,
+				name: "Clock Out Clemency",
+				description: "Increases the DMG Ratio of Nightmare to <dn>{0}%</> at the current skill level.",
+			},
+			{
+				tier: 2,
+				name: "Rise and Shine",
+				description: "Increases Lacrimosa's damage dealt by <dn>15%</> for <dn>15</>s when she switches in using a Support Skill.",
+			},
+			{
+				tier: 3,
+				name: "Molten Ice Cream",
+				description: "Triggers all accumulated Nightmare effects on the target at once when the <dn>5</>th hit of Tomato Metal or Tomato Percussion lands.",
+			},
+			{
+				tier: 4,
+				name: "Almighty Lord of Tomatoes",
+				description: "Extends Nightmare duration to <dn>6</>s.",
+			},
+			{
+				tier: 5,
+				name: "Tempered Glass Judgment",
+				description: "Reduces the target's Max HP by <dn>200%</> of the Nightmare DMG dealt when dealing Nightmare DMG. Restores her HP every <dn>3</>s based on the Nightmare DMG dealt during that period, restoring HP equal to <dn>1.5%</> of the total Nightmare DMG dealt. Prevents Nightmare stacks from being removed when the target is healed.",
+			},
+			{
+				tier: 6,
+				name: "Morning Spell",
+				description: "Allows Lacrimosa to automatically cast her Support Skill and trigger the corresponding cycle without Cycle Energy accumulation when switching to her from any character that can trigger Esper Cycle: Nova, Scorch, or Discord within <dn>5</>s after casting Devilish Gift. Triggers up to <dn>once</> per <dn>5</>s.",
+			},
+		],
+		resonances: [
+			{
+				tier: 3,
+				name: "The Heart's Drowsy Flames",
+				description: "Increases the skill level of Sweet and Sour, Morning Tomato, Devilish Gift, and Working Day Judgement by <dn>1</>. Reduces the Stamina cost to <dn>85%</> while flying in bat form.",
+			},
+			{
+				tier: 6,
+				name: "Lullaby",
+				description: "Lacrimosa's damage ignores <dn>20%</> of the target's DEF. Reduces the Stamina cost to <dn>70%</> while flying in bat form.",
+			},
+		],
+	},
+	bond: {
+		gifts: [
+			{ giftId: "SpecialGift_1004", xp: 1200, exclusive: true },
+			{ giftId: "Furniture_Ornament_001", xp: 400 },
+			{ giftId: "Flower0003", xp: 200 },
+			{ giftId: "SmallPoster005", xp: 200 },
+			{ giftId: "Food_039", xp: 100 },
+			{ giftId: "Food_100", xp: 100 },
+			{ giftId: "Food_101", xp: 100 },
+			{ giftId: "Food_102", xp: 100 },
+			{ giftId: "Food_134", xp: 100 },
+		],
+	},
 }
