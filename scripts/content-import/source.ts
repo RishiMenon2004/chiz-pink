@@ -68,7 +68,7 @@ export async function readAsset(gamePath: string): Promise<Buffer> {
 	const relative = gamePath.replace(/^\/Game\//, "").replace(/\.[^/]*$/, "")
 	if (exportDir) {
 		const file = path.resolve(exportDir, `${relative}.png`)
-		if (!existsSync(file)) fail(`${relative}.png isn't in ${exportDir}`)
+		if (!existsSync(file)) throw new Error(`${relative}.png isn't in ${exportDir}`)
 		return readFileSync(file)
 	}
 

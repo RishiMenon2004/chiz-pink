@@ -32,6 +32,7 @@ import {
 	sourceLabel,
 	str,
 	TEXT_FILE,
+	textLookup,
 	type Localization,
 	updateIds,
 	write,
@@ -232,11 +233,10 @@ export async function importArcs() {
 		readSource(TEXT_FILE) as Promise<Localization>,
 	])
 
-	// Newer repo exports leave ST_Fork out of game.json and put the English
-	// text on each table entry instead.
+	const text = textLookup(localization)
 	const forkText = localization.ST_Fork ?? {}
-	const english = (text: LocalizedText) =>
-		(forkText[text.Key] ?? text.LocalizedString ?? text.SourceString).replaceAll("’", "'")
+	const english = (entry: LocalizedText) =>
+		(forkText[entry.Key] ?? text(entry.Key) ?? entry.LocalizedString ?? entry.SourceString).replaceAll("’", "'")
 
 	function importArc(code: string, row: ItemRow): ImportedArc | string {
 		const data = row.ElementData

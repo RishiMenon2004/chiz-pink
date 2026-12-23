@@ -6,11 +6,15 @@
 import { characterBanners } from "@/data/activities/banners"
 
 import {
+	type Localization,
 	type LocalizedText,
 	printList,
+	readSource,
 	readTable,
 	sourceLabel,
 	str,
+	TEXT_FILE,
+	textLookup,
 	write,
 	writeGenerated,
 } from "./source"
@@ -22,7 +26,11 @@ type PoolRow = { ShowText1: LocalizedText }
 const POOL_PREFIX = "ForkLottery_"
 
 export async function importBannerPools() {
-	const pools = await readTable<PoolRow>(["DataTable/Fork/DT_ForkLotteryPoolData.json"])
+	const [pools, localization] = await Promise.all([
+		readTable<PoolRow>(["DataTable/Fork/DT_ForkLotteryPoolData.json"]),
+		readSource(TEXT_FILE) as Promise<Localization>,
+	])
+	const lookup = textLookup(localization)
 
 	const matched: [code: string, character: string][] = []
 	const unmatched: string[] = []
@@ -31,7 +39,11 @@ export async function importBannerPools() {
 		if (!key.startsWith(POOL_PREFIX)) continue
 
 		const text = row.ShowText1
-		const arcBannerName = (text.LocalizedString ?? text.SourceString).replaceAll("’", "'")
+		const arcBannerName = (
+			lookup(text.Key) ??
+			text.LocalizedString ??
+			text.SourceString
+		).replaceAll("’", "'")
 		// A rerun keeps its first run's pool, so any banner with the name will do.
 		const banner = characterBanners.find((entry) => entry.arcBanner?.name === arcBannerName)
 
