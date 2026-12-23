@@ -19,7 +19,7 @@ import { SettingsRecord } from "@/types/settings"
 import { EnumItemLvls, EnumRarity, findReward, findRewardByName } from "@/data/items"
 import { findCharacter, findCharacterByName } from "@/data/characters"
 import { findArc, findArcByName } from "@/data/arcs"
-import { characterBanners } from "@/data/activities/banners"
+import { findBannerByArcBannerName } from "@/data/activities/banners"
 
 import { generateNewCharacter } from "./generateNewCharacter"
 import {
@@ -415,9 +415,7 @@ function parseWishBanner(banner: string): {
 	// e.g. "tiger-special-v1-0-phase-1" for Tiger Special.
 	const specialMatch = normalized.match(/^([a-z0-9-]+?-special)(?:-|$)/)
 	if (specialMatch) {
-		const character = characterBanners.find(
-			(b) => b.arcBanner && b.arcBanner.name.toLowerCase().replace(/\s+/g, "-") === specialMatch[1]
-		)?.rateupItem
+		const character = findBannerByArcBannerName(specialMatch[1])?.rateupItem
 		return {
 			bannerType: "arcsBanner",
 			poolId: poolIdForBanner("arcsBanner", { character }),

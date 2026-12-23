@@ -3,7 +3,7 @@
 // regenerates bannerPools.ts, which lets the pull tracker tell which banner an
 // exported pull was made on.
 
-import { characterBanners } from "@/data/activities/banners"
+import { findBannerByArcBannerName } from "@/data/activities/banners"
 
 import {
 	type Localization,
@@ -45,7 +45,7 @@ export async function importBannerPools() {
 			text.SourceString
 		).replaceAll("’", "'")
 		// A rerun keeps its first run's pool, so any banner with the name will do.
-		const banner = characterBanners.find((entry) => entry.arcBanner?.name === arcBannerName)
+		const banner = findBannerByArcBannerName(arcBannerName)
 
 		if (banner?.rateupItem) matched.push([key.slice(POOL_PREFIX.length), banner.rateupItem])
 		else unmatched.push(`${key} ("${arcBannerName}")`)

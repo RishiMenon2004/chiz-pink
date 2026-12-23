@@ -8,7 +8,8 @@ import {
 } from "./events/patches"
 
 type CharacterBannerData = EventData & {
-	arcBanner?: { name: string; rateupItem: string }
+	// formerNames: names the game used before renaming the banner.
+	arcBanner?: { name: string; formerNames?: string[]; rateupItem: string }
 }
 
 export const characterBanners: CharacterBannerData[] = [
@@ -43,7 +44,11 @@ export const characterBanners: CharacterBannerData[] = [
 		name: "Fading Reverie: Lacrimosa",
 		type: "Gacha",
 		rateupItem: "lacrimosa",
-		arcBanner: { name: "Nocturne Special", rateupItem: "the_last_rose" },
+		arcBanner: {
+			name: "Twilight Special",
+			formerNames: ["Nocturne Special"],
+			rateupItem: "the_last_rose",
+		},
 		getStartDate: getPhase1Start("version1_1"),
 		getEndDate: getPhase1End("version1_1"),
 		eventImage: "version1.1/gacha_lacrimosa.webp",
@@ -171,7 +176,11 @@ export const characterBanners: CharacterBannerData[] = [
 		name: "Fading Reverie: Lacrimosa (Rerun)",
 		type: "Gacha",
 		rateupItem: "lacrimosa",
-		arcBanner: { name: "Nocturne Special", rateupItem: "the_last_rose" },
+		arcBanner: {
+			name: "Twilight Special",
+			formerNames: ["Nocturne Special"],
+			rateupItem: "the_last_rose",
+		},
 		getStartDate: getPhase1Start("version1_4"),
 		getEndDate: getPhase1End("version1_4"),
 		eventImage: "version1.4/gacha_lacrimosa.webp",
@@ -271,6 +280,16 @@ export const characterBanners: CharacterBannerData[] = [
 		yOffset: "23%",
 	},
 ]
+
+const toSlug = (name: string) => name.toLowerCase().replace(/\s+/g, "-")
+
+// Takes a current or former arc banner name, or its slug ("tiger-special").
+export const findBannerByArcBannerName = (name: string) =>
+	characterBanners.find(({ arcBanner }) =>
+		[arcBanner?.name, ...(arcBanner?.formerNames ?? [])].some(
+			(known) => known && toSlug(known) === toSlug(name)
+		)
+	)
 
 // Arc banners run alongside a character banner and share its dates.
 export const arcBanners = characterBanners.flatMap(
