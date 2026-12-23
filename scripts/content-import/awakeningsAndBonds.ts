@@ -109,6 +109,9 @@ const plain = (value: string) =>
 		.replaceAll("’", "'")
 		.trim()
 
+// Stands in for text the game hasn't translated yet.
+const UNTRANSLATED_TEXT = "Details to be announced."
+
 // The highest level a skill can be upgraded to, before resonance bonuses.
 const MAX_SKILL_LEVEL = 10
 
@@ -263,6 +266,7 @@ export async function importAwakeningsAndBonds() {
 
 	const awakenings = new Map<string, CharacterAwakeningData>()
 	const unfilledValues: string[] = []
+	const untranslated: string[] = []
 
 	// Fills "{0}%" with the named effect's DMG ratio at the max skill level.
 	const fillValues = (desc: string, effectIds: string[], label: string) =>
@@ -289,7 +293,12 @@ export async function importAwakeningsAndBonds() {
 			const name = plain(resolveText(item.Title) ?? "")
 			const rawDesc = resolveText(item.Desc) ?? ""
 			if (!name || !rawDesc) continue
-			const description = siteMarkup(fillValues(rawDesc, item.GEIdArray ?? [], `${id} ${effectId}`))
+			const label = `${id} ${effectId}`
+			const isTranslated = !/\p{Script=Han}/u.test(rawDesc)
+			if (!isTranslated) untranslated.push(label)
+			const description = isTranslated
+				? siteMarkup(fillValues(rawDesc, item.GEIdArray ?? [], label))
+				: UNTRANSLATED_TEXT
 
 			const tierMatch = effectId.match(/^Effect(\d+)$/i)
 			if (tierMatch) {
@@ -616,6 +625,7 @@ ${rewardsBlock}
 	if (savedIcons.length > 0) printList("Saved icons", savedIcons, (line) => line)
 	if (missingIcons.length > 0) printList("Missing icons", missingIcons, (line) => line)
 	if (unfilledValues.length > 0) printList("Awakening values not found", unfilledValues, (line) => line)
+	if (untranslated.length > 0) printList("Awakenings not translated yet", untranslated, (line) => line)
 	if (standInIcons.length > 0) printList("Skipped stand-in icons", standInIcons, (line) => line)
 	if (write) {
 		if (staleAwakenings.length > 0) console.log(`Updated awakening in ${staleAwakenings.length} character file(s)`)

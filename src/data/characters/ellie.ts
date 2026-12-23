@@ -146,7 +146,7 @@ export const ellie: Character = {
 			{
 				tier: 6,
 				name: "The World As Our Stage",
-				description: "「变轨技能：幕间曲」和「极轨终结：提线者之舞」的最后一击造成的伤害提高<dn>100%</>。\n「换幕」效果可由当前处于「高光时刻」的角色触发。\n「高光时刻」存续期间，可随当前主控角色切换无限次传递。",
+				description: "Details to be announced.",
 			},
 		],
 	},
