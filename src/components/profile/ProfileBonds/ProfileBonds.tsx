@@ -59,13 +59,11 @@ export function ProfileBonds({
 	const levelThresholds = bond.levelThresholds ?? DEFAULT_BOND_LEVEL_THRESHOLDS
 	const maxLevel = levelThresholds.length
 
-	const cumulativeAt = (level: number) =>
-		level <= 0 ? 0 : (levelThresholds[Math.min(level, maxLevel) - 1] ?? 0)
+	// Each threshold is the XP for that level alone, not a running total.
+	const stepXpFor = (level: number) => levelThresholds[level] ?? 0
 
-	const stepXpFor = (level: number) => {
-		if (level >= maxLevel) return 0
-		return Math.max(0, cumulativeAt(level + 1) - cumulativeAt(level))
-	}
+	const cumulativeAt = (level: number) =>
+		levelThresholds.slice(0, level).reduce((total, xp) => total + xp, 0)
 
 	const maxXpFor = (level: number) =>
 		level >= maxLevel ? MAX_OVERCAP_XP : Math.max(0, stepXpFor(level) - 1)

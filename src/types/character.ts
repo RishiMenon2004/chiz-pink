@@ -87,6 +87,7 @@ export type CharacterBondMilestoneReward = {
 }
 
 export type CharacterBondData = {
+	// XP to go from each level to the next, starting at level 0.
 	levelThresholds?: readonly number[]
 	gifts: CharacterBondGift[]
 	milestoneRewards?: CharacterBondMilestoneReward[]
