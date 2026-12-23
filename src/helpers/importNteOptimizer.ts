@@ -20,8 +20,7 @@ export function isNteOptimizerSnapshot(
 		isRecord(data) &&
 		typeof data.schema_version === "number" &&
 		isRecord(data.inventory) &&
-		isRecord(data.state) &&
-		Array.isArray(data.state.resources)
+		isRecord(data.state)
 	)
 }
 
@@ -32,7 +31,7 @@ export function isNteOptimizerResourcesFile(
 		isRecord(data) &&
 		data.source === "packet_capture" &&
 		typeof data.status === "string" &&
-		Array.isArray(data.data)
+		(data.data === null || Array.isArray(data.data))
 	)
 }
 
@@ -126,12 +125,16 @@ const TRACKED_FAMILY =
 function getResources(
 	data: NteOptimizerSnapshot | NteOptimizerResourcesFile
 ): NteOptimizerResource[] {
-	return isNteOptimizerSnapshot(data) ? (data.state.resources ?? []) : data.data
+	const resources = isNteOptimizerSnapshot(data)
+		? data.state.resources
+		: data.data
+	return Array.isArray(resources) ? resources : []
 }
 
 export function parseNteOptimizerImport(
 	data: NteOptimizerSnapshot | NteOptimizerResourcesFile
 ): ExternalImportResult {
+	const totals = new Map<string, number>()
 	const inventory: Inventory = {}
 	const unmatched = new Set<string>()
 
@@ -141,6 +144,11 @@ export function parseNteOptimizerImport(
 		const { itemId, quantity } = resource
 		if (typeof itemId !== "string" || typeof quantity !== "number") continue
 
+		// An item split into several stacks has one record per stack.
+		totals.set(itemId, (totals.get(itemId) ?? 0) + quantity)
+	}
+
+	for (const [itemId, quantity] of totals) {
 		const chizId = NTE_OPTIMIZER_MATERIAL_MAP[itemId]
 
 		if (chizId && findMaterial(chizId)) {
@@ -152,10 +160,15 @@ export function parseNteOptimizerImport(
 		}
 	}
 
+	const missingMaterials = [
+		...new Set(Object.values(NTE_OPTIMIZER_MATERIAL_MAP)),
+	].filter((id) => !(id in inventory))
+
 	return {
 		source: "NTE Optimizer",
 		inventory,
 		unmatchedMaterials: [...unmatched],
+		missingMaterials,
 		staminaPatch: null,
 		characters: [],
 		skippedCharacterIds: [],

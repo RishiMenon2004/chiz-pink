@@ -121,13 +121,14 @@ export function RenderSettings() {
 						return
 					}
 
-					// Inventory-only and re-imported often, so always merged
-					// without asking - overwriting would also clear the planner.
+					// Inventory-only and re-imported often, so merged without asking.
 					if (isNteOptimizerExport(parsed)) {
-						applyExternalPlannerImport(
-							parseNteOptimizerImport(parsed),
-							"merge"
-						)
+						const optimizerReport = parseNteOptimizerImport(parsed)
+						if (hasIncomingPlannerData(optimizerReport)) {
+							applyExternalPlannerImport(optimizerReport, "merge")
+						} else {
+							setImportError("noMaterials")
+						}
 						return
 					}
 

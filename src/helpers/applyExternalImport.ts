@@ -1,5 +1,6 @@
 "use client"
 
+import { Inventory } from "@/types/inventory"
 import { PlannerRecord } from "@/types/planner"
 import { BannerType } from "@/types/pulls"
 
@@ -17,6 +18,7 @@ import { ExternalImportResult } from "./importExternal"
 export type AppliedExternalImportResult = ExternalImportResult & {
 	pullsImportedCount?: number
 	pullsDuplicateCount?: number
+	zeroedMaterialsCount?: number
 }
 
 export function hasExistingPlannerData() {
@@ -31,12 +33,7 @@ export function hasExistingPlannerData() {
 }
 
 export function hasIncomingPlannerData(report: ExternalImportResult) {
-	return (
-		Object.keys(report.inventory).length > 0 ||
-		report.characters.length > 0 ||
-		report.arcs.length > 0 ||
-		report.staminaPatch !== null
-	)
+	return getImportSections(report).length > 0
 }
 
 export function countIncomingPulls(report: ExternalImportResult) {
@@ -80,6 +77,16 @@ export function uniformImportModes(mode: ImportMode): ImportModes {
 	return { inventory: mode, characters: mode, arcs: mode }
 }
 
+// Materials the file reports as gone that are still counted here.
+function getZeroedMaterials(report: ExternalImportResult) {
+	const current = getCachedInventory()
+	const zeroed: Inventory = {}
+	for (const id of report.missingMaterials ?? []) {
+		if (current[id] > 0) zeroed[id] = 0
+	}
+	return zeroed
+}
+
 // Applies a parsed third-party import (NTE Planner, NTEWiz, ...) to local
 // stores, merging or overwriting each section on its own. Sections the file
 // has no data for are left untouched. Pull history is always merged (never
@@ -91,6 +98,8 @@ export function applyExternalImport(
 	const sectionModes =
 		typeof modes === "string" ? uniformImportModes(modes) : modes
 
+	const applied: AppliedExternalImportResult = { ...report }
+
 	if (hasIncomingPlannerData(report)) {
 		const sections = getImportSections(report)
 
@@ -98,7 +107,9 @@ export function applyExternalImport(
 			if (sectionModes.inventory === "overwrite") {
 				replaceInventory(report.inventory)
 			} else {
-				updateInventory(report.inventory)
+				const zeroed = getZeroedMaterials(report)
+				updateInventory({ ...zeroed, ...report.inventory })
+				applied.zeroedMaterialsCount = Object.keys(zeroed).length
 			}
 		}
 
@@ -121,15 +132,15 @@ export function applyExternalImport(
 		)
 
 		report.arcs.forEach(({ arc }) => plannerActions.addWeapon(arc))
+	}
 
-		if (report.staminaPatch) {
-			settingsActions.setConfig("userdata", report.staminaPatch)
-		}
+	if (report.staminaPatch) {
+		settingsActions.setConfig("userdata", report.staminaPatch)
 	}
 
 	const incomingPullsCount = countIncomingPulls(report)
 	if (!report.pulls || incomingPullsCount === 0) {
-		return report
+		return applied
 	}
 
 	const before = countStoredPulls()
@@ -143,7 +154,7 @@ export function applyExternalImport(
 	const added = Math.max(0, after - before)
 
 	return {
-		...report,
+		...applied,
 		pullsImportedCount: added,
 		pullsDuplicateCount: Math.max(0, incomingPullsCount - added),
 	}

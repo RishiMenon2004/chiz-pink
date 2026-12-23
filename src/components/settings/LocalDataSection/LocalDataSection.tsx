@@ -67,6 +67,23 @@ export function LocalDataSection({
 							</span>
 						</span>
 					</Blockquote>
+					<Blockquote>
+						<span>
+							{t.rich("settings.local.nteOptimizer", {
+								link: (text) => (
+									<LocaleLink
+										className="btn-anchor"
+										href="https://github.com/Apen/nte-optimizer"
+										target="_blank">
+										{text}
+									</LocaleLink>
+								),
+								path: (text) => (
+									<span className={styles.filePath}>{text}</span>
+								),
+							})}
+						</span>
+					</Blockquote>
 				</ContentColumn>
 				<div className={styles.buttonGroups}>
 					<div className={styles.buttonGroup}>

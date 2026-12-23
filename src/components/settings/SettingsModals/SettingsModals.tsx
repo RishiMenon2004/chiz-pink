@@ -31,6 +31,7 @@ export type SettingsImportError =
 	| "readFailed"
 	| "invalidJson"
 	| "unsupportedFormat"
+	| "noMaterials"
 
 /* ------------------------------------------------------------------ */
 /*  Import error notice                                                */
@@ -151,10 +152,8 @@ export function ExternalImportPendingModal({
 }) {
 	if (!externalImportPending) return null
 
-	// Keyed by the report so the choices reset for each new file.
 	return (
 		<ExternalImportPendingDialog
-			key={externalImportPending.source}
 			report={externalImportPending}
 			onClose={() => setExternalImportPending(null)}
 			onImport={(modes) => {
@@ -273,6 +272,11 @@ export function ExternalImportSummaryModal({
 	const pullsDuplicate = externalImportSummary.pullsDuplicateCount ?? 0
 	const pullsUnreadable = externalImportSummary.skippedPullsCount ?? 0
 	const pullsSkippedTotal = pullsDuplicate + pullsUnreadable
+	const materialsZeroed = externalImportSummary.zeroedMaterialsCount ?? 0
+	const charactersImported = externalImportSummary.characters.length
+	const charactersSkipped = externalImportSummary.skippedCharacterIds.length
+	const arcsImported = externalImportSummary.arcs.length
+	const arcsSkipped = externalImportSummary.skippedArcIds.length
 
 	return (
 		<ModalContainer>
@@ -300,31 +304,37 @@ export function ExternalImportSummaryModal({
 									).length,
 								})}
 					</div>
-					<div>
-						{externalImportSummary.skippedCharacterIds.length > 0
-							? t("settings.modals.externalSummary.charactersSkipped", {
-									imported:
-										externalImportSummary.characters.length,
-									skipped:
-										externalImportSummary.skippedCharacterIds
-											.length,
-								})
-							: t("settings.modals.externalSummary.characters", {
-									imported:
-										externalImportSummary.characters.length,
-								})}
-					</div>
-					<div>
-						{externalImportSummary.skippedArcIds.length > 0
-							? t("settings.modals.externalSummary.arcsSkipped", {
-									imported: externalImportSummary.arcs.length,
-									skipped:
-										externalImportSummary.skippedArcIds.length,
-								})
-							: t("settings.modals.externalSummary.arcs", {
-									imported: externalImportSummary.arcs.length,
-								})}
-					</div>
+					{materialsZeroed > 0 && (
+						<div>
+							{t("settings.modals.externalSummary.inventoryZeroed", {
+								count: materialsZeroed,
+							})}
+						</div>
+					)}
+					{charactersImported + charactersSkipped > 0 && (
+						<div>
+							{charactersSkipped > 0
+								? t("settings.modals.externalSummary.charactersSkipped", {
+										imported: charactersImported,
+										skipped: charactersSkipped,
+									})
+								: t("settings.modals.externalSummary.characters", {
+										imported: charactersImported,
+									})}
+						</div>
+					)}
+					{arcsImported + arcsSkipped > 0 && (
+						<div>
+							{arcsSkipped > 0
+								? t("settings.modals.externalSummary.arcsSkipped", {
+										imported: arcsImported,
+										skipped: arcsSkipped,
+									})
+								: t("settings.modals.externalSummary.arcs", {
+										imported: arcsImported,
+									})}
+						</div>
+					)}
 					{(totalIncomingPulls > 0 || pullsUnreadable > 0) && (
 						<div>
 							{pullsSkippedTotal > 0

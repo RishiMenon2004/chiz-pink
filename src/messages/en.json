@@ -950,6 +950,7 @@
 			"description": "Manage the data stored in your browser's IndexedDB.",
 			"migrating": "Migrating from another app? Import compatible data from: ",
 			"migrateTool": "Migration Tool",
+			"nteOptimizer": "Using <link>NTE Optimizer</link>? Import your inventory from <path>%LOCALAPPDATA%\\NTE Optimizer\\workspace\\account_snapshot.json</path>. Materials missing from your scan are set to 0, so check its Resources page first.",
 			"backup": "Backup",
 			"import": "Import Data",
 			"export": "Export Data",
@@ -963,6 +964,7 @@
 				"readFailed": "The selected file couldn't be read. Please try again.",
 				"invalidJson": "This file isn't valid JSON and couldn't be imported.",
 				"unsupportedFormat": "This file isn't a recognized Chiz.Pink, NTE Planner, NTEWiz, or NTE Optimizer file.",
+				"noMaterials": "This NTE Optimizer file has no materials in it. Scan your account again and check its Resources page before importing.",
 				"confirm": "OK"
 			},
 			"cloudEraseError": {
@@ -1003,6 +1005,8 @@
 				"title": "{source} Data Imported",
 				"inventory": "Inventory: {imported} items imported",
 				"inventorySkipped": "Inventory: {imported} items imported, {skipped} skipped (no match)",
+				"inventoryZeroed_one": "Inventory: {count} item set to 0 (not in your scan)",
+				"inventoryZeroed_other": "Inventory: {count} items set to 0 (not in your scan)",
 				"characters": "Characters: {imported} imported",
 				"charactersSkipped": "Characters: {imported} imported, {skipped} skipped (unknown character)",
 				"arcs": "Arcs: {imported} imported",
@@ -1103,6 +1107,7 @@
 			"popup": {
 				"connecting": "Reading your NTEWiz data...",
 				"conflict": "Waiting for your import choice...",
+				"cancelled": "Import cancelled, nothing was changed. Run the bookmark or script on the NTEWiz tab again to retry.",
 				"saving": "Saving your migrated data...",
 				"error": "Couldn't receive data from NTEWiz automatically. You can try again or paste the data manually below.",
 				"showManual": "Show Manual Options"

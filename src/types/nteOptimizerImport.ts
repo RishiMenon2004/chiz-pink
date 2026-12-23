@@ -14,6 +14,7 @@ export type NteOptimizerSnapshot = {
 	schema_version: number
 	inventory: unknown
 	state: {
+		// Left out by NTE Optimizer when the scan found none.
 		resources?: NteOptimizerResource[]
 	}
 }
@@ -23,5 +24,5 @@ export type NteOptimizerResourcesFile = {
 	status: string
 	source: string
 	count: number
-	data: NteOptimizerResource[]
+	data: NteOptimizerResource[] | null
 }
