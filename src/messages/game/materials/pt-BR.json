@@ -74,7 +74,8 @@
 		"fng": "FNG",
 		"beaty": "Beaty",
 		"annulith": "Annulith",
-		"co": "CO"
+		"co": "CO",
+		"smoldering_branches": "Galho Fumegante"
 	},
 	"sources": {
 		"houdiniis_magic_stage": "Palco Mágico de Houdinii",
@@ -101,6 +102,7 @@
 		"houdiniis_schemes": "Os Planos de Houdinii",
 		"bubble_can_factory": "Fábrica de Latas-Bolha",
 		"circle_bounty": "Recompensas do Circulo",
-		"daily_activity": "Atividade Diária"
+		"daily_activity": "Atividade Diária",
+		"anomaly_pilgrimage_inquisitor": "Peregrinação de Anomalia: \"Inquisidor\""
 	}
 }
