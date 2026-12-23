@@ -195,6 +195,22 @@
 	}
 }
 
+.taggedLine {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: baseline;
+	column-gap: 0.35ch;
+}
+
+.tagSlot {
+	display: inline-flex;
+	align-items: center;
+}
+
+.tagBody {
+	line-height: 1.35;
+}
+
 .btnContainer {
 	display: flex;
 	/* safe: overflows right, over Chiz, not off the left edge. */

@@ -16,6 +16,8 @@ const RECENT_CHANGELOGS = 5
 
 const closeSplash = () => setSplashState("none")
 
+const LEADING_TAG_REGEX = /^(<(?:ntetag|tag)(?:\s[^>]*)?>[^<]+<\/>)\s+(.*)$/
+
 // Loaded lazily only when the updates splash view is active.
 export function SplashUpdateView({ latestVersion }: { latestVersion: string }) {
 	const t = useT()
@@ -47,20 +49,45 @@ export function SplashUpdateView({ latestVersion }: { latestVersion: string }) {
 										v{version}
 									</h3>
 									<hr />
-									{logs.map((log, line) => (
-										<div
-											key={line}
-											className={styles.versionText}>
-											{typeof log === "string"
-												? parseDescription(
-														log,
-														undefined,
-														undefined,
-														closeSplash
-													)
-												: log}
-										</div>
-									))}
+									{logs.map((log, line) => {
+										const tagged =
+											typeof log === "string"
+												? log.match(LEADING_TAG_REGEX)
+												: null
+										if (tagged) {
+											return (
+												<div
+													key={line}
+													className={`${styles.versionText} ${styles.taggedLine}`}>
+													<span className={styles.tagSlot}>
+														{parseDescription(tagged[1])}
+													</span>
+													<span className={styles.tagBody}>
+														{parseDescription(
+															tagged[2],
+															undefined,
+															undefined,
+															closeSplash
+														)}
+													</span>
+												</div>
+											)
+										}
+										return (
+											<div
+												key={line}
+												className={styles.versionText}>
+												{typeof log === "string"
+													? parseDescription(
+															log,
+															undefined,
+															undefined,
+															closeSplash
+														)
+													: log}
+											</div>
+										)
+									})}
 								</div>
 							))}
 					</div>
