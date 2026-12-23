@@ -17,15 +17,28 @@ That frustration is what made **Chiz.Pink**.
 
 > I'm not affiliated with or endorsed by the Hotta Studio, it's just a fan project.
 
+[![Chiz.Pink dashboard showing stamina, daily tasks, farming list, current banners and the event calendar](docs/images/dashboard_preview.png)](https://chiz.pink)
+
 ## What it does
 
-- :calendar: **Character & Arc Planners** - Plan and track levelling and ascension progress.
-- :books: **Character & Arc Catalog** - Browse every Character and Arc for a basic overview.
+- :house: **Dashboard** - Your stamina, daily tasks, farming list, current banners and an event calendar,
+  all in one place.
+- :calendar: **Character & Arc Planners** - Plan and track levelling and ascension progress. Knows when you
+  can cover missing materials with substitutes like Material Selection Boxes.
+- :books: **Character & Arc Catalog** - Browse every Character and Arc for a basic overview, including
+  abilities, awakenings and banner history.
+- :gift: **Bond Planner** - Pick a target bond level and how many days you want to take, and get the gifts,
+  Fons cost and a daily plan.
 - :school_satchel: **Inventory Tracker** - Keep account of every usable item - owned/required/acquired.
   Comes with a variety of ways to Filter, Group and Sort items just the way you need it.
-- :game_die: **Pull Tracker** - Keep a record of all your pulls across both the limited banners and the permanent banner, with a handy pity counter and stats for those nerds.
+- :game_die: **Pull Tracker** - Keep a record of all your pulls across both the limited banners and the
+  permanent banner, with a handy pity counter and stats for those nerds. Import your history or log pulls by hand.
 - :bookmark_tabs: **Daily/Weekly/Bi-Weekly Checklist** - You will never miss earning even a single fon.
-  Ever. Trust. :heart:
+  Ever. Trust. :heart: You can add your own tasks too.
+- :inbox_tray: **Data Import** - Bring in your pulls and inventory straight from the game with
+  [NTE History Exporter](https://github.com/RishiMenon2004/nte-exporter/releases/latest), or move your data
+  over from NTEWiz or NTE Planner. Inventory files from
+  [NTE Optimizer](https://github.com/Apen/nte-optimizer) work too.
 - :computer: **Offline-First** - Works fully offline out of the box, no account needed. Everything
   lives in your browser's IndexedDB.
 - :cloud: **Cloud Sync** (Optional) - Sign-in with Google if you want to sync across devices - your data
@@ -34,6 +47,8 @@ That frustration is what made **Chiz.Pink**.
   if you're curious how that works.
 - :iphone: **Native App** - Install Chiz.Pink as a PWA. If you don't know what that is, it installs the webapp on
   your device like any other app you find on the Play Store, App Store or Microsoft Store.
+- :globe_with_meridians: **Languages** - Available in English and Português (Brasil), with more on the way
+  thanks to community translators.
 
 ## What it doesn't
 
@@ -58,9 +73,8 @@ Styling's just plain CSS Modules, nothing fancy.
 
 ## Contribution
 
-**Translations are welcome!** Chiz.Pink is getting multi-language support, and
-translations are done on [Weblate](https://hosted.weblate.org/engage/chiz-pink/),
-no coding needed. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for details.
+**Translations are welcome!** They're done on
+[Weblate](https://hosted.weblate.org/engage/chiz-pink/), no coding needed. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for details.
 
 [![Translation status](https://hosted.weblate.org/widget/chiz-pink/svg-badge.svg)](https://hosted.weblate.org/engage/chiz-pink/)
 
