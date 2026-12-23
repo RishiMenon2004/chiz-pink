@@ -181,7 +181,7 @@ export const exe: Character = {
 			{
 				tier: 5,
 				name: "null Pointer",
-				description: "Causes Digital Echoes to release a shockwave when they vanish while Shader Compile from Exe's Ultimate is active. Each shockwave deals additional DMG equal to <dn>{0}%</> of ATK to targets in range. The DMG Ratio of Digital Echoes scales with the Basic Attack skill level.",
+				description: "Causes Digital Echoes to release a shockwave when they vanish while Shader Compile from Exe's Ultimate is active. Each shockwave deals additional DMG equal to <dn>25.8%</> of ATK to targets in range. The DMG Ratio of Digital Echoes scales with the Basic Attack skill level.",
 			},
 			{
 				tier: 6,

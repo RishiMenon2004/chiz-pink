@@ -173,7 +173,7 @@ export const lacrimosa: Character = {
 			{
 				tier: 1,
 				name: "Clock Out Clemency",
-				description: "Increases the DMG Ratio of Nightmare to <dn>{0}%</> at the current skill level.",
+				description: "Increases the DMG Ratio of Nightmare to <dn>16%</> at the current skill level.",
 			},
 			{
 				tier: 2,

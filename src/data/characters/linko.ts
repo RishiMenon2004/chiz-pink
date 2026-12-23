@@ -171,7 +171,7 @@ export const linko: Character = {
 			{
 				tier: 4,
 				name: "Starlit Whispers",
-				description: "Deals <dn>1</> additional instance of <el>Anima DMG</> in an area each time a Synced Strike is triggered within Resonance Field. DMG Ratio at the current Oversync Skill Level: <dn>{0}%</>. Allows this attack to consume a Hit 'Em Here! mark and trigger a Synced Strike.",
+				description: "Deals <dn>1</> additional instance of <el>Anima DMG</> in an area each time a Synced Strike is triggered within Resonance Field. DMG Ratio at the current Oversync Skill Level: <dn>199.9%</>. Allows this attack to consume a Hit 'Em Here! mark and trigger a Synced Strike.",
 			},
 			{
 				tier: 5,

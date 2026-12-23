@@ -153,7 +153,7 @@ export const nanally: Character = {
 			{
 				tier: 3,
 				name: "Call Me the Boss",
-				description: "Applies <dn>1</> <sh>follow-up attack</> to a single enemy, dealing <el>Anima DMG</> of <dn>{0}%</> ATK whenever Nanally deals damage to an enemy while she's in Ichi-daime's Authority state. DMG Ratio scales with Basic Attack skill level, reaching <dn>107.9%</> at Lvl <dn>11</>. Triggers <dn>once</> per second.",
+				description: "Applies <dn>1</> <sh>follow-up attack</> to a single enemy, dealing <el>Anima DMG</> of <dn>100%</> ATK whenever Nanally deals damage to an enemy while she's in Ichi-daime's Authority state. DMG Ratio scales with Basic Attack skill level, reaching <dn>107.9%</> at Lvl <dn>11</>. Triggers <dn>once</> per second.",
 			},
 			{
 				tier: 4,

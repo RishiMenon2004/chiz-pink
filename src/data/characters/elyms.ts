@@ -208,7 +208,7 @@ export const elyms: Character = {
 			{
 				tier: 6,
 				name: "Until Next Time, New Friend",
-				description: "Allows DMG dealt by all team members to ignore <dn>12%</> of the target's All Resistances while Elyms is alive and on the team.\nDeals <dn>1</> additional instance of <el>Cosmos DMG</> when the final instance of Goodbye to You hits a target, provided the skill consumed Optical Illusion. At the current level of Counting Electric Sheep, this additional hit's DMG Ratio is <dn>{0}%</> per Optical Illusion<dn> stack consumed</>.",
+				description: "Allows DMG dealt by all team members to ignore <dn>12%</> of the target's All Resistances while Elyms is alive and on the team.\nDeals <dn>1</> additional instance of <el>Cosmos DMG</> when the final instance of Goodbye to You hits a target, provided the skill consumed Optical Illusion. At the current level of Counting Electric Sheep, this additional hit's DMG Ratio is <dn>335.8%</> per Optical Illusion<dn> stack consumed</>.",
 			},
 		],
 	},

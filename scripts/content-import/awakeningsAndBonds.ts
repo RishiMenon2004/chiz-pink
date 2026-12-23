@@ -42,6 +42,7 @@ import {
 	readAsset,
 	readSource,
 	readTable,
+	round,
 	sourceLabel,
 	str,
 	TEXT_FILE,
@@ -59,11 +60,15 @@ type AwakenEffectItem = {
 	Title?: LocalizedText
 	Desc?: LocalizedText
 	AwakenIcon?: AssetPath
+	GEIdArray?: string[]
 }
 type AwakenRow = {
 	AwakenEffectStructList?: AwakenEffectItem[]
 }
 
+type SkillDamageRow = {
+	AtkRateBaseArray?: number[]
+}
 type LikeabilityRoleRow = {
 	LevelInfo?: { MaxValue?: number; AwardID?: string }[]
 }
@@ -103,6 +108,9 @@ const plain = (value: string) =>
 		.replace(/<[^>]*>/g, "")
 		.replaceAll("’", "'")
 		.trim()
+
+// The highest level a skill can be upgraded to, before resonance bonuses.
+const MAX_SKILL_LEVEL = 10
 
 function resolveCharacterCodes(
 	characterRows: [string, CharacterRow][],
@@ -195,6 +203,7 @@ export async function importAwakeningsAndBonds() {
 		goodsTable,
 		dropGroupTable,
 		dropSequenceTable,
+		skillDamageTable,
 		localization,
 		awakenFiles,
 	] = await Promise.all([
@@ -207,6 +216,7 @@ export async function importAwakeningsAndBonds() {
 		readTable<GoodsRow>(["DataTable/Shop/GoodsDataTable.json"]),
 		readTable<DropGroupRow>(["DataTable/Drop/Client/ClientDropGroupDataTable.json"]),
 		readTable<DropSequenceRow>(["DataTable/Drop/DropSequenceDataTable.json"]),
+		readTable<SkillDamageRow>(["DataTable/Skill/DT_SkillDamageData.json"]),
 		readSource(TEXT_FILE) as Promise<Localization>,
 		listAssets("/Game/DataTable/Character/Awaken"),
 	])
@@ -252,6 +262,16 @@ export async function importAwakeningsAndBonds() {
 	// ---------- Awakenings ----------
 
 	const awakenings = new Map<string, CharacterAwakeningData>()
+	const unfilledValues: string[] = []
+
+	// Fills "{0}%" with the named effect's DMG ratio at the max skill level.
+	const fillValues = (desc: string, effectIds: string[], label: string) =>
+		desc.replace(/\{(\d+)\}/g, (placeholder, index) => {
+			const ratio = skillDamageTable(effectIds[Number(index)])?.AtkRateBaseArray?.[MAX_SKILL_LEVEL - 1]
+			if (ratio !== undefined) return String(round(ratio * 100))
+			unfilledValues.push(`${label}: ${placeholder}`)
+			return placeholder
+		})
 
 	for (const [id, code] of [...idToCode.entries()].sort(([a], [b]) => a.localeCompare(b))) {
 		const file = awakenFiles.find((name) => new RegExp(`^${code}AwakenEffect\\d*\\.json$`, "i").test(name))
@@ -269,7 +289,7 @@ export async function importAwakeningsAndBonds() {
 			const name = plain(resolveText(item.Title) ?? "")
 			const rawDesc = resolveText(item.Desc) ?? ""
 			if (!name || !rawDesc) continue
-			const description = siteMarkup(rawDesc)
+			const description = siteMarkup(fillValues(rawDesc, item.GEIdArray ?? [], `${id} ${effectId}`))
 
 			const tierMatch = effectId.match(/^Effect(\d+)$/i)
 			if (tierMatch) {
@@ -595,6 +615,7 @@ ${rewardsBlock}
 	)
 	if (savedIcons.length > 0) printList("Saved icons", savedIcons, (line) => line)
 	if (missingIcons.length > 0) printList("Missing icons", missingIcons, (line) => line)
+	if (unfilledValues.length > 0) printList("Awakening values not found", unfilledValues, (line) => line)
 	if (standInIcons.length > 0) printList("Skipped stand-in icons", standInIcons, (line) => line)
 	if (write) {
 		if (staleAwakenings.length > 0) console.log(`Updated awakening in ${staleAwakenings.length} character file(s)`)
