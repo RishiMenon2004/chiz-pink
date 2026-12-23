@@ -6,13 +6,19 @@ import { useState } from "react"
 import {
 	countIncomingPulls,
 	getImportSections,
+	getZeroedMaterials,
 	uniformImportModes,
 	type AppliedExternalImportResult,
 	type ImportMode,
 	type ImportModes,
 	type ImportSection,
 } from "@/helpers/applyExternalImport"
+import { getMaterialName } from "@/helpers/gameLabels"
 import { ExternalImportResult } from "@/helpers/importExternal"
+
+import { useInventoryStore } from "@/hooks/useInventoryStore"
+
+import { findMaterial } from "@/data/items"
 
 import {
 	AlertContainer,
@@ -253,6 +259,59 @@ function ExternalImportPendingDialog({
 }
 
 /* ------------------------------------------------------------------ */
+/*  Materials an import would set to 0                                 */
+/* ------------------------------------------------------------------ */
+
+export function ZeroMaterialsModal({
+	report,
+	onConfirm,
+	onCancel,
+}: {
+	report: ExternalImportResult | null
+	onConfirm: (report: ExternalImportResult) => void
+	onCancel: () => void
+}) {
+	const t = useT()
+	const { inventory } = useInventoryStore()
+
+	if (!report) return null
+
+	const zeroed = Object.keys(getZeroedMaterials(report, inventory))
+
+	return (
+		<ModalContainer onClickOut={onCancel}>
+			<AlertContainer
+				type="confirm"
+				confirmLabel={t("settings.modals.externalPending.import")}
+				cancelLabel={t("layout.actions.cancel")}
+				onConfirm={() => onConfirm(report)}
+				onCancel={onCancel}>
+				{t("settings.modals.externalPending.title", {
+					source: report.source,
+				})}
+				<div className={`inset-control ${alertTextBox}`}>
+					<p>
+						{t("settings.modals.zeroMaterials.message", {
+							count: zeroed.length,
+						})}
+					</p>
+					<ul className={styles.materialList}>
+						{zeroed.map((id) => (
+							<li key={id}>
+								{t("settings.modals.zeroMaterials.row", {
+									name: getMaterialName(findMaterial(id), t),
+									count: inventory[id],
+								})}
+							</li>
+						))}
+					</ul>
+				</div>
+			</AlertContainer>
+		</ModalContainer>
+	)
+}
+
+/* ------------------------------------------------------------------ */
 /*  External import summary                                            */
 /* ------------------------------------------------------------------ */
 
@@ -310,6 +369,9 @@ export function ExternalImportSummaryModal({
 								count: materialsZeroed,
 							})}
 						</div>
+					)}
+					{externalImportSummary.isScanIncomplete && (
+						<div>{t("settings.modals.externalSummary.scanIncomplete")}</div>
 					)}
 					{charactersImported + charactersSkipped > 0 && (
 						<div>

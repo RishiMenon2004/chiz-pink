@@ -78,8 +78,10 @@ export function uniformImportModes(mode: ImportMode): ImportModes {
 }
 
 // Materials the file reports as gone that are still counted here.
-function getZeroedMaterials(report: ExternalImportResult) {
-	const current = getCachedInventory()
+export function getZeroedMaterials(
+	report: ExternalImportResult,
+	current: Inventory
+) {
 	const zeroed: Inventory = {}
 	for (const id of report.missingMaterials ?? []) {
 		if (current[id] > 0) zeroed[id] = 0
@@ -107,7 +109,7 @@ export function applyExternalImport(
 			if (sectionModes.inventory === "overwrite") {
 				replaceInventory(report.inventory)
 			} else {
-				const zeroed = getZeroedMaterials(report)
+				const zeroed = getZeroedMaterials(report, getCachedInventory())
 				updateInventory({ ...zeroed, ...report.inventory })
 				applied.zeroedMaterialsCount = Object.keys(zeroed).length
 			}

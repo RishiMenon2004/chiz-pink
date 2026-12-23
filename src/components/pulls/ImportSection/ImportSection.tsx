@@ -17,6 +17,7 @@ import {
 	isNteExporterData,
 	parseNteExporterImport,
 } from "@/helpers/importNteExporterPulls"
+import { isNteExporterInventory } from "@/helpers/importNteExporterInventory"
 import { useInitialSyncPending } from "@/helpers/syncGate"
 
 import { usePullTrackerContext, useT } from "@/contexts"
@@ -110,7 +111,9 @@ export function ImportSection() {
 				} else {
 					setImportMessages([
 						{
-							message: "pulls.import.messages.unrecognisedFile",
+							message: isNteExporterInventory(parsed)
+								? "pulls.import.messages.inventoryFile"
+								: "pulls.import.messages.unrecognisedFile",
 							status: "warn",
 						},
 					])

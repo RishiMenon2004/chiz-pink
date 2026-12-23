@@ -66,6 +66,10 @@ export {
 	isNteOptimizerExport,
 	parseNteOptimizerImport,
 } from "@/helpers/importNteOptimizer"
+export {
+	isNteExporterInventory,
+	parseNteExporterInventory,
+} from "@/helpers/importNteExporterInventory"
 export type { ExternalImportResult } from "@/helpers/importExternal"
 export {
 	applyExternalImport,

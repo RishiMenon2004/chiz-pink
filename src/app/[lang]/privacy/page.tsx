@@ -125,7 +125,7 @@ export default function PrivacyPolicy() {
 
 				<div className={`metallic-panel ${styles.section}`}>
 					<span className={styles.sectionTitle}>
-						{"Sending Pulls From the NTE History Exporter"}
+						{"Sending Data From the NTE History Exporter"}
 					</span>
 					<div className={`inset-control ${styles.sectionContent}`}>
 						<p>

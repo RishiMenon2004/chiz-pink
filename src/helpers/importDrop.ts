@@ -1,5 +1,3 @@
-import { NteExporterData } from "@/types/pulls"
-
 type EncryptedDrop = { ciphertext: string; iv: string }
 
 function fromBase64(value: string) {
@@ -32,7 +30,7 @@ export async function decryptDrop(drop: EncryptedDrop, key: string) {
 	const stream = new Blob([compressed])
 		.stream()
 		.pipeThrough(new DecompressionStream("gzip"))
-	const payload: { version: number; exports: NteExporterData[] } =
+	const payload: { version: number; exports: unknown[] } =
 		await new Response(stream).json()
 
 	if (payload.version !== 1 || !Array.isArray(payload.exports)) {

@@ -69,6 +69,20 @@ export function LocalDataSection({
 					</Blockquote>
 					<Blockquote>
 						<span>
+							{t.rich("settings.local.nteExporter", {
+								link: (text) => (
+									<LocaleLink
+										className="btn-anchor"
+										href="https://github.com/RishiMenon2004/nte-exporter/releases/latest"
+										target="_blank">
+										{text}
+									</LocaleLink>
+								),
+							})}
+						</span>
+					</Blockquote>
+					<Blockquote>
+						<span>
 							{t.rich("settings.local.nteOptimizer", {
 								link: (text) => (
 									<LocaleLink

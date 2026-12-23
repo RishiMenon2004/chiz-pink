@@ -81,3 +81,10 @@
 		background-color: var(--danger-color);
 	}
 }
+
+.materialList {
+	max-height: 40vh;
+	margin: 0;
+	padding-inline-start: 1.25rem;
+	overflow-y: auto;
+}
