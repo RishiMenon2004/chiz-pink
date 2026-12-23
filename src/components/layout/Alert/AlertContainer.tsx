@@ -57,18 +57,16 @@ export function AlertContainer({
 
 	useEffect(() => {
 		const handleGlobalKeyDown = (e: globalThis.KeyboardEvent) => {
+			// Enter is left to the focused button, so it never confirms by surprise.
 			if (onCancel) {
-				if (e.key === "Enter") {
-					onConfirm(e as unknown as KeyboardEvent<HTMLElement>)
-				}
-
 				if (e.key === "Escape") {
 					onCancel(e as unknown as KeyboardEvent<HTMLElement>)
 				}
 				return
 			}
 
-			if (e.key === "Enter" || e.key === "Escape") {
+			const isInside = containerRef.current?.contains(e.target as Node)
+			if (e.key === "Escape" || (e.key === "Enter" && !isInside)) {
 				onConfirm(e as unknown as KeyboardEvent<HTMLElement>)
 			}
 		}
