@@ -214,5 +214,17 @@ export const exe: Character = {
 			{ giftId: "Food_094", xp: 100 },
 			{ giftId: "Food_098", xp: 100 },
 		],
+		milestoneRewards: [
+			{ level: 1, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv2", count: 3 }] },
+			{ level: 2, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "WeaponUpMaterial_lv3", count: 2 }, { itemId: "Friendship_1_1074", count: 1 }] },
+			{ level: 3, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 2 }] },
+			{ level: 4, rewards: [{ itemId: "Annulith", count: 10 }, { itemId: "CharacterUpMaterial_lv3", count: 3 }, { itemId: "Friendship_2_1074", count: 1 }] },
+			{ level: 5, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "CityAbility_UpMaterial", count: 5 }] },
+			{ level: 6, rewards: [{ itemId: "Annulith", count: 20 }, { itemId: "Friendship_3_1074", count: 1 }, { itemId: "Gold", count: 20000 }] },
+			{ level: 7, rewards: [{ itemId: "Gold", count: 20000 }, { itemId: "Universal_stickers_1074", count: 1 }] },
+			{ level: 8, rewards: [{ itemId: "Gold", count: 30000 }, { itemId: "Universal_avatar1_1074", count: 1 }, { itemId: "Friendship_4_1074", count: 1 }] },
+			{ level: 9, rewards: [{ itemId: "Gold", count: 40000 }, { itemId: "Universal_frame_1074", count: 1 }] },
+			{ level: 10, rewards: [{ itemId: "Gold", count: 50000 }, { itemId: "Universal_BusinessCard_1074", count: 1 }, { itemId: "Fashion_character_1074_nighty", count: 1 }] },
+		],
 	},
 }

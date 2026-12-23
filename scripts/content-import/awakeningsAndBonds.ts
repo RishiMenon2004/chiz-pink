@@ -10,15 +10,17 @@
 //   public/characters/awakening/<characterId>_<tier>.webp
 //   public/gifts/<giftId>.webp
 
-import { existsSync, mkdirSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
 import type {
 	BondGiftItem,
+	BondRewardItem,
 	CharacterAwakeningData,
 	CharacterAwakeningResonance,
 	CharacterAwakeningTier,
 	CharacterBondData,
+	CharacterBondMilestoneReward,
 } from "@/types/character"
 
 import { getAllCharactersList } from "@/data/characters/characterList"
@@ -63,7 +65,14 @@ type AwakenRow = {
 }
 
 type LikeabilityRoleRow = {
-	LevelInfo?: { MaxValue?: number }[]
+	LevelInfo?: { MaxValue?: number; AwardID?: string }[]
+}
+type DropGroupRow = {
+	SequenceId?: string
+}
+type DropSequenceRow = {
+	ItemID?: string
+	Num?: number
 }
 type LikeabilityGiftRow = {
 	DefaultLikeabilityValue?: number
@@ -114,6 +123,29 @@ function resolveCharacterCodes(
 	return idToCode
 }
 
+// The game fills unfinished reward art with copies of Exe's icons.
+const STAND_IN_CHARACTER_CODE = "1074"
+
+// Drops reward icons that are just a copy of the stand-in character's.
+function dropStandInIcons(rewardItems: Map<string, BondRewardItem>) {
+	const iconFile = (item: BondRewardItem) => fromRoot("public", item.iconSrc!.slice(1))
+	const withIcons = [...rewardItems.values()].filter((item) => item.iconSrc)
+	const isStandIn = (item: BondRewardItem) => item.id.includes(STAND_IN_CHARACTER_CODE)
+	const standIns = withIcons.filter(isStandIn).map((item) => readFileSync(iconFile(item)))
+
+	const dropped: string[] = []
+	for (const item of withIcons) {
+		if (isStandIn(item)) continue
+		const file = iconFile(item)
+		const bytes = readFileSync(file)
+		if (!standIns.some((standIn) => standIn.equals(bytes))) continue
+		if (write) rmSync(file)
+		item.iconSrc = undefined
+		dropped.push(item.id)
+	}
+	return dropped
+}
+
 async function fetchAndSaveIcon(
 	candidatePaths: string[],
 	publicRelPath: string,
@@ -153,17 +185,48 @@ async function runWithConcurrency<T>(items: T[], limit: number, worker: (item: T
 }
 
 export async function importAwakeningsAndBonds() {
-	const [characters, roleTable, giftTable, itemTable, foodTable, goodsTable, localization, awakenFiles] =
-		await Promise.all([
-			readTable<CharacterRow>(["DataTable/Character/DT_Character.json"]),
-			readTable<LikeabilityRoleRow>(["DataTable/LikeabilitySystem/DT_LikeabilityRoleData.json"]),
-			readTable<LikeabilityGiftRow>(["DataTable/LikeabilitySystem/DT_LikeabilityGiftData.json"]),
-			readTable<GameItemRow>(["DataTable/Inventory/DT_ItemConfig.json"]),
-			readTable<GameItemRow>(["DataTable/Food/DT_FoodItemData.json"]),
-			readTable<GoodsRow>(["DataTable/Shop/GoodsDataTable.json"]),
-			readSource(TEXT_FILE) as Promise<Localization>,
-			listAssets("/Game/DataTable/Character/Awaken"),
-		])
+	const [
+		characters,
+		roleTable,
+		giftTable,
+		itemTable,
+		capitalTable,
+		foodTable,
+		goodsTable,
+		dropGroupTable,
+		dropSequenceTable,
+		localization,
+		awakenFiles,
+	] = await Promise.all([
+		readTable<CharacterRow>(["DataTable/Character/DT_Character.json"]),
+		readTable<LikeabilityRoleRow>(["DataTable/LikeabilitySystem/DT_LikeabilityRoleData.json"]),
+		readTable<LikeabilityGiftRow>(["DataTable/LikeabilitySystem/DT_LikeabilityGiftData.json"]),
+		readTable<GameItemRow>(["DataTable/Inventory/DT_ItemConfig.json"]),
+		readTable<GameItemRow>(["DataTable/Inventory/DT_CapitalItemConfig.json"]),
+		readTable<GameItemRow>(["DataTable/Food/DT_FoodItemData.json"]),
+		readTable<GoodsRow>(["DataTable/Shop/GoodsDataTable.json"]),
+		readTable<DropGroupRow>(["DataTable/Drop/Client/ClientDropGroupDataTable.json"]),
+		readTable<DropSequenceRow>(["DataTable/Drop/DropSequenceDataTable.json"]),
+		readSource(TEXT_FILE) as Promise<Localization>,
+		listAssets("/Game/DataTable/Character/Awaken"),
+	])
+
+	const indexByNumericSuffix = <T>(rows: [string, T][]) => {
+		const map = new Map<string, [number, T][]>()
+		for (const [key, row] of rows) {
+			const match = key.match(/^(.*)_(\d+)$/)
+			if (!match) continue
+			const prefix = match[1].toLowerCase()
+			const list = map.get(prefix) ?? []
+			list.push([Number(match[2]), row])
+			map.set(prefix, list)
+		}
+		for (const list of map.values()) list.sort(([a], [b]) => a - b)
+		return map
+	}
+
+	const dropGroupsByPrefix = indexByNumericSuffix(dropGroupTable.rows)
+	const dropSequencesByPrefix = indexByNumericSuffix(dropSequenceTable.rows)
 
 	// Lowest Fons shop price per item id.
 	const fonsByItem = new Map<string, number>()
@@ -253,6 +316,7 @@ export async function importAwakeningsAndBonds() {
 
 	const bonds = new Map<string, CharacterBondData>()
 	const usedGiftIds = new Set<string>(UNIVERSAL_GIFT_IDS)
+	const usedRewardIds = new Set<string>()
 
 	for (const [id, code] of [...idToCode.entries()].sort(([a], [b]) => a.localeCompare(b))) {
 		const role = roleTable(code)
@@ -276,7 +340,41 @@ export async function importAwakeningsAndBonds() {
 		}
 
 		gifts.sort((a, b) => b.xp - a.xp || a.giftId.localeCompare(b.giftId))
-		bonds.set(id, { levelThresholds, gifts })
+
+		const milestoneRewards: CharacterBondMilestoneReward[] = []
+		for (let i = 0; i < role.LevelInfo.length; i++) {
+			const level = i + 1
+			const lv = role.LevelInfo[i]
+			// Prefer the character's own drop group (some unfinalized roles in
+			// DT_LikeabilityRoleData copy-paste another character's AwardID even
+			// though their own drop_Likeability_<code>_lv<n> rows exist).
+			const preferredPrefix = `drop_likeability_${code}_lv${level}`.toLowerCase()
+			const fallbackPrefix = (lv.AwardID ?? "").toLowerCase()
+			const dropRows =
+				dropGroupsByPrefix.get(preferredPrefix) ??
+				(fallbackPrefix ? dropGroupsByPrefix.get(fallbackPrefix) : undefined) ??
+				[]
+			const rewards: CharacterBondMilestoneReward["rewards"] = []
+			for (const [, dropRow] of dropRows) {
+				const seqId = dropRow.SequenceId?.toLowerCase()
+				if (!seqId) continue
+				const seqRows = dropSequencesByPrefix.get(seqId) ?? []
+				for (const [, seq] of seqRows) {
+					if (!seq.ItemID || !seq.Num || seq.Num <= 0) continue
+					rewards.push({ itemId: seq.ItemID, count: seq.Num })
+					usedRewardIds.add(seq.ItemID)
+				}
+			}
+			if (rewards.length > 0) {
+				milestoneRewards.push({ level, rewards })
+			}
+		}
+
+		bonds.set(id, {
+			levelThresholds,
+			gifts,
+			...(milestoneRewards.length > 0 ? { milestoneRewards } : {}),
+		})
 	}
 
 	const giftItems = new Map<string, BondGiftItem>()
@@ -314,10 +412,41 @@ export async function importAwakeningsAndBonds() {
 		giftItems.set(giftId, giftEntry)
 	}
 
+	const rewardItems = new Map<string, BondRewardItem>()
+	for (const itemId of [...usedRewardIds].sort((a, b) => a.localeCompare(b))) {
+		const itemRow = itemTable(itemId) ?? capitalTable(itemId) ?? foodTable(itemId)
+		if (!itemRow) continue
+
+		const name = plain(resolveText(itemRow.ItemName) ?? itemId)
+		const rarity = GIFT_RARITIES[itemRow.ItemQuality ?? ""] ?? EnumRarity.Common
+		const relIcon = `bonds/rewards/${itemId}.webp`
+		const iconPath = itemRow.ItemIcon?.AssetPathName ?? ""
+
+		const rewardEntry: BondRewardItem = {
+			id: itemId,
+			name,
+			rarity,
+		}
+		if (iconPath && iconPath !== "None") {
+			const normalized = iconPath.replace(/\/UI_Icon\/Furniture\//, "/UI_Icon/furniture/")
+			iconJobs.push({
+				candidates: normalized !== iconPath ? [iconPath, normalized] : [iconPath],
+				relIcon,
+				onDone: (ok) => {
+					if (ok) rewardEntry.iconSrc = `/${relIcon}`
+				},
+			})
+		} else if (existsSync(fromRoot("public", relIcon))) {
+			rewardEntry.iconSrc = `/${relIcon}`
+		}
+		rewardItems.set(itemId, rewardEntry)
+	}
+
 	await runWithConcurrency(iconJobs, 10, async (job) => {
 		const ok = await fetchAndSaveIcon(job.candidates, job.relIcon, savedIcons, missingIcons)
 		job.onDone(ok)
 	})
+	const standInIcons = dropStandInIcons(rewardItems)
 
 	// ---------- Write per-character data & shared gift catalog ----------
 
@@ -369,7 +498,17 @@ export async function importAwakeningsAndBonds() {
 					`\t\t\t{ giftId: ${str(g.giftId)}, xp: ${g.xp}${g.exclusive ? ", exclusive: true" : ""} },`
 			)
 			.join("\n")
-		return `\tbond: {${customThresholds}\n\t\tgifts: [\n${gifts}\n\t\t],\n\t},`
+		const milestones = data.milestoneRewards?.length
+			? `\n\t\tmilestoneRewards: [\n${data.milestoneRewards
+					.map(
+						(m) =>
+							`\t\t\t{ level: ${m.level}, rewards: [${m.rewards
+								.map((r) => `{ itemId: ${str(r.itemId)}, count: ${r.count} }`)
+								.join(", ")}] },`
+					)
+					.join("\n")}\n\t\t],`
+			: ""
+		return `\tbond: {${customThresholds}\n\t\tgifts: [\n${gifts}\n\t\t],${milestones}\n\t},`
 	}
 
 	const staleAwakenings: string[] = []
@@ -425,19 +564,46 @@ ${giftsBlock}
 		giftsBody
 	)
 
+	const rewardsFile = "src/data/characters/bondRewards.ts"
+	const rewardsBlock = [...rewardItems.values()]
+		.map(
+			(r) =>
+				`\t${str(r.id)}: {\n\t\tid: ${str(r.id)},\n\t\tname: ${str(r.name)},\n\t\trarity: EnumRarity.${rarityKey(r.rarity)},${
+					r.iconSrc ? `\n\t\ticonSrc: ${str(r.iconSrc)},` : ""
+				}\n\t},`
+		)
+		.join("\n")
+	const rewardsBody = `import type { BondRewardItem } from "@/types/character"
+
+import { EnumRarity } from "@/data/items/item"
+
+export const bondRewardItems: Record<string, BondRewardItem> = {
+${rewardsBlock}
+}
+`
+	const rewardsOutdated = writeGenerated(
+		rewardsFile,
+		"Shared bond milestone reward item catalog (name, rarity, and icon).",
+		rewardsBody
+	)
+
 	// ---------- Report ----------
 
 	console.log(`\n========== Awakenings & Bonds ==========`)
-	console.log(`Read from ${sourceLabel}: ${awakenings.size} awakenings, ${bonds.size} bonds, ${giftItems.size} gifts.`)
+	console.log(
+		`Read from ${sourceLabel}: ${awakenings.size} awakenings, ${bonds.size} bonds, ${giftItems.size} gifts, ${rewardItems.size} milestone reward items.`
+	)
 	if (savedIcons.length > 0) printList("Saved icons", savedIcons, (line) => line)
 	if (missingIcons.length > 0) printList("Missing icons", missingIcons, (line) => line)
+	if (standInIcons.length > 0) printList("Skipped stand-in icons", standInIcons, (line) => line)
 	if (write) {
 		if (staleAwakenings.length > 0) console.log(`Updated awakening in ${staleAwakenings.length} character file(s)`)
 		if (staleBonds.length > 0) console.log(`Updated bond in ${staleBonds.length} character file(s)`)
 		if (giftsOutdated) console.log(`Wrote ${giftsFile}`)
-	} else if (staleAwakenings.length > 0 || staleBonds.length > 0 || giftsOutdated) {
+		if (rewardsOutdated) console.log(`Wrote ${rewardsFile}`)
+	} else if (staleAwakenings.length > 0 || staleBonds.length > 0 || giftsOutdated || rewardsOutdated) {
 		console.log(
-			`Run again with --write to update ${staleAwakenings.length} awakening(s), ${staleBonds.length} bond(s), and ${giftsFile}.`
+			`Run again with --write to update ${staleAwakenings.length} awakening(s), ${staleBonds.length} bond(s), ${giftsFile}, and ${rewardsFile}.`
 		)
 	}
 }

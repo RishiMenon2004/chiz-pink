@@ -69,9 +69,27 @@ export type CharacterBondGift = {
 	exclusive?: boolean
 }
 
+export type BondRewardItem = {
+	id: string
+	name: string
+	rarity: EnumRarity
+	iconSrc?: string
+}
+
+export type CharacterBondRewardEntry = {
+	itemId: string
+	count: number
+}
+
+export type CharacterBondMilestoneReward = {
+	level: number
+	rewards: CharacterBondRewardEntry[]
+}
+
 export type CharacterBondData = {
 	levelThresholds?: readonly number[]
 	gifts: CharacterBondGift[]
+	milestoneRewards?: CharacterBondMilestoneReward[]
 }
 
 export type CharacterBondProgress = {
