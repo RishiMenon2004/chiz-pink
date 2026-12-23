@@ -101,4 +101,17 @@ export const ChangeLogs = {
 		"<ntetag>NTE</> Added Weekly Boss material: Smoldering Branches",
 		"<tag>NEW</> Nitsa & Ellie can now be added in the planner",
 	],
+	"1.3.0": [
+		'Version 1.6 ("Crimson Vows and Final Bows") is finally out!!',
+		"<ntetag>NTE</> Up to date with <itag color='#9e2525'>Patch 1.6</>",
+		"<ntetag>NTE</> Characters added: Nitsa & Ellie (partial kit)",
+		"<ntetag>NTE</> Arcs added: e8=Q# & Blossom Theater",
+		"<ntetag>NTE</> Gacha cosmetic rewards added: Indigo Moon & Flights of Fancy (Nitsa), Iris Concerto & Sugarcloud Trail (Ellie)",
+		"<ntetag>NTE</> Events added: \"Camp & Roam\" Mystery Box & \"Promise for Next Time\" Web Event, plus updated 1.6 dates",
+		"<ntetag>NTE</> Added names for the next BTR circles: Springtide & Threshold",
+		"<tag>NEW</> <link href='https://github.com/RishiMenon2004/nte-exporter/releases/latest'>NTE History Exporter v0.6.0</> for Version 1.6",
+		"<tag>NEW</> Clickable web events on the Event Calendar",
+		"<tag color='#ffbd47'>FIX</> Updated Dotted Horizon, Smoldering Branch's name & icon, and 1.6 ability texts",
+		"<tag color='#ffbd47'>FIX</> Fixed NTEWiz arc banner import/migration and a few small UI fixes",
+	],
 }
