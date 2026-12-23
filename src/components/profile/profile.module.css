@@ -1846,4 +1846,25 @@ a.backLink:not(:disabled):is(:hover, :focus, :focus-visible) {
 	.bondControlsArrow {
 		display: none;
 	}
+
+	/* Smaller text keeps the days and Fons cost side by side. */
+	.bondRoutePrimary {
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		column-gap: 0.75rem;
+	}
+
+	.bondRouteMetric {
+		min-width: 0;
+	}
+
+	.bondRemainingValue,
+	.bondRouteFonsValue {
+		font-size: 1.6rem;
+	}
+
+	.bondRemainingLabel {
+		font-size: 0.8rem;
+		text-wrap: balance;
+	}
 }
