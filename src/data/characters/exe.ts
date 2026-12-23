@@ -161,7 +161,7 @@ export const exe: Character = {
 			{
 				tier: 1,
 				name: "print Hello, My World!",
-				description: "Increases Exe's <el>Chaos DMG</> by X% while his Rating is SS or higher.",
+				description: "Increases Exe's <el>Chaos DMG</> by <dn>20%</> while his Rating is SS or higher.",
 			},
 			{
 				tier: 2,
@@ -171,34 +171,34 @@ export const exe: Character = {
 			{
 				tier: 3,
 				name: "for Playing Together Forever",
-				description: "Causes Data Exfiltration to pull in enemies within range and reduce their Chaos Resistance by X% for Xs.",
+				description: "Causes Data Exfiltration to pull in enemies within range and reduce their Chaos Resistance by <dn>15%</> for <dn>12</>s.",
 			},
 			{
 				tier: 4,
 				name: "kill Process",
-				description: "Increases DMG dealt by summons on the field by X%. Digital Echoes gain an additional X% DMG Bonus.",
+				description: "Increases DMG dealt by summons on the field by <dn>10%</>. Digital Echoes gain an additional <dn>30%</> DMG Bonus.",
 			},
 			{
 				tier: 5,
 				name: "null Pointer",
-				description: "Causes Digital Echoes to release a shockwave when they vanish while Shader Compile from Exe's Ultimate is active. Each shockwave deals additional DMG equal to X% of ATK to targets in range.",
+				description: "Causes Digital Echoes to release a shockwave when they vanish while Shader Compile from Exe's Ultimate is active. Each shockwave deals additional DMG equal to <dn>{0}%</> of ATK to targets in range. The DMG Ratio of Digital Echoes scales with the Basic Attack skill level.",
 			},
 			{
 				tier: 6,
 				name: "log Bone-Animating Code",
-				description: "Restores HP equal to X% of ATK per Rating point gained when gaining Frames.\nGrants additional Rating equal to X times the Rating gained from spending Frames.",
+				description: "Restores HP equal to <dn>2%</> of ATK for each Frame gained when gaining Frames.\nIncreases Rating based on the number of Frames consumed each time Frames are spent.",
 			},
 		],
 		resonances: [
 			{
 				tier: 3,
 				name: "save A Future We Never Imagined",
-				description: "Increases the skill levels of Basic Attack, Redirect Skill, and Ultimate by <dn>1</>. Increases Charge Efficiency by X%.\nPrevents Rating from decreasing for the rest of the battle.",
+				description: "Increases the skill levels of Basic Attack, Redirect Skill, and Ultimate by <dn>1</>. Increases Charge Efficiency by <dn>25%</>.\nPrevents Rating from decreasing for the rest of the battle.",
 			},
 			{
 				tier: 6,
 				name: "load The Unprovable Treasure",
-				description: "Increases Rating gain by X% and unlocks Ω Rating. Modifies Awaken: define X/Y to grant Exe an additional <dn>50%</> ATK during Ω Rating.\nAllows Network Penetration to execute Boss targets below <dn>10%</> HP while Shader Compile from Exe's Ultimate is active.",
+				description: "Increases Rating buildup rate and Resistance to Interruptions by <dn>50%</>.\nUnlocks \"Ω Rating\". While at Ω Rating level, Exe accumulates Frames faster, and Awaken: define X/Y is modified to grant him an additional <dn>50%</> ATK.\nAllows Network Penetration to also execute Boss targets with less than <dn>5%</> HP while Shader Compile from Exe's Ultimate is active.",
 			},
 		],
 	},
