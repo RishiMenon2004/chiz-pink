@@ -30,13 +30,23 @@ function getMaterialIndex() {
 	return materialIndex
 }
 
+// Other names the game uses for a material, whichever app the file is from.
+const SHARED_MATERIAL_ALIASES: Record<string, string> = {
+	[normalizeId("dress-hem-of-vanity")]: "dress_sleeves_of_vanity",
+}
+
 export function matchMaterialId(
 	rawMaterialId: string,
 	aliases: Record<string, string> = {}
 ): string | null {
 	const normalized = normalizeId(rawMaterialId)
 
-	return getMaterialIndex().get(normalized) ?? aliases[normalized] ?? null
+	return (
+		getMaterialIndex().get(normalized) ??
+		aliases[normalized] ??
+		SHARED_MATERIAL_ALIASES[normalized] ??
+		null
+	)
 }
 
 let arcIdIndex: Set<string> | null = null
