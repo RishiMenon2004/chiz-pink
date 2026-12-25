@@ -363,7 +363,7 @@ export const goodBoyStamp: Material = {
 
 export const dressSleevesOfVanity: Material = {
 	id: "dress_sleeves_of_vanity",
-	name: "Dress Sleeves of Vanity",
+	name: "Dress Hem of Vanity",
 	rarity: EnumRarity.Epic,
 	materialType: EnumMaterialType.WeeklyBossDrop,
 	imageSrc: "weekly_dress_sleeves_of_vanity.webp",
@@ -630,7 +630,7 @@ export const aPageFromDelusionsShore: Material = {
 
 export const tearOfTheSea: Material = {
 	id: "tear_of_the_sea",
-	name: "Tear of The Sea",
+	name: "Tear of the Sea",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.BossDrop,
 	imageSrc: "boss_tear_of_the_sea.webp",
@@ -1060,7 +1060,7 @@ export const dreamlessSeed: Material = {
 /* Weapon Ascension */
 export const goldenAppleSeed: Material = {
 	id: "golden_apple_seed",
-	name: "Golden Apple Seed",
+	name: "Golden Appleseed",
 	rarity: EnumRarity.Rare,
 	materialType: EnumMaterialType.WeaponAscension,
 	imageSrc: "wpascension_golden_appleseed.webp",
@@ -1070,7 +1070,7 @@ export const goldenAppleSeed: Material = {
 
 export const silverAppleSeed: Material = {
 	id: "silver_apple_seed",
-	name: "Silver Apple Seed",
+	name: "Silver Appleseed",
 	rarity: EnumRarity.Uncommon,
 	materialType: EnumMaterialType.WeaponAscension,
 	imageSrc: "wpascension_silver_appleseed.webp",
@@ -1080,7 +1080,7 @@ export const silverAppleSeed: Material = {
 
 export const ironAppleSeed: Material = {
 	id: "iron_apple_seed",
-	name: "Iron Apple Seed",
+	name: "Iron Appleseed",
 	rarity: EnumRarity.Common,
 	materialType: EnumMaterialType.WeaponAscension,
 	imageSrc: "wpascension_iron_appleseed.webp",
