@@ -711,6 +711,24 @@ export const anomalyPilgrimageSelectionBox2: Material = {
 	),
 }
 
+export const anomalyPilgrimageSelectionBox3: Material = {
+	id: "anomaly_pilgrimage_selection_box_3",
+	name: "Anomaly Pilgrimage Material Selection Box III",
+	rarity: EnumRarity.Epic,
+	materialType: EnumMaterialType.Substitute,
+	imageSrc: "box_anomaly_material.webp",
+	showOptionsBadge: true,
+	sources: ["Events"],
+	selectionOptions: each(
+		1,
+		"good_boy_stamp",
+		"dress_sleeves_of_vanity",
+		"eternal_memory",
+		"hollowflower_seed",
+		"smoldering_branches"
+	),
+}
+
 export const anomalyHuntSelectionBox: Material = {
 	id: "anomaly_hunt_selection_box",
 	name: "Anomaly Hunt Material Selection Box",

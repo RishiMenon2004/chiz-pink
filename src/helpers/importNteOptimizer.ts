@@ -53,6 +53,7 @@ const UNREADABLE_MATERIALS = new Set([
 	"hollowflower_seed",
 	"smoldering_branches",
 	"anomaly_pilgrimage_selection_box_2",
+	"anomaly_pilgrimage_selection_box_3",
 	"anomaly_hunt_selection_box",
 	"anomaly_material_selection_box",
 	"arc_ascension_selection_box",

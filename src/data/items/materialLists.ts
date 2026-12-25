@@ -51,6 +51,7 @@ import {
 	expansionCore,
 	anomalyPilgrimageSelectionBox,
 	anomalyPilgrimageSelectionBox2,
+	anomalyPilgrimageSelectionBox3,
 	anomalyHuntSelectionBox,
 	developmentExpSelectionBox,
 	esperMaterialSelectionBox,
@@ -128,6 +129,7 @@ const allMaterials: Record<string, Material> = {
 
 	anomaly_pilgrimage_selection_box: anomalyPilgrimageSelectionBox,
 	anomaly_pilgrimage_selection_box_2: anomalyPilgrimageSelectionBox2,
+	anomaly_pilgrimage_selection_box_3: anomalyPilgrimageSelectionBox3,
 
 	/* rare */
 	elite_hunter_guide: eliteHunterGuide,

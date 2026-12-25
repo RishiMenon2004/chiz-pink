@@ -82,6 +82,7 @@ const GAME_ITEM_MAP: Record<string, string> = {
 	weeklycloneboss_a05_01: "smoldering_branches", // Smoldering Branch
 	weeklycloneboss_selectbox_02: "anomaly_pilgrimage_selection_box", // Anomaly Pilgrimage Material Selection Box
 	weeklycloneboss_selectbox_03: "anomaly_pilgrimage_selection_box_2", // Anomaly Pilgrimage Material Selection Box II
+	weeklycloneboss_selectbox_04: "anomaly_pilgrimage_selection_box_3", // Anomaly Pilgrimage Material Selection Box III
 }
 
 // Item families chiz-pink tracks. An unmapped id from one of these is a
