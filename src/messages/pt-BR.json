@@ -439,7 +439,8 @@
 		"eventDetails": {
 			"localTime": "(Tempo Local)",
 			"serverTime": "(Tempo do Servidor)",
-			"viewCharacter": "VER {name}"
+			"viewCharacter": "VER {name}",
+			"openEvent": "ABRIR EVENTO NO NAVEGADOR"
 		},
 		"footer": {
 			"copyright": "© <name>Rishi Menon</name> 2026",
@@ -709,6 +710,51 @@
 			"days_other": "{count} Dias",
 			"debut": "Estreia",
 			"live": "Disponível agora"
+		},
+		"tabs": {
+			"label": "Seções do perfil de personagem",
+			"overview": "Visão geral",
+			"awakening": "Despertar",
+			"bonds": "Afinidade"
+		},
+		"awakening": {
+			"title": "Despertar",
+			"tier": "Despertar {tier}",
+			"resonanceTitle": "Ressonância do Despertar",
+			"resonanceTier": "Despertar {tier}"
+		},
+		"bonds": {
+			"plannerTitle": "Planejamento de Afinidade",
+			"giftsTitle": "Presentes Preferidos",
+			"levelLabel": "NVL. {level}",
+			"currentLevel": "Nível atual",
+			"currentXp": "Exp Atual",
+			"targetLevel": "Nível alvo",
+			"xpNeeded": "XP necessário",
+			"targetReached": "Nível alvo alcançado!",
+			"giftsNeeded": "Precisa de {count} para chegar no nível alvo",
+			"exclusive": "Exclusivo",
+			"fons": "Fons",
+			"fonsForTarget": "para chegar ao Nvl. {level}",
+			"universalGifts": "Presentes Universais",
+			"routesTitle": "Rotas de Presentes",
+			"routeCheapest": "Mais barato",
+			"routeBalanced": "Balanceado",
+			"routeFastest": "Mais rapido",
+			"routeDays_one": "{count} dia",
+			"routeDays_other": "{count} dias",
+			"routeDays_many": "{count} dias",
+			"routeDayShort": "{count} d",
+			"routeMonths": "~{months} m",
+			"routeXpPerDay": "+{xp} Exp / Dia",
+			"routeFonsPerDay": "{fons} / dia",
+			"routeFonsPer100Xp": "{fons} Fons / 100 de Exp",
+			"routeSliderLabel": "Dias para chegar ao objetivo",
+			"scheduleTitle": "Plano diário",
+			"scheduleDay": "Dia {day}",
+			"scheduleDayRange": "Dias {from}~{to}",
+			"milestoneRewardsTitle": "Recompensas por marcos",
+			"milestoneRewardsProgress": "{reached} / {total} alcançado"
 		}
 	},
 	"pulls": {
@@ -877,7 +923,8 @@
 				"summaryUpdated_other": "({count} invocações já existente atualizadas)",
 				"summarySkipped_one": "(Pulado {count} invocação já existente)",
 				"summarySkipped_many": "(Pulado {count} invocações já existentes)",
-				"summarySkipped_other": "(Pulado {count} invocações já existentes)"
+				"summarySkipped_other": "(Pulado {count} invocações já existentes)",
+				"inventoryFile": "Esse é um arquivo de inventário. Importe-o nas Configurações com Importar Dados."
 			},
 			"ntewizMigration": "Migrando do NTEWiz? <link>Migre seus dados e invocações</link>."
 		},
@@ -889,7 +936,12 @@
 			"bannerRow_one": "{bannerName}: {count} invocação ({server})",
 			"bannerRow_many": "{bannerName}: {count} invocações ({server})",
 			"bannerRow_other": "{bannerName}: {count} invocações ({server})",
-			"viewPulls": "Ver invocações"
+			"viewPulls": "Ver invocações",
+			"inventoryRow_one": "Inventário: {count} material",
+			"inventoryRow_other": "Inventário: {count} materiais",
+			"inventoryRow_many": "Inventário: {count} materiais",
+			"zeroMessage_one": "{count} material não foi encontraso no",
+			"zeroMessage_other": ""
 		}
 	},
 	"settings": {
