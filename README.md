@@ -81,6 +81,12 @@ Styling's just plain CSS Modules, nothing fancy.
 As for the code, I'm not looking for any contributors at the moment. The code was not
 written with contributors in mind. I'm just a guy :standing_person: I just do what works.
 
+## Special Thanks
+
+A huge thank you to the community translators helping bring Chiz.Pink to more players :heart:
+
+- **Português (Brasil)** - [resdryn](https://hosted.weblate.org/user/resdryn/)
+
 ## License
 
 Copyright (C) 2026 Rishi Menon
