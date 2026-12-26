@@ -75,9 +75,9 @@
 			"tooltip": "Movendo para Chiz.Pink"
 		},
 		"import_external": {
-			"title": "IMPORTAR INVOCAÇÕES",
-			"head": "Importar Invocações",
-			"tooltip": "Importar Invocações"
+			"title": "IMPORTAR DADOS",
+			"head": "Importar Dados",
+			"tooltip": "Importar Dados"
 		},
 		"content_tool": {
 			"title": "FERRAMENTA DE CONTEÚDO",
@@ -929,9 +929,9 @@
 			"ntewizMigration": "Migrando do NTEWiz? <link>Migre seus dados e invocações</link>."
 		},
 		"external": {
-			"title": "Importar Invocações",
+			"title": "Importar Dados",
 			"source": "Do NTE History Exporter",
-			"loading": "Buscando suas invocações...",
+			"loading": "Analisando seus dados...",
 			"failed": "Esse link de importação expirou ou já foi usado. Exporte novamente, ou <link>importe um arquivo</link>.",
 			"bannerRow_one": "{bannerName}: {count} invocação ({server})",
 			"bannerRow_many": "{bannerName}: {count} invocações ({server})",
@@ -940,8 +940,17 @@
 			"inventoryRow_one": "Inventário: {count} material",
 			"inventoryRow_other": "Inventário: {count} materiais",
 			"inventoryRow_many": "Inventário: {count} materiais",
-			"zeroMessage_one": "{count} material não foi encontraso no",
-			"zeroMessage_other": ""
+			"zeroMessage_one": "{count} material não foi encontrado no scan e será definido como 0:",
+			"zeroMessage_other": "{count} materiais não foram encontrados no scan e serão definido como 0:",
+			"zeroMessage_many": "{count} materiais não foram encontrados no scan e serão definido como 0:",
+			"zeroRow": "{name} (agora tem {count})",
+			"scanIncomplete": "A analise do inventario esta incompleta, então os materiais faltantes mantiveram sua quantidade atual.",
+			"noMaterials": "A analise de inventario não contém nenhum material.",
+			"inventoryImported_one": "Importado {count} material.",
+			"inventoryImported_other": "Importado {count} materiais.",
+			"inventoryImported_many": "Importado {count} materiais.",
+			"importAll": "Importar Tudo",
+			"viewInventory": "Ver inventario"
 		}
 	},
 	"settings": {
@@ -1020,7 +1029,9 @@
 			"erase": "Apagar",
 			"erasePulls": "Histórico de Invocação",
 			"eraseAll": "Todos os Dados",
-			"migrateTool": "Ferramenta de Migração"
+			"migrateTool": "Ferramenta de Migração",
+			"nteExporter": "Usando <link>NTE History Exporter</link>? Capture o inventario com a marcação, e importe o arquivo .JSON do inventario aqui.",
+			"nteOptimizer": "Usando <link>NTE Optimizer</link>? Importe seu inventario de <path>%LOCALAPPDATA%\\NTE Optimizer\\workspace\\account_snapshot.json</path>. Materiais faltantes da analise será definido como 0, então verifique a pagina de Recursos primeiro."
 		},
 		"modals": {
 			"importOverwrite": {
@@ -1035,7 +1046,24 @@
 				"merge": "Adicionar ao Existente",
 				"pullsNote_one": "Incluído {count} invocação. Histórico de invocações sempre será mesclado de forma segura sem sobrescrever invocações já existentes.",
 				"pullsNote_many": "Incluído {count} invocações. Histórico de invocações sempre será mesclado de forma segura sem sobrescrever invocações já existentes.",
-				"pullsNote_other": "Incluído {count} invocações. Histórico de invocações sempre será mesclado de forma segura sem sobrescrever invocações já existentes."
+				"pullsNote_other": "Incluído {count} invocações. Histórico de invocações sempre será mesclado de forma segura sem sobrescrever invocações já existentes.",
+				"import": "Importar",
+				"chooseInfo": "Escolha o que você deseja fazer com cada parte desse arquivo.",
+				"sections": {
+					"inventory": "Inventário",
+					"characters": "Personagens",
+					"arcs": "Discos"
+				},
+				"sectionMergeInfo": {
+					"inventory": "Apenas mudar os materiais para o do arquivo.",
+					"characters": "Manter seus personagens e adicionar os novos.",
+					"arcs": "Manter seus Discos e adicionar os novos."
+				},
+				"sectionOverwriteInfo": {
+					"inventory": "Substituir seu inventário todo.",
+					"characters": "Substituir seus arquivos pelo os contidos nesse arquivo.",
+					"arcs": "Substituir deus discos pelo os contidos nesse arquivo."
+				}
 			},
 			"externalSummary": {
 				"title": "Dados de {source} importado",
@@ -1049,7 +1077,11 @@
 				"activitiesUnsupported": "Importar conclusão de Atividade/Evento ainda não é suportado.",
 				"pulls": "Invocações: {imported} importadas",
 				"pullsSkipped": "Invocações: {imported} importadas, {skipped} ignoradas (já estão salvas ou não são legíveis)",
-				"ntewizDiceNote": "Aviso: NTEWiz não salva o numero do dado, então migrar as invocações vai mostrar o ícone do NTEWiz em vez do numero do dado."
+				"ntewizDiceNote": "Aviso: NTEWiz não salva o numero do dado, então migrar as invocações vai mostrar o ícone do NTEWiz em vez do numero do dado.",
+				"inventoryZeroed_one": "Inventario: {count} item definido para 0 (não esta no seu scan)",
+				"inventoryZeroed_other": "Inventario: {count} itens definidos para 0 (não esta no seu scan)",
+				"inventoryZeroed_many": "Inventario: {count} itens definidos para 0 (não esta no seu scan)",
+				"scanIncomplete": "O scan esta incompleto, então os materiais faltantes mantiveram sua quantidade atual."
 			},
 			"signout": {
 				"title": "Parar sincronização em nuvem?",
@@ -1084,12 +1116,19 @@
 				"title": "Não foi possível importar o arquivo",
 				"readFailed": "O arquivo selecionado não pode ser lido. Por favor, tente novamente.",
 				"invalidJson": "Esse arquivo não é um .JSON valido e não pode ser importado.",
-				"unsupportedFormat": "Esse arquivo não é reconhecido como um backup Chiz.Pink, NTE Planner ou NTEWiz.",
-				"confirm": "OK"
+				"unsupportedFormat": "Esse arquivo não é reconhecido como um backup de Chiz.Pink, NTE Planner, NTEWiz, NTE Optimizer ou NTE History Exporter.",
+				"confirm": "OK",
+				"noMaterials": "Esse arquivo não contem materiais. Refaça o scan de sua conta, e então importe um novo arquivo."
 			},
 			"cloudEraseError": {
 				"title": "Backup do histórico de invocações em nuvem não foi apagado",
 				"message": "Seu histórico de rolagem foi apagado desse dispositivo, mas a copia em nuvem não deletada. Por favor tente novamente ao estar online."
+			},
+			"zeroMaterials": {
+				"message_one": "{count} material não esta nesse scan e será definido como 0. Cancele se você ainda tiver.",
+				"message_other": "{count} materiais não estão nesse scan e serão definido como 0. Cancele se você ainda tiver.",
+				"message_many": "{count} materiais não estão nesse scan e serão definido como 0. Cancele se você ainda tiver.",
+				"row": "{name} (agora tem {count})"
 			}
 		}
 	},
@@ -1154,7 +1193,8 @@
 				"conflict": "Esperando sua escolha de importação...",
 				"saving": "Salvando seus dados migrados...",
 				"error": "Não foi possível receber os dados do NTEWiz automaticamente. Você pode tentar novamente ou colar os dados manualmente abaixo.",
-				"showManual": "Mostrar Opções Manuais"
+				"showManual": "Mostrar Opções Manuais",
+				"cancelled": "Importação cancelada, nada foi alterado. Execute o o script ou o favorito na aba do NTEWiz e tente novamente."
 			},
 			"bookmarklet": {
 				"title": "Opção 1: Favorito (Sem Arquivo)",
